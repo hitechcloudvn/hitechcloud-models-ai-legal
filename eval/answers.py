@@ -7,7 +7,7 @@ import json, os, re, sys, time
 R = os.path.join(os.path.dirname(__file__), ".."); sys.path.insert(0, R)
 from hitechcloud_legal import core
 from hitechcloud_legal.index import Index
-ix = Index(os.path.join(R, "build", "legal.db")); Q = [json.loads(x) for x in open(os.path.join(R, "eval", "qa_eval.jsonl"))]
+ix = Index(os.path.join(R, "build", "legal.db")); Q = [json.loads(x) for x in open(os.environ.get("QA", os.path.join(R, "eval", "qa_eval.jsonl")))]
 S = {"dung_y": 0, "trich_dung_dieu": 0, "tu_choi_dung": 0}; rec = []; t0 = time.time()
 A = [q for q in Q if q["gold"]]; N = [q for q in Q if not q["gold"]]
 for q in Q:
