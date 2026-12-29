@@ -1,0 +1,49 @@
+"""Ghép truy hồi + model + kiểm tra trích dẫn."""
+import re
+
+from . import clauses, llm, updates
+from .prompts import REFUSE, ask_messages, label, plain_messages
+
+DISCLAIMER = "Thông tin tham khảo, không thay thế ý kiến luật sư. Hãy kiểm tra hiệu lực văn bản trước khi áp dụng."
+
+
+def sources(rows):
+    return [{"n": i, "label": label(r), "title": r["title"], "status": r["status"], "effective": r.get("effective", ""),
+             "url": r.get("url", ""), "updates": updates.notes(r["number"], r["article"])} for i, r in enumerate(rows, 1)]
+
+
+def check(answer, rows, question=""):
+    """Phát hiện trích dẫn không tồn tại và con số không có trong căn cứ."""
+    warn = []
+    bad = sorted({int(x) for x in re.findall(r"\[(\d{1,2})\]", answer)} - set(range(1, len(rows) + 1)))
+    if bad:
+        warn.append(f"Câu trả lời dẫn căn cứ không tồn tại: {bad}")
+    if not re.search(r"\[\d", answer) and "Chưa đủ căn cứ" not in answer:
+        warn.append("Câu trả lời không trích dẫn căn cứ nào.")
+    ctx = " ".join([question] + [r["text"] + " " + label(r) + " ".join(updates.notes(r["number"], r["article"])) for r in rows])
+    known = {n.lstrip("0") for n in re.findall(r"\d+", ctx)}
+    odd = sorted({n for n in re.findall(r"(?<![\[\d])\d{2,}(?!\])", re.sub(r"\[\d+\]", "", answer)) if n.lstrip("0") not in known})
+    if odd:
+        warn.append("Số liệu không có trong căn cứ, cần kiểm tra lại: " + ", ".join(odd[:8]))
+    return warn
+
+
+def ask(index, question, k=4, stream=None, extra=None):
+    rows = index.search(question, k)
+    if extra:  # chỉ mục riêng (tài liệu nội bộ) lưu trên máy người dùng
+        rows = (extra.search(question, 2) + rows)[:k + 1]
+    if not rows:
+        return {"answer": REFUSE + " Không tìm thấy văn bản liên quan.", "sources": [], "warnings": []}
+    ans = llm.chat(ask_messages(question, rows), stream=stream)
+    return {"answer": ans, "sources": sources(rows), "warnings": check(ans, rows, question), "disclaimer": DISCLAIMER}
+
+
+def draft(request, use_model=False, stream=None):
+    lib = clauses.load()
+    exact = [c for c in lib if c["id"] == request.strip()]
+    found = exact or clauses.find(request, lib, 1)
+    if found and not use_model:
+        c = found[0]
+        return {"source": "thư viện điều khoản", "id": c["id"], "title": c["title"], "text": c["body"], "basis": c["basis"], "notes": c["notes"],
+                "updates": sorted({n for b in c["basis"] for n in updates.notes(*b.split(":"))})}
+    return {"source": "model sinh, cần rà soát kỹ", "id": "", "title": request, "text": llm.chat(plain_messages(request), 900, stream), "basis": [], "notes": []}

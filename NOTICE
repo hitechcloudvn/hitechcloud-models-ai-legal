@@ -1,0 +1,16 @@
+hitechcloud-models-ai-legal
+Bản quyền 2026 HiTechCloud. Mã nguồn, thư viện điều khoản, dữ liệu huấn luyện tự viết và trọng số LoRA: Apache License 2.0.
+
+Thành phần của bên thứ ba:
+- Qwen3-1.7B, © Alibaba Cloud, Apache License 2.0. Model trong thư mục models/ là bản ĐÃ SỬA ĐỔI
+  (tinh chỉnh LoRA rồi lượng tử hoá). https://huggingface.co/Qwen/Qwen3-1.7B
+- th1nhng0/vietnamese-legal-documents (nguồn vbpl.vn), CC BY 4.0. Đã lọc, tách theo Điều, chuẩn hoá.
+  https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents
+- tmquan/thuvienphapluat-vn-vbpl, CC BY 4.0. Chỉ lấy nguyên văn 7 văn bản luật còn thiếu ở nguồn trên.
+  https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-vbpl
+- llama.cpp / llama-cpp-python (cài riêng, không kèm trong kho), MIT.
+- Zalo AI Legal Text Retrieval qua GreenNode/zalo-ai-legal-text-retrieval-vn, MIT. Chỉ dùng để đo, không kèm trong kho.
+
+Văn bản quy phạm pháp luật không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ).
+data/corpus/hitechcloud-cong-bo.jsonl.xz là văn bản HiTechCloud đã công bố tại https://legal.hitechcloud.vn,
+© HiTechCloud, không thuộc phạm vi Apache 2.0.

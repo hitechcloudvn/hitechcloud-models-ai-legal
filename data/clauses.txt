@@ -1,0 +1,241 @@
+# Thư viện điều khoản mẫu HiTechCloud Legal.
+# Định dạng: "@id | tên | từ khoá | căn cứ (số hiệu:điều, ...)" rồi nội dung; dòng "!" là lưu ý khi dùng.
+# [...] là chỗ cần điền. Căn cứ được tests/test_data.py đối chiếu với corpus.
+
+@bat-kha-khang | Sự kiện bất khả kháng | bất khả kháng, thiên tai, dịch bệnh, miễn trách nhiệm | 91/2015/QH13:156, 91/2015/QH13:351, 36/2005/QH11:294
+1. Sự kiện bất khả kháng là sự kiện xảy ra một cách khách quan, không thể lường trước được và không thể khắc phục được mặc dù Bên bị ảnh hưởng đã áp dụng mọi biện pháp cần thiết và khả năng cho phép, gồm nhưng không giới hạn: thiên tai, hỏa hoạn, dịch bệnh, chiến tranh, bạo loạn và quyết định của cơ quan nhà nước có thẩm quyền.
+2. Bên bị ảnh hưởng phải thông báo bằng văn bản cho Bên kia trong vòng [03] ngày làm việc kể từ khi sự kiện xảy ra, nêu rõ diễn biến, mức độ ảnh hưởng, thời gian dự kiến khắc phục và kèm tài liệu chứng minh.
+3. Bên bị ảnh hưởng được miễn trách nhiệm đối với phần nghĩa vụ không thể thực hiện trong thời gian xảy ra sự kiện, với điều kiện đã áp dụng các biện pháp hợp lý để hạn chế thiệt hại. Thời hạn thực hiện nghĩa vụ được kéo dài tương ứng.
+4. Nghĩa vụ thanh toán đối với phần công việc đã nghiệm thu không được miễn do sự kiện bất khả kháng.
+5. Nếu sự kiện kéo dài quá [60] ngày liên tục, mỗi Bên có quyền chấm dứt Hợp đồng bằng văn bản thông báo trước [10] ngày; các Bên quyết toán phần công việc đã thực hiện.
+! Không nên liệt kê "khó khăn tài chính" hay "biến động giá" là bất khả kháng; trường hợp đó xử lý bằng điều khoản hoàn cảnh thay đổi cơ bản.
+
+@phat-vi-pham | Phạt vi phạm và bồi thường thiệt hại | phạt vi phạm, bồi thường, chế tài, 8% | 36/2005/QH11:300, 36/2005/QH11:301, 36/2005/QH11:302, 36/2005/QH11:307, 91/2015/QH13:418
+1. Bên vi phạm nghĩa vụ theo Hợp đồng phải chịu phạt [8]% giá trị phần nghĩa vụ bị vi phạm. Tổng mức phạt đối với nhiều vi phạm không vượt quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm.
+2. Ngoài tiền phạt, Bên vi phạm phải bồi thường toàn bộ tổn thất thực tế, trực tiếp và khoản lợi trực tiếp mà Bên bị vi phạm đáng lẽ được hưởng nếu không có hành vi vi phạm.
+3. Bên yêu cầu bồi thường có nghĩa vụ chứng minh tổn thất và phải áp dụng các biện pháp hợp lý để hạn chế tổn thất.
+4. Tiền phạt và tiền bồi thường được thanh toán trong vòng [15] ngày kể từ ngày nhận được yêu cầu bằng văn bản kèm chứng từ hợp lệ, hoặc được khấu trừ vào khoản thanh toán gần nhất nếu các Bên đồng ý bằng văn bản.
+5. Việc áp dụng phạt vi phạm và bồi thường không miễn trừ nghĩa vụ tiếp tục thực hiện Hợp đồng, trừ khi Bên bị vi phạm có yêu cầu khác.
+! Trần 8% áp dụng cho hợp đồng thương mại. Hợp đồng thuần dân sự theo Bộ luật Dân sự do các bên thỏa thuận mức phạt; hợp đồng xây dựng dùng vốn nhà nước có mức trần riêng.
+! Theo Bộ luật Dân sự phải ghi rõ "vừa phạt vừa bồi thường"; nếu chỉ ghi phạt thì bên vi phạm chỉ phải chịu phạt.
+
+@cham-thanh-toan | Lãi chậm thanh toán | chậm thanh toán, lãi chậm trả, quá hạn | 36/2005/QH11:306, 91/2015/QH13:357, 91/2015/QH13:468
+1. Nếu Bên A chậm thanh toán, Bên A phải trả tiền lãi trên số tiền chậm trả theo lãi suất [..]%/năm, tính trên số ngày thực tế chậm thanh toán, kể từ ngày liền sau ngày đến hạn đến ngày Bên B nhận đủ tiền.
+2. Nếu các Bên không ghi mức lãi suất tại khoản 1, áp dụng lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán.
+3. Trường hợp chậm thanh toán quá [15] ngày, Bên B có quyền tạm ngừng cung cấp dịch vụ sau khi đã thông báo bằng văn bản trước ít nhất [05] ngày làm việc.
+4. Trường hợp chậm thanh toán quá [30] ngày kể từ ngày đến hạn, Bên B có quyền đơn phương chấm dứt Hợp đồng và yêu cầu thanh toán toàn bộ phần dịch vụ đã cung cấp cùng tiền lãi, tiền phạt và bồi thường thiệt hại (nếu có).
+! Giữ lãi suất trong giới hạn 20%/năm để tránh phần vượt không có hiệu lực theo Bộ luật Dân sự.
+
+@thanh-toan | Giá trị hợp đồng và phương thức thanh toán | thanh toán, giá trị hợp đồng, tạm ứng, hóa đơn | 91/2015/QH13:398, 36/2005/QH11:50
+1. Giá trị Hợp đồng là [..] đồng (bằng chữ: [..]), [đã/chưa] bao gồm thuế giá trị gia tăng theo thuế suất tại thời điểm xuất hóa đơn.
+2. Thanh toán theo các đợt sau:
+a) Đợt 1: tạm ứng [30]% trong vòng [07] ngày làm việc kể từ ngày Hợp đồng có hiệu lực và Bên A nhận được đề nghị thanh toán;
+b) Đợt 2: [60]% trong vòng [07] ngày làm việc kể từ ngày các Bên ký biên bản nghiệm thu và Bên B xuất hóa đơn điện tử hợp lệ;
+c) Đợt 3: [10]% còn lại khi hết thời hạn bảo hành hoặc khi Bên B nộp bảo lãnh bảo hành.
+3. Thanh toán bằng chuyển khoản vào tài khoản của Bên B ghi tại phần đầu Hợp đồng. Thay đổi tài khoản nhận tiền chỉ có hiệu lực khi có văn bản do người đại diện hợp pháp của Bên B ký.
+4. Phí chuyển tiền do Bên [A] chịu.
+! Ghi rõ đã gồm thuế GTGT hay chưa. Yêu cầu văn bản ký khi đổi số tài khoản giúp phòng lừa đảo qua email.
+
+@bao-mat | Bảo mật thông tin (NDA) | bảo mật, NDA, thông tin mật, bí mật kinh doanh, không tiết lộ | 91/2015/QH13:387, 50/2005/QH11:84, 36/2005/QH11:78
+1. Thông tin mật là mọi thông tin kỹ thuật, kinh doanh, tài chính, khách hàng, mã nguồn, tài liệu do một Bên cung cấp cho Bên kia liên quan đến Hợp đồng, bất kể hình thức thể hiện, được đánh dấu "mật" hoặc theo bản chất phải được hiểu là mật.
+2. Bên nhận thông tin cam kết: (a) chỉ sử dụng cho mục đích thực hiện Hợp đồng; (b) chỉ tiết lộ cho nhân sự, nhà thầu cần biết và đã cam kết bảo mật tương đương; (c) bảo vệ bằng biện pháp không thấp hơn mức bảo vệ thông tin mật của chính mình.
+3. Nghĩa vụ bảo mật không áp dụng với thông tin: (a) đã công khai không do lỗi của Bên nhận; (b) Bên nhận đã có hợp pháp trước khi được cung cấp; (c) do Bên nhận tự phát triển độc lập; (d) phải cung cấp theo yêu cầu bằng văn bản của cơ quan nhà nước có thẩm quyền, sau khi đã thông báo cho Bên tiết lộ trong phạm vi pháp luật cho phép.
+4. Khi Hợp đồng chấm dứt hoặc theo yêu cầu, Bên nhận phải hoàn trả hoặc hủy thông tin mật trong vòng [15] ngày và xác nhận bằng văn bản.
+5. Nghĩa vụ bảo mật có hiệu lực trong suốt thời hạn Hợp đồng và [03] năm sau khi chấm dứt; riêng bí mật kinh doanh và dữ liệu cá nhân được bảo mật cho đến khi không còn được pháp luật bảo hộ.
+6. Bên vi phạm phải bồi thường toàn bộ thiệt hại thực tế phát sinh và chịu phạt vi phạm theo Hợp đồng.
+
+@cham-dut | Chấm dứt hợp đồng | chấm dứt, đơn phương chấm dứt, hủy bỏ, thanh lý | 91/2015/QH13:422, 91/2015/QH13:428, 36/2005/QH11:310, 36/2005/QH11:315
+1. Hợp đồng chấm dứt khi: (a) các Bên đã hoàn thành nghĩa vụ; (b) các Bên thỏa thuận chấm dứt bằng văn bản; (c) hết thời hạn mà không gia hạn; (d) một Bên đơn phương chấm dứt theo khoản 2, khoản 3 Điều này; (đ) trường hợp khác theo quy định của pháp luật.
+2. Một Bên có quyền đơn phương chấm dứt Hợp đồng mà không phải bồi thường khi Bên kia: (a) vi phạm nghiêm trọng nghĩa vụ và không khắc phục trong vòng [15] ngày kể từ ngày nhận được thông báo; (b) chậm thanh toán quá [30] ngày; (c) giải thể, phá sản hoặc bị thu hồi giấy phép cần thiết để thực hiện Hợp đồng.
+3. Ngoài các trường hợp tại khoản 2, một Bên muốn chấm dứt trước hạn phải thông báo bằng văn bản trước ít nhất [30] ngày và thanh toán chi phí hợp lý mà Bên kia đã bỏ ra.
+4. Khi chấm dứt, các Bên phải: đối soát và thanh toán phần nghĩa vụ đã thực hiện; bàn giao tài liệu, dữ liệu, tài sản trong vòng [15] ngày; ký biên bản thanh lý.
+5. Các điều khoản về bảo mật, sở hữu trí tuệ, phạt vi phạm, bồi thường và giải quyết tranh chấp tiếp tục có hiệu lực sau khi Hợp đồng chấm dứt.
+
+@tranh-chap-toa-an | Giải quyết tranh chấp tại Tòa án | tranh chấp, tòa án, luật áp dụng | 36/2005/QH11:317, 92/2015/QH13:39, 91/2015/QH13:429
+1. Hợp đồng này được điều chỉnh và giải thích theo pháp luật Việt Nam.
+2. Mọi tranh chấp phát sinh được giải quyết trước hết bằng thương lượng trong vòng [30] ngày kể từ ngày một Bên nhận được thông báo bằng văn bản về tranh chấp.
+3. Hết thời hạn trên mà không đạt được thỏa thuận, mỗi Bên có quyền khởi kiện tại Tòa án có thẩm quyền [nơi Bên nguyên đơn đặt trụ sở].
+4. Trong thời gian giải quyết tranh chấp, các Bên tiếp tục thực hiện các nghĩa vụ không có tranh chấp.
+! Chỉ chọn một trong hai: Tòa án hoặc Trọng tài. Ghi cả hai dễ dẫn đến tranh chấp về thẩm quyền.
+! Thời hiệu khởi kiện: tranh chấp thương mại là 02 năm theo Luật Thương mại; tranh chấp hợp đồng dân sự là 03 năm theo Bộ luật Dân sự.
+
+@tranh-chap-trong-tai | Giải quyết tranh chấp bằng Trọng tài | trọng tài, VIAC, tranh chấp | 54/2010/QH12:5, 54/2010/QH12:16, 54/2010/QH12:17, 36/2005/QH11:317
+1. Hợp đồng này được điều chỉnh và giải thích theo pháp luật Việt Nam.
+2. Mọi tranh chấp phát sinh từ hoặc liên quan đến Hợp đồng, bao gồm tranh chấp về sự tồn tại, hiệu lực, giải thích, thực hiện hoặc chấm dứt Hợp đồng, được giải quyết chung thẩm bằng trọng tài tại [tên trung tâm trọng tài] theo Quy tắc tố tụng trọng tài của Trung tâm này.
+3. Số lượng trọng tài viên là [01/03]. Địa điểm trọng tài là [..]. Ngôn ngữ trọng tài là [tiếng Việt].
+4. Trước khi khởi kiện, các Bên thương lượng trong thời hạn [30] ngày kể từ ngày nhận được thông báo tranh chấp.
+! Tên trung tâm trọng tài phải ghi chính xác. Với người tiêu dùng, họ vẫn có quyền chọn Trọng tài hoặc Tòa án dù điều khoản mẫu ghi trọng tài.
+
+@so-huu-tri-tue | Quyền sở hữu trí tuệ đối với sản phẩm phần mềm | sở hữu trí tuệ, mã nguồn, quyền tác giả, phần mềm, bản quyền | 50/2005/QH11:20, 50/2005/QH11:39, 50/2005/QH11:45
+1. Quyền tài sản đối với sản phẩm được tạo ra theo Hợp đồng (gồm mã nguồn, thiết kế, tài liệu) thuộc về Bên A kể từ thời điểm Bên A thanh toán đủ giá trị tương ứng.
+2. Các công cụ, thư viện, mã nguồn có trước hoặc được Bên B phát triển độc lập vẫn thuộc Bên B. Bên B cấp cho Bên A quyền sử dụng không độc quyền, không thời hạn, không thu thêm phí đối với các thành phần này trong phạm vi vận hành sản phẩm.
+3. Bên B phải cung cấp danh mục phần mềm nguồn mở được sử dụng kèm giấy phép tương ứng và bảo đảm việc sử dụng không làm phát sinh nghĩa vụ công khai mã nguồn của Bên A, trừ khi Bên A đồng ý bằng văn bản.
+4. Bên B cam kết sản phẩm không xâm phạm quyền của bên thứ ba; nếu có khiếu nại, Bên B chịu trách nhiệm giải quyết và bồi thường thiệt hại phát sinh cho Bên A.
+5. Quyền nhân thân không được chuyển nhượng theo quy định pháp luật vẫn thuộc về tác giả.
+! Nếu hợp đồng im lặng, bên giao kết hợp đồng thuê sáng tạo là chủ sở hữu quyền tài sản, trừ khi có thỏa thuận khác; ghi rõ để tránh tranh cãi về mã nguồn có sẵn.
+
+@du-lieu-ca-nhan | Bảo vệ dữ liệu cá nhân | dữ liệu cá nhân, DPA, xử lý dữ liệu, bên kiểm soát, bên xử lý | 91/2025/QH15:9, 91/2025/QH15:20, 91/2025/QH15:23, 91/2025/QH15:37
+1. Trong phạm vi Hợp đồng, Bên A là Bên kiểm soát dữ liệu cá nhân, Bên B là Bên xử lý dữ liệu cá nhân. Loại dữ liệu, mục đích và thời hạn xử lý được nêu tại Phụ lục [..].
+2. Bên A bảo đảm có căn cứ hợp pháp (sự đồng ý của chủ thể dữ liệu hoặc trường hợp pháp luật không yêu cầu đồng ý) trước khi chuyển dữ liệu cho Bên B.
+3. Bên B cam kết: (a) chỉ xử lý theo thỏa thuận và chỉ dẫn bằng văn bản của Bên A; (b) áp dụng biện pháp quản lý, kỹ thuật phù hợp để bảo vệ dữ liệu; (c) không giao cho bên xử lý phụ khi chưa được Bên A đồng ý; (d) hỗ trợ Bên A đáp ứng yêu cầu của chủ thể dữ liệu.
+4. Khi phát hiện vi phạm về bảo vệ dữ liệu cá nhân, Bên B phải thông báo cho Bên A ngay và không muộn hơn [24] giờ kể từ khi phát hiện, để Bên A thực hiện nghĩa vụ thông báo cho cơ quan chuyên trách trong thời hạn 72 giờ theo quy định.
+5. Việc chuyển dữ liệu cá nhân xuyên biên giới chỉ được thực hiện khi đáp ứng điều kiện, hồ sơ theo quy định của pháp luật và được Bên A đồng ý bằng văn bản.
+6. Khi kết thúc xử lý, Bên B xóa hoặc trả lại toàn bộ dữ liệu trong vòng [15] ngày và xác nhận bằng văn bản, trừ dữ liệu pháp luật yêu cầu lưu giữ.
+! Từ 01/01/2026 áp dụng Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.
+
+@sla-cloud | Cam kết mức dịch vụ (SLA) dịch vụ cloud | SLA, uptime, cloud, máy chủ, gián đoạn, bồi hoàn | 91/2015/QH13:513, 91/2015/QH13:516, 36/2005/QH11:78
+1. Bên B cam kết mức độ sẵn sàng của dịch vụ tối thiểu [99,9]% mỗi tháng dương lịch, tính bằng: (tổng số phút trong tháng − số phút gián đoạn) / tổng số phút trong tháng × 100%.
+2. Thời gian gián đoạn không bao gồm: bảo trì đã thông báo trước ít nhất [48] giờ; sự cố do Bên A hoặc phần mềm của Bên A; sự kiện bất khả kháng; tạm ngừng do Bên A vi phạm nghĩa vụ thanh toán hoặc chính sách sử dụng.
+3. Mức bồi hoàn tính trên phí dịch vụ tháng của phần dịch vụ bị ảnh hưởng: dưới [99,9]% đến [99,0]%: [10]%; dưới [99,0]% đến [95,0]%: [25]%; dưới [95,0]%: [50]%.
+4. Bên A gửi yêu cầu bồi hoàn trong vòng [30] ngày kể từ ngày kết thúc tháng xảy ra gián đoạn. Bồi hoàn được khấu trừ vào kỳ thanh toán kế tiếp.
+5. Thời gian phản hồi hỗ trợ: sự cố nghiêm trọng [30] phút; sự cố thông thường [04] giờ làm việc.
+6. Nếu mức sẵn sàng dưới [95]% trong [03] tháng liên tiếp, Bên A có quyền đơn phương chấm dứt Hợp đồng và được hoàn lại phí trả trước cho thời gian chưa sử dụng.
+! Định nghĩa rõ cách đo và nguồn số liệu giám sát để tránh tranh chấp.
+
+@tam-ngung | Tạm ngừng dịch vụ | tạm ngừng, tạm ngưng, khóa dịch vụ | 36/2005/QH11:308, 36/2005/QH11:315
+1. Bên B có quyền tạm ngừng một phần hoặc toàn bộ dịch vụ khi: (a) Bên A chậm thanh toán quá [15] ngày; (b) Bên A sử dụng dịch vụ vi phạm pháp luật hoặc chính sách sử dụng; (c) có nguy cơ mất an toàn thông tin ảnh hưởng đến hệ thống hoặc khách hàng khác; (d) có yêu cầu của cơ quan nhà nước có thẩm quyền.
+2. Bên B phải thông báo trước [03] ngày làm việc, trừ trường hợp tại điểm c và điểm d khoản 1 thì thông báo ngay khi có thể.
+3. Bên B khôi phục dịch vụ trong vòng [24] giờ kể từ khi nguyên nhân tạm ngừng được khắc phục.
+4. Dữ liệu của Bên A được lưu giữ tối thiểu [30] ngày kể từ ngày tạm ngừng để Bên A trích xuất.
+
+@gioi-han-trach-nhiem | Giới hạn trách nhiệm | giới hạn trách nhiệm, trần bồi thường, loại trừ | 91/2015/QH13:360, 91/2015/QH13:398, 36/2005/QH11:302, 19/2023/QH15:25
+1. Trừ trường hợp tại khoản 3, tổng trách nhiệm bồi thường của mỗi Bên theo Hợp đồng không vượt quá [100]% tổng phí dịch vụ Bên A đã thanh toán trong [12] tháng liền trước thời điểm phát sinh sự kiện.
+2. Không Bên nào chịu trách nhiệm đối với thiệt hại gián tiếp không thể lường trước hợp lý khi giao kết Hợp đồng.
+3. Giới hạn trên không áp dụng đối với: (a) lỗi cố ý; (b) vi phạm nghĩa vụ bảo mật hoặc bảo vệ dữ liệu cá nhân; (c) xâm phạm quyền sở hữu trí tuệ; (d) thiệt hại về tính mạng, sức khỏe; (đ) nghĩa vụ thanh toán phí dịch vụ.
+! Với người tiêu dùng hoặc hợp đồng theo mẫu, điều khoản hạn chế, loại trừ trách nhiệm trái luật không được chấp nhận; cần rà riêng theo Điều 25 Luật Bảo vệ quyền lợi người tiêu dùng.
+
+@nghiem-thu | Nghiệm thu và bàn giao | nghiệm thu, bàn giao, kiểm thử, UAT | 91/2015/QH13:516, 91/2015/QH13:398
+1. Khi hoàn thành từng hạng mục, Bên B gửi thông báo sẵn sàng nghiệm thu kèm tài liệu, kịch bản kiểm thử theo tiêu chí tại Phụ lục [..].
+2. Trong vòng [07] ngày làm việc kể từ ngày nhận thông báo, Bên A tổ chức nghiệm thu và ký biên bản nghiệm thu hoặc gửi văn bản nêu rõ lỗi, hạng mục chưa đạt.
+3. Bên B khắc phục trong vòng [10] ngày làm việc và đề nghị nghiệm thu lại. Chi phí khắc phục do Bên B chịu.
+4. Nếu hết thời hạn tại khoản 2 mà Bên A không phản hồi, Bên B gửi thông báo nhắc bằng văn bản; sau [03] ngày làm việc kể từ ngày nhận được thông báo nhắc mà Bên A vẫn không phản hồi thì hạng mục được coi là đã nghiệm thu.
+5. Biên bản nghiệm thu là căn cứ thanh toán và là thời điểm bắt đầu thời hạn bảo hành.
+
+@bao-hanh | Bảo hành | bảo hành, sửa lỗi, hỗ trợ sau bàn giao | 36/2005/QH11:49
+1. Thời hạn bảo hành là [12] tháng kể từ ngày ký biên bản nghiệm thu.
+2. Trong thời hạn bảo hành, Bên B sửa chữa, khắc phục miễn phí các lỗi do Bên B gây ra. Thời gian phản hồi không quá [04] giờ làm việc; thời gian khắc phục không quá [05] ngày làm việc hoặc theo thỏa thuận tùy mức độ lỗi.
+3. Bảo hành không áp dụng với lỗi do Bên A tự ý can thiệp, sử dụng sai hướng dẫn, thay đổi môi trường vận hành hoặc do sự kiện bất khả kháng.
+4. Nếu Bên B không khắc phục đúng hạn, Bên A có quyền thuê bên thứ ba khắc phục và Bên B hoàn trả chi phí hợp lý, có chứng từ.
+
+@dat-coc | Đặt cọc | đặt cọc, tiền cọc, phạt cọc, mất cọc | 91/2015/QH13:328
+1. Bên A đặt cọc cho Bên B số tiền [..] đồng trong vòng [03] ngày làm việc kể từ ngày ký để bảo đảm việc [giao kết/thực hiện] Hợp đồng.
+2. Khi Hợp đồng được giao kết, thực hiện, tiền đặt cọc được trừ vào nghĩa vụ thanh toán của Bên A.
+3. Nếu Bên A từ chối giao kết, thực hiện Hợp đồng, tiền đặt cọc thuộc về Bên B. Nếu Bên B từ chối giao kết, thực hiện Hợp đồng, Bên B phải trả lại tiền đặt cọc và một khoản tiền tương đương tiền đặt cọc.
+4. Khoản 3 không áp dụng khi việc không giao kết, không thực hiện là do sự kiện bất khả kháng; khi đó Bên B hoàn trả đủ tiền đặt cọc trong vòng [07] ngày làm việc.
+! Ghi rõ là "đặt cọc" chứ không phải "trả trước" hay "tạm ứng", vì hậu quả pháp lý khác nhau.
+
+@sua-doi | Sửa đổi, bổ sung và phụ lục hợp đồng | sửa đổi, bổ sung, phụ lục | 91/2015/QH13:403, 91/2015/QH13:421
+1. Mọi sửa đổi, bổ sung Hợp đồng phải được lập thành văn bản (phụ lục) và có chữ ký của người đại diện hợp pháp của các Bên.
+2. Phụ lục là bộ phận không tách rời và có hiệu lực như Hợp đồng. Nếu phụ lục có nội dung khác với Hợp đồng, nội dung của phụ lục ký sau được ưu tiên áp dụng đối với vấn đề được sửa đổi.
+3. Trao đổi qua email, tin nhắn không được coi là sửa đổi Hợp đồng, trừ khi các Bên xác nhận bằng văn bản hoặc chữ ký điện tử hợp lệ.
+! Theo Điều 403 Bộ luật Dân sự, phụ lục trái với hợp đồng thì điều khoản đó không có hiệu lực, trừ khi có thỏa thuận khác, nên cần khoản 2 để xác định thứ tự ưu tiên.
+
+@hoan-canh-thay-doi | Hoàn cảnh thay đổi cơ bản | hoàn cảnh thay đổi, biến động giá, đàm phán lại, hardship | 91/2015/QH13:420
+1. Khi hoàn cảnh thay đổi cơ bản do nguyên nhân khách quan phát sinh sau khi giao kết, mà các Bên không thể lường trước và việc tiếp tục thực hiện nguyên trạng gây thiệt hại nghiêm trọng cho một Bên, Bên bị ảnh hưởng có quyền yêu cầu đàm phán lại Hợp đồng.
+2. Yêu cầu phải bằng văn bản, nêu căn cứ và đề xuất điều chỉnh. Các Bên đàm phán trong vòng [30] ngày kể từ ngày nhận được yêu cầu.
+3. Nếu không thỏa thuận được, mỗi Bên có quyền yêu cầu Tòa án chấm dứt Hợp đồng tại một thời điểm xác định hoặc sửa đổi Hợp đồng để cân bằng quyền và lợi ích hợp pháp của các Bên.
+4. Trong thời gian đàm phán hoặc Tòa án giải quyết, các Bên tiếp tục thực hiện nghĩa vụ theo Hợp đồng, trừ trường hợp có thỏa thuận khác.
+
+@hop-dong-dien-tu | Giao kết hợp đồng điện tử | hợp đồng điện tử, chữ ký số, chữ ký điện tử, ký online | 20/2023/QH15:23, 20/2023/QH15:36, 20/2023/QH15:38
+1. Các Bên đồng ý giao kết và thực hiện Hợp đồng bằng phương tiện điện tử. Hợp đồng được ký bằng chữ ký số hoặc chữ ký điện tử chuyên dùng bảo đảm an toàn có giá trị pháp lý theo Luật Giao dịch điện tử.
+2. Thời điểm giao kết là thời điểm Bên ký sau cùng hoàn tất chữ ký và hệ thống ghi nhận.
+3. Thông báo dưới dạng thông điệp dữ liệu gửi đến địa chỉ email đã đăng ký có giá trị như thông báo bằng văn bản giấy.
+4. Mỗi Bên tự bảo quản thiết bị, khóa bí mật tạo chữ ký số và chịu trách nhiệm đối với giao dịch được ký bằng chữ ký của mình cho đến khi thông báo thu hồi.
+5. Các Bên lưu trữ hợp đồng điện tử bảo đảm tính toàn vẹn và khả năng truy cập trong thời hạn pháp luật quy định.
+
+@thong-bao | Thông báo | thông báo, địa chỉ liên hệ, email | 20/2023/QH15:38
+1. Thông báo liên quan đến Hợp đồng phải bằng văn bản, gửi đến địa chỉ hoặc email ghi tại phần đầu Hợp đồng.
+2. Thông báo được coi là đã nhận: (a) khi giao trực tiếp và có ký nhận; (b) sau [03] ngày làm việc kể từ ngày gửi chuyển phát có xác nhận; (c) vào ngày làm việc gửi email, nếu không nhận được thông báo lỗi gửi thư.
+3. Bên thay đổi địa chỉ, email phải thông báo cho Bên kia trước ít nhất [05] ngày làm việc; nếu không, thông báo gửi đến địa chỉ cũ vẫn có giá trị.
+
+@quyen-nghia-vu-dich-vu | Quyền và nghĩa vụ các bên trong hợp đồng dịch vụ | quyền nghĩa vụ, hợp đồng dịch vụ, bên cung ứng | 91/2015/QH13:513, 91/2015/QH13:516, 36/2005/QH11:78
+1. Bên A (bên sử dụng dịch vụ) có nghĩa vụ cung cấp thông tin, tài liệu, quyền truy cập cần thiết đúng hạn; thanh toán đầy đủ, đúng hạn; và có quyền yêu cầu Bên B thực hiện đúng chất lượng, số lượng, thời hạn, địa điểm.
+2. Bên B (bên cung ứng dịch vụ) có nghĩa vụ thực hiện công việc đầy đủ, phù hợp với thỏa thuận; thông báo ngay khi thông tin, tài liệu không đủ để hoàn thành công việc; giữ bí mật thông tin biết được; bàn giao lại tài liệu, phương tiện sau khi hoàn thành.
+3. Bên B không được giao cho người khác thực hiện thay công việc nếu không có sự đồng ý bằng văn bản của Bên A.
+4. Bên B có quyền yêu cầu Bên A thanh toán đúng hạn và được từ chối yêu cầu nằm ngoài phạm vi công việc nếu chưa có thỏa thuận bổ sung.
+
+@pham-vi-thay-doi | Quản lý thay đổi phạm vi công việc | thay đổi phạm vi, change request, phát sinh | 91/2015/QH13:421
+1. Phạm vi công việc được xác định tại Phụ lục [..]. Yêu cầu ngoài phạm vi này được xử lý theo quy trình thay đổi.
+2. Bên yêu cầu gửi đề nghị thay đổi bằng văn bản. Trong vòng [05] ngày làm việc, Bên B đánh giá ảnh hưởng về chi phí, tiến độ và chất lượng.
+3. Thay đổi chỉ được thực hiện khi hai Bên ký phiếu thay đổi hoặc phụ lục. Bên B không có nghĩa vụ thực hiện phần thay đổi chưa được phê duyệt.
+
+@chuyen-giao-hop-dong | Chuyển giao quyền và nghĩa vụ | chuyển giao, chuyển nhượng hợp đồng, thế quyền | 91/2015/QH13:365, 91/2015/QH13:370
+1. Không Bên nào được chuyển giao nghĩa vụ theo Hợp đồng cho bên thứ ba khi chưa có sự đồng ý bằng văn bản của Bên kia.
+2. Bên chuyển giao quyền yêu cầu phải thông báo bằng văn bản cho Bên có nghĩa vụ biết về việc chuyển giao.
+3. Trường hợp chia, tách, hợp nhất, sáp nhập, chuyển đổi loại hình, pháp nhân kế thừa tiếp tục thực hiện Hợp đồng và phải thông báo cho Bên kia trong vòng [10] ngày làm việc.
+
+@gia-han | Thời hạn và gia hạn hợp đồng | thời hạn, gia hạn, tự động gia hạn | 91/2015/QH13:401, 91/2015/QH13:398
+1. Hợp đồng có hiệu lực từ ngày [..] và có thời hạn [12] tháng.
+2. Trước khi hết hạn ít nhất [30] ngày, Bên B gửi thông báo nhắc gia hạn nêu rõ phí và điều kiện của kỳ tiếp theo.
+3. Hợp đồng được gia hạn khi Bên A xác nhận bằng văn bản hoặc thanh toán phí của kỳ tiếp theo. Nếu phí hoặc điều kiện thay đổi, việc gia hạn chỉ có hiệu lực khi hai Bên cùng đồng ý.
+
+@giao-hang | Giao nhận hàng hóa và chuyển rủi ro | giao hàng, chuyển rủi ro, quyền sở hữu, mua bán thiết bị | 36/2005/QH11:57, 36/2005/QH11:62, 36/2005/QH11:318
+1. Bên bán giao hàng đúng chủng loại, số lượng, chất lượng, kèm chứng từ (hóa đơn, chứng nhận xuất xứ, chất lượng nếu có) tại [địa điểm] trong vòng [..] ngày kể từ ngày [..].
+2. Bên mua kiểm tra số lượng và tình trạng bên ngoài khi nhận hàng và ký biên bản giao nhận. Khiếu nại về chất lượng gửi trong vòng [..] ngày kể từ ngày giao hàng.
+3. Rủi ro về mất mát, hư hỏng chuyển sang Bên mua kể từ thời điểm hai Bên ký biên bản giao nhận tại địa điểm giao hàng.
+4. Quyền sở hữu hàng hóa chuyển sang Bên mua khi [hàng được chuyển giao/Bên mua thanh toán đủ].
+! Nếu không thỏa thuận, thời hạn khiếu nại theo Luật Thương mại là 03 tháng về số lượng và 06 tháng về chất lượng kể từ ngày giao hàng.
+
+@lai-suat-vay | Lãi suất và trả nợ trong hợp đồng vay | vay tiền, lãi suất, trả nợ, hợp đồng vay | 91/2015/QH13:463, 91/2015/QH13:466, 91/2015/QH13:468
+1. Bên cho vay cho Bên vay vay số tiền [..] đồng, thời hạn [..] tháng kể từ ngày giao tiền. Việc giao tiền được xác nhận bằng chứng từ chuyển khoản hoặc giấy biên nhận.
+2. Lãi suất là [..]%/năm, tính trên dư nợ gốc và số ngày vay thực tế.
+3. Bên vay trả gốc và lãi theo lịch tại Phụ lục. Bên vay có quyền trả trước hạn nếu thông báo trước [..] ngày.
+4. Nếu chậm trả, Bên vay phải trả lãi trên nợ gốc quá hạn theo mức hai Bên thỏa thuận phù hợp với Bộ luật Dân sự.
+! Lãi suất thỏa thuận không được vượt quá 20%/năm; phần vượt không có hiệu lực.
+
+@thue-van-phong | Thuê văn phòng | thuê nhà, thuê văn phòng, tiền thuê, mặt bằng | 91/2015/QH13:472, 91/2015/QH13:481
+1. Bên cho thuê cho Bên thuê thuê diện tích [..] m² tại [địa chỉ] để làm [văn phòng], thời hạn [..] tháng kể từ ngày bàn giao.
+2. Giá thuê [..] đồng/tháng, [đã/chưa] gồm thuế GTGT, phí quản lý, điện, nước; thanh toán [hằng quý] trong [05] ngày làm việc đầu kỳ. Giá thuê giữ nguyên trong [12] tháng đầu; các lần điều chỉnh sau không quá [..]%/năm và phải thông báo trước [60] ngày.
+3. Bên thuê đặt cọc [..] tháng tiền thuê; tiền cọc được hoàn trả trong vòng [07] ngày làm việc sau khi bàn giao lại mặt bằng và trừ các khoản còn nợ có đối chiếu.
+4. Bên cho thuê cam kết có quyền cho thuê hợp pháp và bảo đảm Bên thuê được sử dụng ổn định trong thời hạn thuê.
+5. Bên nào chấm dứt trước hạn phải thông báo trước ít nhất [60] ngày; vi phạm thời hạn báo trước thì chịu bồi thường theo Hợp đồng.
+
+@thu-viec | Thử việc | thử việc, lương thử việc | 45/2019/QH14:24, 45/2019/QH14:25, 45/2019/QH14:26, 45/2019/QH14:27
+1. Thời gian thử việc là [..] ngày kể từ ngày [..], đối với công việc [..].
+2. Tiền lương thử việc là [..] đồng/tháng, bằng [85]% mức lương của công việc đó.
+3. Trong thời gian thử việc, mỗi bên có quyền hủy bỏ thỏa thuận thử việc mà không cần báo trước và không phải bồi thường.
+4. Khi kết thúc thời gian thử việc, người sử dụng lao động thông báo kết quả. Nếu đạt yêu cầu, hai bên tiếp tục thực hiện hợp đồng lao động đã giao kết hoặc giao kết hợp đồng lao động.
+! Trần thời gian: 180 ngày với người quản lý doanh nghiệp; 60 ngày với công việc cần trình độ cao đẳng trở lên; 30 ngày với trình độ trung cấp, công nhân kỹ thuật; 06 ngày làm việc với công việc khác.
+! Lương thử việc ít nhất bằng 85% lương của công việc đó.
+
+@cham-dut-lao-dong | Chấm dứt hợp đồng lao động và thời hạn báo trước | nghỉ việc, báo trước, chấm dứt hợp đồng lao động | 45/2019/QH14:35, 45/2019/QH14:36, 45/2019/QH14:48
+1. Người lao động đơn phương chấm dứt hợp đồng phải báo trước: ít nhất 45 ngày với hợp đồng không xác định thời hạn; ít nhất 30 ngày với hợp đồng từ 12 đến 36 tháng; ít nhất 03 ngày làm việc với hợp đồng dưới 12 tháng; trừ trường hợp pháp luật cho phép không cần báo trước.
+2. Người sử dụng lao động chỉ được đơn phương chấm dứt trong các trường hợp và theo thời hạn báo trước quy định tại Điều 36 Bộ luật Lao động.
+3. Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt, hai bên thanh toán đầy đủ các khoản liên quan đến quyền lợi của mỗi bên.
+4. Người lao động bàn giao công việc, tài sản, tài khoản truy cập và dữ liệu trước ngày làm việc cuối cùng.
+! Không được giữ bản chính giấy tờ, văn bằng của người lao động.
+
+@bao-mat-lao-dong | Bảo mật và không cạnh tranh với người lao động | bảo mật nhân viên, không cạnh tranh, NCA, bí mật công nghệ | 45/2019/QH14:21, 50/2005/QH11:84
+1. Người lao động làm việc có liên quan trực tiếp đến bí mật kinh doanh, bí mật công nghệ cam kết giữ bí mật trong thời gian làm việc và [24] tháng sau khi nghỉ việc.
+2. Phạm vi bí mật gồm: danh sách và dữ liệu khách hàng, giá, mã nguồn, thiết kế hệ thống, kế hoạch kinh doanh chưa công bố.
+3. Trường hợp vi phạm, người lao động bồi thường thiệt hại thực tế có chứng cứ.
+4. Nếu có thỏa thuận hạn chế làm việc cho đối thủ cạnh tranh, các bên ghi rõ phạm vi công việc, địa bàn, thời hạn không quá [..] tháng và khoản hỗ trợ [..] đồng/tháng.
+! Thỏa thuận không cạnh tranh có rủi ro bị tranh cãi về hiệu lực do người lao động có quyền tự do việc làm. Nên giới hạn hẹp, có khoản hỗ trợ và tham khảo luật sư.
+
+@bao-lanh | Bảo lãnh thực hiện hợp đồng | bảo lãnh, bảo đảm thực hiện, bảo lãnh ngân hàng | 91/2015/QH13:292, 91/2015/QH13:335
+1. Trong vòng [10] ngày kể từ ngày ký, Bên B nộp cho Bên A bảo lãnh thực hiện hợp đồng do ngân hàng hoạt động hợp pháp tại Việt Nam phát hành, giá trị [..]% giá trị Hợp đồng, vô điều kiện, không hủy ngang và thanh toán khi có yêu cầu.
+2. Bảo lãnh có hiệu lực đến hết [30] ngày sau ngày nghiệm thu. Nếu tiến độ kéo dài, Bên B phải gia hạn bảo lãnh trước khi hết hạn ít nhất [10] ngày.
+3. Bên A được yêu cầu thanh toán bảo lãnh khi Bên B vi phạm nghĩa vụ và không khắc phục trong thời hạn đã thông báo.
+4. Bên A hoàn trả bảo lãnh trong vòng [07] ngày làm việc sau khi Bên B hoàn thành nghĩa vụ được bảo đảm.
+
+@gop-von | Góp vốn thành lập công ty TNHH | góp vốn, thành viên, vốn điều lệ, thỏa thuận góp vốn | 59/2020/QH14:46, 59/2020/QH14:47
+1. Vốn điều lệ của Công ty là [..] đồng. Thành viên [..] góp [..] đồng, chiếm [..]%, bằng [tiền mặt/tài sản].
+2. Các thành viên góp đủ và đúng loại tài sản đã cam kết trong thời hạn 90 ngày kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp.
+3. Tài sản góp vốn không phải Đồng Việt Nam, ngoại tệ tự do chuyển đổi, vàng phải được định giá và thể hiện thành Đồng Việt Nam. Tài sản có đăng ký quyền sở hữu phải làm thủ tục chuyển quyền sở hữu cho Công ty.
+4. Thành viên không góp đủ đúng hạn chỉ có quyền tương ứng với phần vốn đã góp và chịu trách nhiệm theo quy định của Luật Doanh nghiệp.
+5. Lợi nhuận được chia theo tỷ lệ phần vốn góp sau khi Công ty hoàn thành nghĩa vụ thuế, tài chính và bảo đảm thanh toán đủ các khoản nợ đến hạn.
+
+@nguoi-tieu-dung | Điều kiện giao dịch chung với người tiêu dùng | người tiêu dùng, điều kiện giao dịch chung, hợp đồng theo mẫu, website | 19/2023/QH15:23, 19/2023/QH15:24, 19/2023/QH15:25, 91/2015/QH13:406
+1. Điều kiện giao dịch chung này được công khai trên website và áp dụng cho khách hàng là người tiêu dùng kể từ thời điểm khách hàng xác nhận đồng ý.
+2. Trước khi giao kết, khách hàng được cung cấp đầy đủ thông tin về dịch vụ, giá, phí, thời hạn, điều kiện chấm dứt và có thời gian hợp lý để đọc.
+3. Khi thay đổi điều kiện, nhà cung cấp thông báo trước ít nhất [30] ngày. Khách hàng không đồng ý có quyền chấm dứt và được hoàn lại phí tương ứng thời gian chưa sử dụng.
+4. Khách hàng có quyền khiếu nại, khởi kiện theo quy định của pháp luật. Không điều khoản nào ở đây hạn chế các quyền đó.
+5. Trường hợp hiểu khác nhau, điều khoản được giải thích theo hướng có lợi cho người tiêu dùng.
+! Dịch vụ thuộc danh mục phải đăng ký hợp đồng theo mẫu, điều kiện giao dịch chung cần đăng ký trước khi áp dụng.
+
+@uy-quyen | Ủy quyền ký kết | ủy quyền, giấy ủy quyền, đại diện, người ký | 91/2015/QH13:141, 91/2015/QH13:562, 59/2020/QH14:12
+1. Bên ủy quyền ủy quyền cho Bên được ủy quyền thay mặt mình thực hiện công việc: [..].
+2. Phạm vi ủy quyền: [ký hợp đồng có giá trị không quá .. đồng]. Bên được ủy quyền không được ủy quyền lại khi chưa có đồng ý bằng văn bản.
+3. Thời hạn ủy quyền từ ngày [..] đến ngày [..] hoặc khi có văn bản chấm dứt ủy quyền.
+4. Bên được ủy quyền phải thông báo cho bên giao dịch về phạm vi đại diện và báo cáo kết quả thực hiện cho Bên ủy quyền.
+! Trước khi ký hợp đồng, kiểm tra người ký là người đại diện theo pháp luật hoặc có giấy ủy quyền đúng phạm vi, còn thời hạn.

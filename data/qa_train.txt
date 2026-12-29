@@ -1,0 +1,124 @@
+# Hỏi đáp tình huống viết tay. "? câu hỏi | căn cứ (số hiệu:điều, thứ tự = [1], [2]...)" rồi câu trả lời.
+
+? Hợp đồng dịch vụ phần mềm giữa hai công ty ghi phạt vi phạm 20%, có được không? | 36/2005/QH11:301, 91/2015/QH13:418
+**Không được áp dụng trọn mức 20%.** Hợp đồng dịch vụ giữa hai công ty là hợp đồng thương mại nên tổng mức phạt không quá 8% giá trị phần nghĩa vụ bị vi phạm [1]. Nguyên tắc "các bên tự thỏa thuận mức phạt" của Bộ luật Dân sự có ngoại lệ khi luật liên quan quy định khác [2], và Luật Thương mại chính là quy định khác đó.
+
+Nên sửa về tối đa 8% và ghi thêm quyền yêu cầu bồi thường thiệt hại thực tế.
+
+? Hợp đồng không ghi điều khoản phạt thì có đòi phạt được không? | 36/2005/QH11:300, 36/2005/QH11:307
+**Không.** Phạt vi phạm chỉ áp dụng khi hợp đồng có thỏa thuận [1]. Nếu không có thỏa thuận phạt, bên bị vi phạm chỉ có quyền yêu cầu bồi thường thiệt hại [2] và phải chứng minh tổn thất.
+
+? Có vừa phạt vừa đòi bồi thường được không trong hợp đồng mua bán giữa hai doanh nghiệp? | 36/2005/QH11:307, 91/2015/QH13:418
+**Được, nếu hợp đồng có thỏa thuận phạt vi phạm.** Khi đó bên bị vi phạm có quyền áp dụng cả hai chế tài [1].
+
+Lưu ý: nếu quan hệ chỉ chịu sự điều chỉnh của Bộ luật Dân sự thì phải thỏa thuận rõ là vừa phạt vừa bồi thường, nếu không bên vi phạm chỉ phải chịu phạt [2].
+
+? Bên mua trả tiền trễ 2 tháng, hợp đồng không ghi lãi chậm trả, tôi có tính lãi được không? | 36/2005/QH11:306
+**Có.** Bên bị vi phạm có quyền yêu cầu tiền lãi trên số tiền chậm trả theo lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán, tương ứng với thời gian chậm trả [1]. Vì vậy hợp đồng không ghi lãi vẫn đòi được.
+
+Việc cần làm: gửi công văn nhắc nợ nêu số tiền, ngày đến hạn, cách tính lãi và thời hạn thanh toán.
+
+? Cho bạn vay 100 triệu lãi 3%/tháng có hợp pháp không? | 91/2015/QH13:468
+**Phần lãi vượt trần không có hiệu lực.** Lãi 3%/tháng tương đương 36%/năm, trong khi lãi suất thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ khi luật khác có quy định khác [1]. Phần vượt 20%/năm (16%/năm) không có hiệu lực; khoản vay gốc và phần lãi trong giới hạn vẫn được tính.
+
+? Tôi đặt cọc mua nhà 200 triệu, bên bán đổi ý không bán nữa thì được trả bao nhiêu? | 91/2015/QH13:328
+**400 triệu đồng, nếu hai bên không có thỏa thuận khác.** Bên nhận đặt cọc từ chối giao kết, thực hiện hợp đồng thì phải trả lại tài sản đặt cọc (200 triệu) và một khoản tiền tương đương giá trị tài sản đặt cọc (200 triệu) [1].
+
+Hãy giữ giấy đặt cọc, chứng từ chuyển tiền và bằng chứng bên bán từ chối.
+
+? Tôi đặt cọc thuê mặt bằng rồi không thuê nữa có lấy lại cọc được không? | 91/2015/QH13:328
+**Thông thường là không.** Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc, trừ trường hợp có thỏa thuận khác [1]. Bạn nên xem lại giấy đặt cọc có điều khoản hoàn cọc hay không và có thể thương lượng với bên cho thuê.
+
+? Giá nguyên liệu tăng gấp đôi, công ty tôi có thể viện dẫn bất khả kháng để không giao hàng không? | 91/2015/QH13:156, 91/2015/QH13:420
+**Khó được chấp nhận là bất khả kháng.** Sự kiện bất khả kháng phải xảy ra khách quan, không thể lường trước và không thể khắc phục dù đã áp dụng mọi biện pháp cần thiết [1]. Giá tăng thường làm việc thực hiện tốn kém hơn chứ không làm cho không thể thực hiện.
+
+Hướng phù hợp hơn là yêu cầu đàm phán lại do hoàn cảnh thay đổi cơ bản, nhưng phải chứng minh đủ cả năm điều kiện luật định [2]. Trong lúc đàm phán vẫn phải tiếp tục thực hiện nghĩa vụ, trừ khi có thỏa thuận khác.
+
+? Khách hàng dùng dịch vụ cloud của tôi muốn hủy hợp đồng giữa chừng thì sao? | 91/2015/QH13:520, 91/2015/QH13:428
+Trước hết xem điều khoản chấm dứt trong hợp đồng. Nếu hợp đồng không quy định:
+
+- Khách có quyền đơn phương chấm dứt khi việc tiếp tục không có lợi cho họ, nhưng phải báo trước một thời gian hợp lý, trả tiền phần dịch vụ đã thực hiện và bồi thường thiệt hại [1].
+- Nếu bạn vi phạm nghiêm trọng nghĩa vụ, khách được chấm dứt mà không phải bồi thường [2].
+
+Việc cần làm: đối soát phần dịch vụ đã dùng, thỏa thuận ngày dừng và lập biên bản thanh lý.
+
+? Tranh chấp hợp đồng thương mại để quá 2 năm có kiện được không? | 36/2005/QH11:319, 91/2015/QH13:429
+Thời hiệu khởi kiện tranh chấp thương mại là 02 năm kể từ khi quyền và lợi ích hợp pháp bị xâm phạm [1]; với hợp đồng dân sự là 03 năm kể từ ngày biết hoặc phải biết quyền lợi bị xâm phạm [2].
+
+Vì vậy **quá 2 năm là rủi ro lớn** với tranh chấp thương mại. Cần kiểm tra thời điểm bắt đầu tính và việc bên kia có thừa nhận nợ hoặc có sự kiện làm thời hiệu bắt đầu lại hay không. Vấn đề này nên hỏi luật sư ngay.
+
+? Email xác nhận đơn hàng có được coi là hợp đồng không? | 91/2015/QH13:385, 20/2023/QH15:35, 20/2023/QH15:38
+**Có thể có.** Hợp đồng là sự thỏa thuận về xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ [1]; đề nghị và chấp nhận giao kết có thể thực hiện qua thông điệp dữ liệu [2]. Thông báo dưới dạng thông điệp dữ liệu có giá trị như văn bản giấy [3].
+
+Điều kiện: email phải thể hiện rõ hàng hóa, giá, số lượng và sự chấp nhận của người có thẩm quyền.
+
+? Hợp đồng ký bằng chữ ký số có giá trị như ký tay không? | 20/2023/QH15:23
+**Có.** Chữ ký số có giá trị pháp lý tương đương chữ ký của cá nhân đó trong văn bản giấy, và chữ ký điện tử không bị phủ nhận giá trị pháp lý chỉ vì ở dạng điện tử [1]. Nên kiểm tra chứng thư số còn hiệu lực tại thời điểm ký và lưu tệp gốc.
+
+? Phụ lục ghi khác hợp đồng chính thì theo cái nào? | 91/2015/QH13:403
+**Về nguyên tắc theo hợp đồng chính.** Điều khoản phụ lục trái với hợp đồng thì không có hiệu lực, trừ khi có thỏa thuận khác. Nếu các bên chấp nhận phụ lục có điều khoản trái với hợp đồng thì coi như điều khoản đó trong hợp đồng đã được sửa đổi [1].
+
+Vì vậy nên ghi rõ trong phụ lục: "Phụ lục này thay thế Điều ... của Hợp đồng".
+
+? Nhân viên nghỉ ngang không báo trước thì công ty được đòi gì? | 45/2019/QH14:40, 45/2019/QH14:35
+Nếu người lao động không báo trước đúng thời hạn [2] và không thuộc trường hợp được miễn báo trước thì đó là đơn phương chấm dứt trái pháp luật. Khi đó người lao động [1]:
+
+- không được trợ cấp thôi việc;
+- phải bồi thường nửa tháng tiền lương và tiền lương tương ứng những ngày không báo trước;
+- phải hoàn trả chi phí đào tạo theo Điều 62 Bộ luật Lao động (nếu có).
+
+Công ty vẫn phải trả đủ lương những ngày đã làm.
+
+? Công ty có được trừ lương nhân viên vì đi trễ không? | 45/2019/QH14:127, 45/2019/QH14:124
+**Không được phạt tiền hay cắt lương thay cho xử lý kỷ luật.** Đây là hành vi bị nghiêm cấm [1]. Công ty chỉ được áp dụng các hình thức: khiển trách, kéo dài thời hạn nâng lương không quá 06 tháng, cách chức, sa thải [2], đúng nội quy và trình tự.
+
+? Nhân viên lập trình tốt nghiệp đại học thử việc 3 tháng được không? | 45/2019/QH14:25
+**Không.** Công việc cần trình độ từ cao đẳng trở lên chỉ được thử việc không quá 60 ngày, và chỉ thử việc một lần đối với một công việc [1]. Ba tháng là vượt giới hạn, trừ khi đây là công việc của người quản lý doanh nghiệp (tối đa 180 ngày).
+
+? Lương thử việc bằng 70% lương chính thức có đúng luật không? | 45/2019/QH14:26
+**Không đúng.** Tiền lương thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó [1]. Công ty cần trả bù phần chênh lệch.
+
+? Làm thêm ngày chủ nhật được trả bao nhiêu? | 45/2019/QH14:98
+Nếu chủ nhật là ngày nghỉ hằng tuần của bạn, tiền lương làm thêm **ít nhất bằng 200%** đơn giá tiền lương hoặc tiền lương thực trả theo công việc đang làm. Các mức khác: ngày thường ít nhất 150%; ngày lễ, tết ít nhất 300%, chưa kể tiền lương ngày lễ, tết đối với người hưởng lương ngày [1].
+
+? Mã nguồn do công ty phần mềm viết theo hợp đồng thuộc về ai? | 50/2005/QH11:39, 50/2005/QH11:20
+**Thuộc bên đặt hàng, trừ khi có thỏa thuận khác.** Tổ chức, cá nhân giao kết hợp đồng với tác giả sáng tạo tác phẩm là chủ sở hữu các quyền tài sản [1], như sao chép, phân phối, làm tác phẩm phái sinh [2].
+
+Hợp đồng nên ghi rõ thời điểm chuyển quyền, phần mã nguồn có sẵn của bên phát triển và phần mềm nguồn mở được dùng.
+
+? Lộ dữ liệu khách hàng thì công ty phải báo trong bao lâu? | 91/2025/QH15:23
+**Chậm nhất 72 giờ** kể từ khi phát hiện hành vi vi phạm, công ty phải thông báo cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân nếu vi phạm có thể gây tổn hại đến quốc phòng, an ninh, trật tự, an toàn xã hội hoặc xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm, tài sản của chủ thể dữ liệu [1].
+
+Công ty cũng phải lập biên bản xác nhận vi phạm và phối hợp xử lý. Nếu chỉ là bên xử lý dữ liệu thì phải thông báo kịp thời cho bên kiểm soát.
+
+? Website tích sẵn ô đồng ý nhận quảng cáo cùng với điều khoản sử dụng có ổn không? | 91/2025/QH15:9
+**Không ổn.** Sự đồng ý phải tự nguyện, biết rõ thông tin, thể hiện đối với từng mục đích và không được kèm điều kiện bắt buộc phải đồng ý với mục đích khác [1]. Cần tách riêng ô đồng ý nhận quảng cáo, để trống mặc định và lưu được bằng chứng đồng ý.
+
+? Điều khoản "công ty được đơn phương thay đổi hợp đồng bất cứ lúc nào" với khách hàng cá nhân có hợp lệ không? | 19/2023/QH15:25
+**Không.** Trong hợp đồng với người tiêu dùng, hợp đồng theo mẫu và điều kiện giao dịch chung, tổ chức kinh doanh không được quy định cho phép mình đơn phương thay đổi hợp đồng đã giao kết [1].
+
+Nên sửa thành: thông báo trước một thời hạn, khách không đồng ý được quyền chấm dứt và hoàn phí tương ứng.
+
+? Hợp đồng ghi "tranh chấp giải quyết tại Trọng tài hoặc Tòa án" thì có vấn đề gì? | 54/2010/QH12:5, 36/2005/QH11:317
+Điều khoản này **dễ gây tranh cãi về thẩm quyền**. Trọng tài chỉ giải quyết khi các bên có thỏa thuận trọng tài [1], trong khi pháp luật cho phép chọn Trọng tài hoặc Tòa án [2]. Ghi cả hai khiến mỗi bên có thể chọn một nơi khác nhau.
+
+Nên chọn một cơ quan duy nhất; nếu chọn trọng tài thì ghi đúng tên trung tâm.
+
+? Giám đốc chi nhánh ký hợp đồng mà không có giấy ủy quyền thì sao? | 91/2015/QH13:141
+Người đại diện chỉ được giao dịch trong phạm vi đại diện, căn cứ vào quyết định của cơ quan có thẩm quyền, điều lệ, nội dung ủy quyền hoặc quy định khác của pháp luật [1]. Không có ủy quyền thì **có rủi ro công ty không bị ràng buộc bởi hợp đồng**.
+
+Việc cần làm: yêu cầu giấy ủy quyền, hoặc văn bản của công ty xác nhận, chấp thuận giao dịch.
+
+? Công ty TNHH một thành viên do tôi làm chủ có bắt buộc có Chủ tịch công ty không? | 59/2020/QH14:85
+**Có.** Công ty TNHH một thành viên do cá nhân làm chủ sở hữu có Chủ tịch công ty, Giám đốc hoặc Tổng giám đốc. Chủ sở hữu là Chủ tịch công ty và có thể kiêm hoặc thuê người khác làm Giám đốc, Tổng giám đốc [1]. Vì vậy một người có thể giữ cả hai chức danh.
+
+? Đăng ký vốn điều lệ 5 tỷ nhưng chưa góp thì bao lâu phải góp đủ? | 59/2020/QH14:47
+**Trong 90 ngày** kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp, không kể thời gian vận chuyển, nhập khẩu tài sản góp vốn và làm thủ tục chuyển quyền sở hữu tài sản [1]. Quy định này áp dụng cho công ty TNHH hai thành viên trở lên. Nếu không góp đủ, công ty phải điều chỉnh vốn theo luật.
+
+? Hợp đồng bằng miệng có giá trị không? | 36/2005/QH11:74, 91/2015/QH13:117
+**Có thể có giá trị.** Ví dụ hợp đồng dịch vụ được thể hiện bằng lời nói, văn bản hoặc hành vi cụ thể, trừ loại pháp luật yêu cầu bằng văn bản [1]. Hình thức chỉ là điều kiện có hiệu lực khi luật có quy định [2].
+
+Rủi ro chính là khó chứng minh. Nên xác nhận lại nội dung qua email hoặc văn bản.
+
+? Thỏa thuận buôn bán hàng cấm có đòi tiền được theo hợp đồng không? | 91/2015/QH13:123
+**Không thể dựa vào hợp đồng đó.** Giao dịch có mục đích, nội dung vi phạm điều cấm của luật hoặc trái đạo đức xã hội thì vô hiệu [1]. Ngoài ra hành vi mua bán hàng cấm có thể bị xử phạt hoặc truy cứu trách nhiệm hình sự. Bạn nên gặp luật sư.

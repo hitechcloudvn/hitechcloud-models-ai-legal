@@ -1,0 +1,11 @@
+torch
+transformers>=5
+peft
+pandas
+pyarrow
+beautifulsoup4
+lxml
+huggingface_hub
+gguf
+sentencepiece
+pytest
