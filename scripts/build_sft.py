@@ -4,13 +4,13 @@ import argparse, json, os, random, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from hitechcloud_legal import clauses as C
 from hitechcloud_legal.index import Index
-from hitechcloud_legal.prompts import REFUSE, ask_messages, focus, label, plain_messages
+from hitechcloud_legal.prompts import REFUSE, ask_messages, label, plain_messages
 from hitechcloud_legal.text import index_text, query_terms
 
 R = os.path.join(os.path.dirname(__file__), "..")
 ap = argparse.ArgumentParser()
 ap.add_argument("--db", default="build/legal.db"); ap.add_argument("--zalo"); ap.add_argument("--out", default="data/sft.jsonl")
-ap.add_argument("--n-zalo", type=int, default=380); ap.add_argument("--n-title", type=int, default=170); ap.add_argument("--n-hitech", type=int, default=90)
+ap.add_argument("--n-zalo", type=int, default=70); ap.add_argument("--n-title", type=int, default=40); ap.add_argument("--n-hitech", type=int, default=30)
 a = ap.parse_args()
 rnd = random.Random(2026)
 ix = Index(a.db)
@@ -57,17 +57,17 @@ for s, refs, ans in hand:
 LEAD = ["Theo {l} [{i}]:", "Vấn đề này được quy định tại {l} [{i}]:", "Căn cứ {l} [{i}]:"]
 
 
-def quote(text, s, limit=420):
-    f = focus(text, s, limit).split("\n")
-    body = [x for x in f[1:] if x != "(…)"]
-    return "\n".join("> " + x for x in body)
+def quote(text, limit=650):
+    """Chỉ trích nguyên vẹn. Cắt bớt điểm a), b) khi trích sẽ dạy model bỏ sót ý quan trọng."""
+    body = text.split("\n")[1:]
+    return "\n".join("> " + x for x in body) if len(text) <= limit else ""
 
 
 def grounded(kind, s, g, nneg):
     rows = [g] + negatives(s, [g], nneg)
     rnd.shuffle(rows)
     i = rows.index(g) + 1
-    body = quote(g["text"], s)
+    body = quote(g["text"])
     if len(body) < 40: return False
     tail = "\n\nLưu ý: văn bản này có phần đã hết hiệu lực, cần kiểm tra bản sửa đổi." if g["status"] == "Hết hiệu lực một phần" and rnd.random() < .5 else ""
     add(kind, ask_messages(s, rows, 600), rnd.choice(LEAD).format(l=label(g), i=i) + "\n\n" + body + tail)
@@ -102,6 +102,7 @@ TPL = ["{t} được quy định như thế nào?", "Pháp luật quy định g�
 rows = [dict(r) for r in ix.c.execute(f"SELECT * FROM art WHERE number IN ({','.join('?' * len(KEY))}) AND length(text) BETWEEN 200 AND 3000 AND length(title) BETWEEN 12 AND 90", KEY)]
 rows = [r for r in rows if f"{r['number']}:{r['article']}" not in held]
 rnd.shuffle(rows)
+rows = [g for g in rows if len(g["text"]) <= 650]
 for g in rows[:a.n_title]:
     t = g["title"][0].lower() + g["title"][1:]
     s = rnd.choice(TPL).format(t=t, d=g["doc"]); grounded("trich-dan", s[0].upper() + s[1:], g, 1)
@@ -109,13 +110,13 @@ for g in rows[:a.n_title]:
 # 4. Văn bản HiTechCloud
 rows = [dict(r) for r in ix.c.execute("SELECT * FROM art WHERE type='HiTechCloud' AND length(text) BETWEEN 250 AND 2500 AND length(title) BETWEEN 12 AND 90 AND text NOT LIKE '%[%' AND text NOT LIKE '%|%'")]
 rnd.shuffle(rows)
+rows = [g for g in rows if len(g["text"]) <= 650]
 for g in rows[:a.n_hitech]:
     grounded("hitechcloud", f"HiTechCloud quy định thế nào về {g['title'][0].lower() + g['title'][1:]}?", g, 1)
 
 # 5. Từ chối: căn cứ cùng lĩnh vực nhưng không chứa câu trả lời, hoặc câu hỏi ngoài phạm vi
 OFF = ["Thời tiết Hà Nội cuối tuần này thế nào?", "Giá vàng hôm nay bao nhiêu?", "Đội nào sẽ vô địch bóng đá năm nay?", "Cách nấu phở bò ngon?", "Nên mua cổ phiếu nào tuần này?", "Viết giúp tôi bài thơ về mùa thu.", "Tỷ giá đô la tuần tới tăng hay giảm?", "Làm sao để giảm cân nhanh?"]
-cand = [z for z in Z[used:] if len(z[0]) > 25][:85]
-allrows = [r for r in rows[a.n_hitech:]]
+cand = [z for z in Z[used:] if len(z[0]) > 25][:16]  # ít thôi: nhiều mẫu từ chối làm model từ chối oan
 for s, ref in cand:
     gn, ga = ref.split(":")
     law = [r for r in ix.search(s, 40, per_doc=2) if r["number"] != gn][-2:]

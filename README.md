@@ -106,7 +106,7 @@ python scripts/train_lora.py --base Qwen/Qwen3-1.7B --out adapter-moi
 LLAMA_CPP=~/llama.cpp scripts/export_gguf.sh Qwen/Qwen3-1.7B adapter-moi /tmp/export
 ```
 
-`data/sft.jsonl` có 753 mẫu: trích dẫn điều luật, soạn thảo, tình huống, từ chối khi thiếu căn cứ, rà soát, văn bản HiTechCloud. Huấn luyện trên 4 nhân CPU mất hơn một giờ.
+`data/sft.jsonl` có 444 mẫu: trích dẫn điều luật, soạn thảo, tình huống, từ chối khi thiếu căn cứ, rà soát, văn bản HiTechCloud. Huấn luyện trên 4 nhân CPU mất hơn một giờ.
 
 Kiểm thử và đo:
 
