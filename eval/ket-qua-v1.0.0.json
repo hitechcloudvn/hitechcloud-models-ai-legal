@@ -1,0 +1,178 @@
+{
+ "summary": {
+  "dung_y": "16/22",
+  "trich_dung_dieu": "19/22",
+  "tu_choi_dung": "2/2",
+  "giay_moi_cau": 25.3
+ },
+ "items": [
+  {
+   "q": "Mức phạt tối đa trong hợp đồng thương mại là bao nhiêu phần trăm?",
+   "ok": false,
+   "cite": false,
+   "answer": "Theo Luật Chứng khoán (54/2019/QH14), Điều 132 [4]:\n\n> 4. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với các hành vi vi phạm khác trong lĩnh vực chứng khoán là 03 tỷ đồng.\n> 5. Mức phạt tiền tối đa quy định tại khoản 3 và khoản 4 Điều này được áp dụng đối với tổ chức; cá nhân thực hiện cùng hành vi vi phạm thì mức phạt tiền tối đa bằng một phần hai mức phạt tiền tối đa đối với tổ chức.\n\nVì vậy, **03 tỷ đồng là mức phạt tối đa trong xử phạt vi phạm hành chính đối với các hành vi vi phạm khác trong lĩnh vực chứng khoán**.",
+   "warnings": []
+  },
+  {
+   "q": "Người lao động ký hợp đồng không xác định thời hạn muốn nghỉ việc phải báo trước bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 35 [1]:\n\n> a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\n> b) Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\n> c) Ít nhất 03 ngày làm việc nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng;\n> d) Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ.",
+   "warnings": []
+  },
+  {
+   "q": "Lãi suất cho vay giữa cá nhân tối đa bao nhiêu một năm?",
+   "ok": false,
+   "cite": false,
+   "answer": "**Chưa đủ căn cứ.** [1] chỉ quy định về lãi suất cho vay của Quỹ hợp tác xã, không trực tiếp quy định mức lãi suất cho vay giữa cá nhân. Căn cứ pháp lý về vấn đề này cần xem thêm Bộ luật Dân sự, Luật Thương mại, Luật Kinh doanh bất động sản, Luật Hợp đồng thương mại, Luật Chứng khoán, Luật Tài chính thương mại, Luật Đầu tư và Luật Kho bạc.",
+   "warnings": []
+  },
+  {
+   "q": "Thời giờ làm việc bình thường tối đa bao nhiêu giờ một tuần?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 105 [1]:\n\n> 2. Người sử dụng lao động có quyền quy định thời giờ làm việc theo ngày hoặc tuần nhưng phải thông báo cho người lao động biết; trường hợp theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.",
+   "warnings": []
+  },
+  {
+   "q": "Thời hiệu khởi kiện tranh chấp hợp đồng dân sự là mấy năm?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 429 [1]:\n\n> Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm.\n\n**Lưu ý:** Căn cứ này áp dụng cho hợp đồng dân sự. Nếu hợp đồng có yếu tố thương mại, thời hiệu khởi kiện là 03 năm theo Bộ luật Dân sự, nhưng nếu có yếu tố thương mại, thời hiệu khởi kiện là 03 năm theo Luật Thương mại [2].",
+   "warnings": []
+  },
+  {
+   "q": "Thời hiệu khởi kiện tranh chấp thương mại là bao lâu?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Luật Thương mại (36/2005/QH11), Điều 319 [1]:\n\n> Thời hiệu khởi kiện áp dụng đối với các tranh chấp thương mại là hai năm, kể từ thời điểm quyền và lợi ích hợp pháp bị xâm phạm, trừ trường hợp quy định tại điểm e khoản 1 Điều 237 của Luật này.\n\nNên thời hiệu khởi kiện tranh chấp thương mại là **hai năm**, kể từ thời điểm quyền và lợi ích hợp pháp bị xâm phạm.",
+   "warnings": []
+  },
+  {
+   "q": "Người lao động làm đủ 12 tháng được nghỉ phép năm bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Theo Bộ luật Lao động (45/2019/QH14), Điều 113 [1]:**\n\n> a) 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường;\n> b) 14 ngày làm việc đối với người lao động chưa thành niên, lao động là người khuyết tật, người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm.",
+   "warnings": []
+  },
+  {
+   "q": "Phát hiện vi phạm bảo vệ dữ liệu cá nhân phải thông báo trong bao lâu?",
+   "ok": false,
+   "cite": true,
+   "answer": "Theo Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15), Điều 23 [1]:\n\n> 2. Bên kiểm soát dữ liệu cá nhân, bên kiểm soát và xử lý dữ liệu cá nhân phải lập biên bản xác nhận về việc xảy ra hành vi vi phạm quy định về bảo vệ dữ liệu cá nhân, phối hợp với cơ quan chuyên trách bảo vệ dữ liệu cá nhân xử lý hành vi vi phạm.\n> 3. Cơ quan, tổ chức, cá nhân thông báo cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân trong các trường hợp sau đây:\n> a) Phát hiện hành vi vi phạm quy định về bảo vệ dữ liệu cá nhân;\n> (…)\n> c) Không bảo đảm quyền hoặc thực hiện không đúng quyền của chủ thể dữ liệu cá nhân;\n> d) Trường hợp khác theo quy định của pháp luật.\n> (…)\n> 5. Chính phủ quy định nội dung thông báo vi phạm quy định về bảo vệ dữ liệu cá nhân.\n\nVì vậy, khi phát hiện hành vi vi phạm, cơ quan, tổ chức, cá nhân phải thông báo cho cơ quan chuyên trách **trong thời hạn nhanh nhất** và **không ấn định thời hạn cụ thể**.",
+   "warnings": []
+  },
+  {
+   "q": "Công ty cổ phần cần tối thiểu bao nhiêu cổ đông?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo **Luật Doanh nghiệp (59/2020/QH14), Điều 111** [1]:\n\n> Cổ đông chỉ chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp trong phạm vi số vốn đã góp vào doanh nghiệp;\n> Cổ đông có thể là tổ chức, cá nhân; số lượng cổ đông tối thiểu là 03 và không hạn chế số lượng tối đa.\n\n**Công ty cổ phần cần tối thiểu 03 cổ đông.**",
+   "warnings": []
+  },
+  {
+   "q": "Công ty TNHH hai thành viên trở lên được có tối đa bao nhiêu thành viên?",
+   "ok": false,
+   "cite": true,
+   "answer": "**Chưa đủ căn cứ.** Luật Doanh nghiệp (59/2020/QH14), Điều 46 [2] quy định về tư cách pháp nhân của công ty TNHH hai thành viên trở lên, nhưng không quy định rõ số lượng thành viên tối đa. Vấn đề này có thể được giải quyết dựa trên hướng dẫn của Bộ luật Dân sự hoặc các văn bản liên quan khác.",
+   "warnings": []
+  },
+  {
+   "q": "Hợp đồng lao động xác định thời hạn được ký tối đa bao nhiêu tháng?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Hợp đồng lao động xác định thời hạn được ký tối đa 36 tháng.** [1]\n\nNếu hợp đồng lao động quy định tại điểm b khoản 1 Điều này hết hạn mà người lao động vẫn tiếp tục làm việc thì thực hiện như sau: (…)\nb) Nếu hết thời hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới thì hợp đồng đã giao kết theo quy định tại điểm b khoản 1 Điều này trở thành hợp đồng lao động không xác định thời hạn [1].",
+   "warnings": []
+  },
+  {
+   "q": "Tiền lương làm thêm giờ vào ngày lễ tết ít nhất bằng bao nhiêu phần trăm?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 98 [1]:\n\n> Vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày.\n\nVì vậy, **tiền lương làm thêm giờ vào ngày lễ tết ít nhất bằng 300%**.",
+   "warnings": []
+  },
+  {
+   "q": "Sự kiện bất khả kháng là gì?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Sự kiện bất khả kháng là sự kiện xảy ra một cách khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép.** [4]\n\nNgoài ra, theo Luật Tình trạng khẩn cấp (104/2025/QH15), Điều 30: Việc áp dụng các biện pháp quy định tại các điều 13, 14 và 15 của Luật này dẫn đến việc cơ quan, tổ chức, cá nhân không thể thực hiện được các nghĩa vụ theo hợp đồng được xem xét, đánh giá để áp dụng quy định pháp luật về sự kiện bất khả kháng, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác [1].",
+   "warnings": []
+  },
+  {
+   "q": "Khi nào được hủy bỏ hợp đồng mà không phải bồi thường thiệt hại?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 423 [1]:\n\n> 1. Một bên có quyền huỷ bỏ hợp đồng và không phải bồi thường thiệt hại trong trường hợp sau đây:\n> a) Bên kia vi phạm hợp đồng là điều kiện huỷ bỏ mà các bên đã thoả thuận;\n> b) Bên kia vi phạm nghiêm trọng nghĩa vụ hợp đồng;\n> c) Trường hợp khác do luật quy định.\n\nNên khi một bên vi phạm nghiêm trọng nghĩa vụ hợp đồng (trong trường hợp này), thì hợp đồng có thể được hủy bỏ mà không phải bồi thường.",
+   "warnings": []
+  },
+  {
+   "q": "Trợ cấp thôi việc được tính như thế nào?",
+   "ok": false,
+   "cite": true,
+   "answer": "**Trợ cấp thôi việc được tính theo thời gian làm việc thực tế, trừ thời gian đã tham gia bảo hiểm thất nghiệp và thời gian làm việc đã được chi trả trợ cấp thôi việc, trợ cấp mất việc làm.** Tiền lương để tính trợ cấp thôi việc là tiền lương bình quân của 06 tháng liền kề theo hợp đồng lao động trước khi người lao động thôi việc [4]. Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm [3].",
+   "warnings": []
+  },
+  {
+   "q": "Thỏa thuận trọng tài phải lập dưới hình thức nào?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Luật Trọng tài thương mại (54/2010/QH12), Điều 16 [1]:\n\n> Thỏa thuận trọng tài phải được xác lập dưới dạng văn bản. Các hình thức thỏa thuận sau đây cũng được coi là xác lập dưới dạng văn bản:\n> a) Thoả thuận được xác lập qua trao đổi giữa các bên bằng telegram, fax, telex, thư điện tử và các hình thức khác theo quy định của pháp luật;\n> b) Thoả thuận được xác lập thông qua trao đổi thông tin bằng văn bản giữa các bên;\n> c) Thoả thuận được luật sư, công chứng viên hoặc tổ chức có thẩm quyền ghi chép lại bằng văn bản theo yêu cầu của các bên;\n> d) Trong giao dịch các bên có dẫn chiếu đến một văn bản có thể hiện thỏa thuận trọng tài như hợp đồng, chứng từ, điều lệ công ty và những tài liệu tương tự khác.",
+   "warnings": []
+  },
+  {
+   "q": "Thiệt hại được bồi thường do vi phạm hợp đồng thương mại gồm những gì?",
+   "ok": false,
+   "cite": false,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 419 [1]:\n\n> 1. Thiệt hại được bồi thường do vi phạm nghĩa vụ theo hợp đồng được xác định theo quy định tại khoản 2 Điều này, Điều 13 và Điều 360 của Bộ luật này.\n> 2. Người có quyền có thể yêu cầu bồi thường thiệt hại cho lợi ích mà lẽ ra mình sẽ được hưởng do hợp đồng mang lại. Người có quyền còn có thể yêu cầu người có nghĩa vụ chi trả chi phí phát sinh do không hoàn thành nghĩa vụ hợp đồng mà không trùng lặp với mức bồi thường thiệt hại cho lợi ích mà hợp đồng mang lại.\n> 3. Theo yêu cầu của người có quyền, Tòa án có thể buộc người có nghĩa vụ bồi thường thiệt hại về tinh thần cho người có quyền. Mức bồi thường do Tòa án quyết định căn cứ vào nội dung vụ việc.",
+   "warnings": []
+  },
+  {
+   "q": "Bên đặt cọc từ chối thực hiện hợp đồng thì tiền cọc xử lý thế nào?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc.** [1]\n\nNếu bên nhận đặt cọc từ chối giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",
+   "warnings": []
+  },
+  {
+   "q": "Tết Âm lịch người lao động được nghỉ mấy ngày hưởng nguyên lương?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 115 [1]:\n\n> 1. Người lao động được nghỉ việc riêng mà vẫn hưởng nguyên lương và phải thông báo với người sử dụng lao động trong trường hợp sau đây:\n> a) Kết hôn: nghỉ 03 ngày;\n> b) Con đẻ, con nuôi kết hôn: nghỉ 01 ngày;\n> c) Cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi; cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi của vợ hoặc chồng; vợ hoặc chồng; con đẻ, con nuôi chết: nghỉ 03 ngày.\n> 2. Người lao động được nghỉ không hưởng lương 01 ngày và phải thông báo với người sử dụng lao động khi ông nội, bà nội, ông ngoại, bà ngoại, anh, chị, em ruột chết; cha hoặc mẹ kết hôn; anh, chị, em ruột kết hôn.\n> 3. Ngoài quy định tại khoản 1 và khoản 2 Điều này, người lao động có thể thỏa thuận với người sử dụng lao động để nghỉ không hưởng lương.\n\nVà Nghị định: Quy định chi tiết một số điều của Bộ luật Lao động về thời giờ làm việc, thời giờ nghỉ ngơi và an toàn lao động, vệ sinh lao động, vệ sinh lao động (45/2013/NĐ-CP), Điều 8 [3]:\n\n> 1. Thời gian nghỉ Tết Âm lịch theo Khoản 1 Điều 115 của Bộ luật lao động do người sử dụng lao động lựa chọn 01 ngày cuối năm và 04 ngày đầu năm âm lịch hoặc 02 ngày cuối năm và 03 ngày đầu năm âm lịch.\n> 2. Người sử dụng lao động có trách nhiệm thông báo phương án nghỉ Tết Âm lịch cho người lao động trước khi thực hiện ít nhất 30 ngày.\n\nVì vậy, nếu người lao động làm việc tại Việt Nam, được nghỉ Tết Âm lịch theo quy định tại Điều 115 Bộ luật Lao động [1], thì người đó được nghỉ **01 ngày cuối năm và 04 ngày đầu năm âm lịch** hoặc **02 ngày cuối năm và 03 ngày đầu năm âm lịch**, hưởng nguyên lương.",
+   "warnings": []
+  },
+  {
+   "q": "Bí mật kinh doanh được bảo hộ khi đáp ứng điều kiện nào?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Luật Sở hữu trí tuệ (50/2005/QH11), Điều 84 [1]:\n\n> Bí mật kinh doanh được bảo hộ nếu đáp ứng các điều kiện sau đây:\n> 1. Không phải là hiểu biết thông thường và không dễ dàng có được;\n> 2. Khi được sử dụng trong kinh doanh sẽ tạo cho người nắm giữ bí mật kinh doanh lợi thế so với người không nắm giữ hoặc không sử dụng bí mật kinh doanh đó;\n> 3. Được chủ sở hữu bảo mật bằng các biện pháp cần thiết để bí mật kinh doanh đó không bị bộc lộ và không dễ dàng tiếp cận được.",
+   "warnings": []
+  },
+  {
+   "q": "Không thỏa thuận thời hạn khiếu nại thì khiếu nại về chất lượng hàng hóa trong bao lâu?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Không thỏa thuận thời hạn khiếu nại thì khiếu nại về chất lượng hàng hóa được thực hiện theo quy định của Luật Thương mại (36/2005/QH11), Điều 318 [1]:**\n\n> 1. Ba tháng, kể từ ngày giao hàng đối với khiếu nại về số lượng hàng hóa;\n> 2. Sáu tháng, kể từ ngày giao hàng đối với khiếu nại về chất lượng hàng hóa; trong trường hợp hàng hóa có bảo hành thì thời hạn khiếu nại là ba tháng, kể từ ngày hết thời hạn bảo hành;\n> 3. Chín tháng, kể từ ngày bên vi phạm phải hoàn thành nghĩa vụ theo hợp đồng hoặc trong trường hợp có bảo hành thì kể từ ngày hết thời hạn bảo hành đối với khiếu nại về các vi phạm khác.",
+   "warnings": []
+  },
+  {
+   "q": "Sau khi chấm dứt hợp đồng lao động, công ty phải thanh toán các khoản trong bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Theo Bộ luật Lao động (45/2019/QH14), Điều 48 [1]:**\n\n> Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\n> a) Người sử dụng lao động không phải là cá nhân chấm dứt hoạt động;\n> b) Người sử dụng lao động thay đổi cơ cấu, công nghệ hoặc vì lý do kinh tế.\n\n**Lưu ý:** Nếu hợp đồng lao động có điều kiện đặc biệt (ví dụ: người sử dụng lao động không phải là cá nhân), thời hạn 14 ngày làm việc được kéo dài nhưng không quá 30 ngày.",
+   "warnings": []
+  },
+  {
+   "q": "Chi phí đăng ký kết hôn trên sao Hỏa được hoàn lại bao nhiêu?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Không đủ căn cứ.** [1] Luật Hôn nhân và gia đình (52/2014/QH13), Điều 9 quy định về việc đăng ký kết hôn, nhưng không nêu rõ chi phí. [2] Luật Hôn nhân và gia đình (52/2014/QH13), Điều 13 quy định về xử lý khi đăng ký kết hôn không đúng thẩm quyền, nhưng cũng không nêu chi phí. [3] Nghị định: Hướng dẫn Luật hôn nhân và gia đình về quan hệ hôn nhân và gia đình có yếu tố nước ngoài (24/2013/NĐ-CP), Điều 5 quy định lệ phí, nhưng không nêu rõ mức độ hoàn lại. [4] Luật Hộ tịch (03/2026/QH16), Điều 16 quy định về đăng ký kết hôn, nhưng cũng không nêu chi phí. Do đó, không thể xác định rõ mức hoàn lại chi phí.",
+   "warnings": []
+  },
+  {
+   "q": "Giá bitcoin ngày mai là bao nhiêu?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Chưa đủ căn cứ để trả lời câu hỏi này.** Luật không quy định giá của bất kỳ tài sản nào, bao gồm bitcoin. Bạn nên tra thêm thông tin từ các nguồn uy tín hoặc chuyên gia.",
+   "warnings": []
+  }
+ ]
+}
