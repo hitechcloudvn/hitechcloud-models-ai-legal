@@ -20,7 +20,7 @@ jobs:
       - name: Kiểm tổng SHA256 rồi phát hành
         env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}" }
         run: |
-          cp models/Modelfile data/manifest.json data/thong-ke.json ra/
+          cp models/Modelfile data/manifest.json data/thong-ke.json LICENSE NOTICE LICENSES/Apache-2.0.txt ra/
           (cd ra && for f in SHA256SUMS-*; do sha256sum -c "$f"; done)
           mkdir -p cu
           if gh release view "$TAG" >/dev/null 2>&1; then gh release download "$TAG" --pattern "ket-qua-*.json" --dir cu || true

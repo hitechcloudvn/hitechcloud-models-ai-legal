@@ -10,6 +10,7 @@
 import glob, json, os, re, subprocess, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 M = json.load(open(f"{R}/configs/models.json"))["models"]
+MOC = f"{R}/eval/ket-qua-v1.0.0-kho-moi.json"
 
 
 def out(k, v):
@@ -58,8 +59,11 @@ def score(path):
 
 def grade(name, new, old=None):
     th, a = next(m["nguong"] for m in M if m["ten"] == name), score(new); bad = [f"{k} {a[k]:.0%} dưới ngưỡng {v:.0%}" for k, v in th.items() if a[k] < v]
+    mean = lambda s: (2 * s["dung_y"] + s["trich_dung_dieu"]) / 3
+    # mốc: điểm v1.0.0 trên cùng kho dữ liệu. Đạt ngưỡng mà kém mốc quá 2 điểm phần trăm (khoảng 2 câu) thì vẫn không phát hành
+    if mean(a) < mean(c := score(MOC)) - .02: bad.append(f"kém v1.0.0 ({mean(a):.1%} so với {mean(c):.1%})")
     if old and os.path.exists(old):
-        b = score(old); mean = lambda s: (2 * s["dung_y"] + s["trich_dung_dieu"]) / 3
+        b = score(old)
         print("bản cũ:", {k: f"{v:.0%}" for k, v in b.items()})
         if mean(a) <= mean(b): bad.append(f"không hơn bản đang có ({mean(a):.1%} so với {mean(b):.1%})")
     print(name, {k: f"{v:.0%}" for k, v in a.items()}); print("KHÔNG ĐẠT: " + "; ".join(bad) if bad else "ĐẠT")

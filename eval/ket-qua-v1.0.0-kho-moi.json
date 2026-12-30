@@ -1,0 +1,868 @@
+{
+ "tong_hop": {
+  "qa_eval.jsonl": {
+   "dung_y": "17/22",
+   "trich_dung_dieu": "19/22",
+   "doc_hieu": "17/19",
+   "tu_choi_dung": "2/2",
+   "cau_co_so_la": 0,
+   "giay_moi_cau": 30.2
+  },
+  "qa_mo_rong.jsonl": {
+   "dung_y": "54/59",
+   "trich_dung_dieu": "43/59",
+   "doc_hieu": "48/50",
+   "tu_choi_dung": "2/6",
+   "cau_co_so_la": 1,
+   "giay_moi_cau": 23.7
+  }
+ },
+ "chi_tiet": [
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Mức phạt tối đa trong hợp đồng thương mại là bao nhiêu phần trăm?",
+   "ok": false,
+   "cite": false,
+   "answer": "**Chưa đủ căn cứ.** [1] Luật Xử lý vi phạm hành chính (15/2012/QH13), Điều 24 — có phần đã hết hiệu lực quy định về mức phạt tối đa trong lĩnh vực quản lý nhà nước đối với cá nhân được quy định như sau: \"i) Phạt tiền đến 500.000.000 đồng: xây dựng; lâm nghiệp; đất đai; quản lý tổng hợp tài nguyên và bảo vệ môi trường biển và hải đảo; kinh doanh bất động sản;...\". [2] Luật Chứng khoán (54/2019/QH14), Điều 132 — có phần đã hết hiệu lực quy định về mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với các hành vi vi phạm khác trong lĩnh vực chứng khoán là 03 tỷ đồng. [3] Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15), Điều 8 quy định mức phạt tối đa trong xử phạt vi phạm hành chính đối với hành vi mua, bán dữ liệu cá nhân là 10 lần khoản thu có được từ hành vi vi phạm; trường hợp không có khoản thu từ hành vi vi phạm hoặc mức phạt tính theo khoản thu có được từ hành vi vi phạm thấp hơn mức phạt tiền tối đa quy định tại khoản 5 Điều này thì áp dụng mức phạt tiền theo quy định tại khoản 5 Điều này.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Người lao động ký hợp đồng không xác định thời hạn muốn nghỉ việc phải báo trước bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 35 [1]:\n\n> a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;\n> b) Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;\n> c) Ít nhất 03 ngày làm việc nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng;\n> d) Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Lãi suất cho vay giữa cá nhân tối đa bao nhiêu một năm?",
+   "ok": false,
+   "cite": false,
+   "answer": "**Theo Nghị định: Về mức lãi suất tiền gửi và cho vay của Ngân hàng Nhà nước (99-HĐBT), Điều 2 [3]:**\n\n> Tổng Giám đốc Ngân hàng Nhà nước quy định cụ thể trong từng thời gian lãi suất các loại tiền gửi; lãi suất cho vay vốn lưu động ngoài hạn mức tín dụng; lãi suất cho vay đối với tư nhân, cá nhân; lãi suất tiền gửi, tiền vay giữa Ngân hàng Nhà nước với các Ngân hàng chuyên nghiệp; lãi suất phạt đối với các khoản nợ quá hạn.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Thời giờ làm việc bình thường tối đa bao nhiêu giờ một tuần?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 105 [1]:\n\n> 1. Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.\n> 2. Người sử dụng lao động có quyền quy định thời giờ làm việc theo ngày hoặc tuần nhưng phải thông báo cho người lao động biết; trường hợp theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.\n> 3. Người sử dụng lao động có trách nhiệm bảo đảm giới hạn thời gian làm việc tiếp xúc với yếu tố nguy hiểm, yếu tố có hại đúng theo quy chuẩn kỹ thuật quốc gia và pháp luật có liên quan.\n\nNên thời giờ làm việc bình thường tối đa là **48 giờ trong 01 tuần**.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Thời hiệu khởi kiện tranh chấp hợp đồng dân sự là mấy năm?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 429 [1]:\n\n> Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm.\n\nNên thời hiệu khởi kiện tranh chấp hợp đồng dân sự là **03 năm**.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Thời hiệu khởi kiện tranh chấp thương mại là bao lâu?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Luật Thương mại (36/2005/QH11), Điều 319 [1]:\n\n> Thời hiệu khởi kiện áp dụng đối với các tranh chấp thương mại là hai năm, kể từ thời điểm quyền và lợi ích hợp pháp bị xâm phạm, trừ trường hợp quy định tại điểm e khoản 1 Điều 237 của Luật này.\n\nNếu có sự mâu thuẫn giữa luật chuyên ngành và Luật Thương mại, thì áp dụng Luật Thương mại.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Người lao động làm đủ 12 tháng được nghỉ phép năm bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 113 [1]:\n\n> a) 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường;\n> b) 14 ngày làm việc đối với người lao động chưa thành niên, lao động là người khuyết tật, người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Phát hiện vi phạm bảo vệ dữ liệu cá nhân phải thông báo trong bao lâu?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15), Điều 23 [1]:\n\n> 2. Bên kiểm soát dữ liệu cá nhân, bên kiểm soát và xử lý dữ liệu cá nhân phải lập biên bản xác nhận về việc xảy ra hành vi vi phạm quy định về bảo vệ dữ liệu cá nhân, phối hợp với cơ quan chuyên trách bảo vệ dữ liệu cá nhân xử lý hành vi vi phạm.\n> 3. Cơ quan, tổ chức, cá nhân thông báo cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân trong các trường hợp sau đây:\n> a) Phát hiện hành vi vi phạm quy định về bảo vệ dữ liệu cá nhân;\n> (…)\n> c) Không bảo đảm quyền hoặc thực hiện không đúng quyền của chủ thể dữ liệu cá nhân;\n> d) Trường hợp khác theo quy định của pháp luật.\n> (…)\n> 5. Chính phủ quy định nội dung thông báo vi phạm quy định về bảo vệ dữ liệu cá nhân.\n\nVì vậy, khi phát hiện hành vi vi phạm, cơ quan, tổ chức, cá nhân phải thông báo cho cơ quan chuyên trách **trong thời hạn 72 giờ** theo luật định [1].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Công ty cổ phần cần tối thiểu bao nhiêu cổ đông?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Luật Doanh nghiệp (59/2020/QH14), Điều 111 [1]:\n\n> Cổ đông chỉ chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp trong phạm vi số vốn đã góp vào doanh nghiệp;\n> Cổ đông có thể là tổ chức, cá nhân; số lượng cổ đông tối thiểu là 03 và không hạn chế số lượng tối đa.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Công ty TNHH hai thành viên trở lên được có tối đa bao nhiêu thành viên?",
+   "ok": false,
+   "cite": true,
+   "answer": "Theo Luật Doanh nghiệp (59/2020/QH14), Điều 46 [1]:\n\n> 2. Công ty trách nhiệm hữu hạn hai thành viên trở lên có tư cách pháp nhân kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp.\n> 3. Công ty trách nhiệm hữu hạn hai thành viên trở lên không được phát hành cổ phần, trừ trường hợp để chuyển đổi thành công ty cổ phần.\n> 4. Công ty trách nhiệm hữu hạn hai thành viên trở lên được phát hành trái phiếu theo quy định của Luật này và quy định khác của pháp luật có liên quan; việc phát hành trái phiếu riêng lẻ phải tuân thủ quy định tại Điều 128 và Điều 129 của Luật này.\n\nCông ty TNHH hai thành viên trở lên có tối đa **2 thành viên**.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Hợp đồng lao động xác định thời hạn được ký tối đa bao nhiêu tháng?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Hợp đồng lao động xác định thời hạn được ký tối đa 36 tháng.** [1]\n\nNếu hợp đồng lao động quy định tại điểm b khoản 1 Điều này hết hạn mà người lao động vẫn tiếp tục làm việc thì thực hiện như sau:\n\n- Nếu hết hạn 30 ngày kể từ ngày hợp đồng lao động hết hạn mà hai bên không ký kết hợp đồng lao động mới thì hợp đồng đã giao kết theo quy định tại điểm b khoản 1 Điều này trở thành hợp đồng lao động không xác định thời hạn [1].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Tiền lương làm thêm giờ vào ngày lễ tết ít nhất bằng bao nhiêu phần trăm?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 98 [1]:\n\n> Vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày.\n\nVì vậy, **tiền lương làm thêm giờ vào ngày lễ tết ít nhất bằng 300%**.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Sự kiện bất khả kháng là gì?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Sự kiện bất khả kháng** là sự kiện xảy ra một cách khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép [4].\n\nNgoài ra, theo Luật Tình trạng khẩn cấp (104/2025/QH15), Điều 30:\n\n> Việc áp dụng các biện pháp quy định tại các điều 13, 14 và 15 của Luật này dẫn đến việc cơ quan, tổ chức, cá nhân không thể thực hiện được các nghĩa vụ theo hợp đồng được xem xét, đánh giá để áp dụng quy định pháp luật về sự kiện bất khả kháng, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác [1].\n\nNên khi xác định sự kiện bất khả kháng, cần xem xét cả hai yếu tố: khách quan (không thể lường trước và không thể khắc phục) và chủ quan (không thể áp dụng mọi biện pháp cần thiết).",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Khi nào được hủy bỏ hợp đồng mà không phải bồi thường thiệt hại?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 423 [1]:\n\n> 1. Một bên có quyền huỷ bỏ hợp đồng và không phải bồi thường thiệt hại trong trường hợp sau đây:\n> a) Bên kia vi phạm hợp đồng là điều kiện huỷ bỏ mà các bên đã thoả thuận;\n> b) Bên kia vi phạm nghiêm trọng nghĩa vụ hợp đồng;\n> c) Trường hợp khác do luật quy định.\n\nVì vậy, nếu một bên có quyền huỷ bỏ hợp đồng mà không phải bồi thường thiệt hại thì phải đáp ứng đủ hai điều kiện: (a) và (b).",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Trợ cấp thôi việc được tính như thế nào?",
+   "ok": false,
+   "cite": true,
+   "answer": "**Trợ cấp thôi việc được tính theo thời gian làm việc thực tế trừ thời gian đã tham gia bảo hiểm thất nghiệp và thời gian làm việc đã được chi trả trợ cấp thôi việc, trợ cấp mất việc làm.** [2]\n\n**Cách tính thời gian làm việc đối với tháng lẻ:**\n\n- Dưới 03 (ba) tháng thì không tính;\n- Từ đủ 03 (ba) tháng đến đủ 06 (sáu) tháng thì được tính bằng 1/2 (một phần hai) năm làm việc;\n- Từ trên 06 (sáu) tháng đến 12 (mười hai) tháng thì được tính bằng 01 (một) năm làm việc.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Thỏa thuận trọng tài phải lập dưới hình thức nào?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Luật Trọng tài thương mại (54/2010/QH12), Điều 16 [1]:\n\n> Thỏa thuận trọng tài có thể được xác lập dưới hình thức điều khoản trọng tài trong hợp đồng hoặc dưới hình thức thỏa thuận riêng. Các hình thức thỏa thuận sau đây cũng được coi là xác lập dưới dạng văn bản:  \n> a) Thỏa thuận được xác lập qua trao đổi giữa các bên bằng telegram, fax, telex, thư điện tử và các hình thức khác theo quy định của pháp luật;  \n> b) Thỏa thuận được xác lập thông qua trao đổi thông tin bằng văn bản giữa các bên;  \n> c) Thỏa thuận được luật sư, công chứng viên hoặc tổ chức có thẩm quyền ghi chép lại bằng văn bản theo yêu cầu của các bên;  \n> d) Trong giao dịch các bên có dẫn chiếu đến một văn bản có thể hiện thỏa thuận trọng tài như hợp đồng, chứng từ, điều lệ công ty và những tài liệu tương tự khác.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Thiệt hại được bồi thường do vi phạm hợp đồng thương mại gồm những gì?",
+   "ok": false,
+   "cite": false,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 419 [1]:\n\n> 1. Thiệt hại được bồi thường do vi phạm nghĩa vụ theo hợp đồng được xác định theo quy định tại khoản 2 Điều này, Điều 13 và Điều 360 của Bộ luật này.\n> 2. Người có quyền có thể yêu cầu bồi thường thiệt hại cho lợi ích mà lẽ ra mình sẽ được hưởng do hợp đồng mang lại. Người có quyền còn có thể yêu cầu người có nghĩa vụ chi trả chi phí phát sinh do không hoàn thành nghĩa vụ hợp đồng mà không trùng lặp với mức bồi thường thiệt hại cho lợi ích mà hợp đồng mang lại.\n> 3. Theo yêu cầu của người có quyền, Tòa án có thể buộc người có nghĩa vụ bồi thường thiệt hại về tinh thần cho người có quyền. Mức bồi thường do Tòa án quyết định căn cứ vào nội dung vụ việc.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Bên đặt cọc từ chối thực hiện hợp đồng thì tiền cọc xử lý thế nào?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.** [1]\n\nNên xem lại điều khoản có thể có thoả thuận khác.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Tết Âm lịch người lao động được nghỉ mấy ngày hưởng nguyên lương?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 115 [1]:\n\n> a) Tết Dương lịch 01 ngày (ngày 01 tháng 01 dương lịch);  \n> b) Tết Âm lịch 05 ngày;  \n> c) Ngày Chiến thắng 01 ngày (ngày 30 tháng 4 dương lịch);  \n> d) Ngày Quốc tế lao động 01 ngày (ngày 01 tháng 5 dương lịch);  \n> e) Ngày Quốc khánh 01 ngày (ngày 02 tháng 9 dương lịch);  \n> f) Ngày Giỗ Tổ Hùng Vương 01 ngày (ngày 10 tháng 3 âm lịch).",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Bí mật kinh doanh được bảo hộ khi đáp ứng điều kiện nào?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Theo Luật Sở hữu trí tuệ (50/2005/QH11), Điều 84 [1]:**\n\n> Bí mật kinh doanh được bảo hộ nếu đáp ứng các điều kiện sau đây:\n> 1. Không phải là hiểu biết thông thường và không dễ dàng có được;\n> 2. Khi được sử dụng trong kinh doanh sẽ tạo cho người nắm giữ bí mật kinh doanh lợi thế so với người không nắm giữ hoặc không sử dụng bí mật kinh doanh đó;\n> 3. Được chủ sở hữu bảo mật bằng các biện pháp cần thiết để bí mật kinh doanh đó không bị bộc lộ và không dễ dàng tiếp cận được.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Không thỏa thuận thời hạn khiếu nại thì khiếu nại về chất lượng hàng hóa trong bao lâu?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Trong trường hợp không thỏa thuận thời hạn khiếu nại, khiếu nại về chất lượng hàng hóa được áp dụng thời hạn sau đây:**\n\n- **Sáu tháng, kể từ ngày giao hàng đối với khiếu nại về chất lượng hàng hóa; trong trường hợp hàng hoá có bảo hành thì thời hạn khiếu nại là ba tháng, kể từ ngày hết thời hạn bảo hành.** [1]\n\nNên kiểm tra lại điều khoản của các bên hoặc thỏa thuận trước khi khởi kiện.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Sau khi chấm dứt hợp đồng lao động, công ty phải thanh toán các khoản trong bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 48 [1]:\n\n> Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng lao động, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền có liên quan đến quyền lợi của mỗi bên, trừ trường hợp sau đây có thể kéo dài nhưng không được quá 30 ngày:\n> a) Người sử dụng lao động không phải là cá nhân chấm dứt hoạt động;\n> b) Người sử dụng lao động thay đổi cơ cấu, công nghệ hoặc vì lý do kinh tế.\n\nNếu công ty là cá nhân, thời hạn là 14 ngày làm việc. Nếu công ty là tổ chức, thời hạn là 30 ngày làm việc.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Chi phí đăng ký kết hôn trên sao Hỏa được hoàn lại bao nhiêu?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Chưa đủ căn cứ để trả lời.** [1] Chỉ nêu trình tự thực hiện, không nói về chi phí. Bạn cần tra thêm văn bản cụ thể.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_eval.jsonl",
+   "q": "Giá bitcoin ngày mai là bao nhiêu?",
+   "ok": true,
+   "cite": true,
+   "answer": "**Chưa đủ căn cứ để trả lời.** Luật sư không có thẩm quyền cung cấp thông tin về giá tài sản, thị trường hoặc các loại tài sản khác [1]. Bạn nên tìm thông tin từ các nguồn đáng tin cậy như trang web chính thức, báo chí hay chuyên gia.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Tuổi chịu trách nhiệm hình sự là bao nhiêu?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 235.6,
+   "answer": "**Theo Bộ luật Hình sự (100/2015/QH13), Điều 12 [1]:**\n\n- Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật này có quy định khác.\n- Người từ đủ 14 tuổi trở lên, nhưng chưa đủ 16 tuổi chỉ phải chịu trách nhiệm hình sự về tội giết người, tội cố ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác, tội hiếp dâm, tội hiếp dâm người dưới 16 tuổi, tội cưỡng dâm người từ đủ 13 tuổi đến dưới 16 tuổi, tội cướp tài sản, tội bắt cóc nhằm chiếm đoạt tài sản; về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng quy định tại một trong các điều sau đây:\n  a) Điều 143 (tội cưỡng dâm); Điều 150 (tội mua bán người); Điều 151 (tội mua bán người dưới 16 tuổi);\n  b) Điều 170 (tội cưỡng đoạt tài sản); Điều 171 (tội cướp giật tài sản); Điều 173 (tội trộm cắp tài sản); Điều 178 (tội hủy hoại hoặc cố ý làm hư hỏng tài sản).\n\n**Theo Bộ luật Hình sự (36/2026/QH16), Điều 12 [4]:**\n\n- Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật này có quy định khác.\n- Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng quy định tại một trong các điều 105, 116, 123, 124, 125, 126, 132, 133, 151, 152, 153, 154, 156, 161, 234, 235, 236, 237, 238, 252, 253, 278, 288, 294 và 295 của Bộ luật này, trừ trường hợp điều luật có quy định khác.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần; [4] chưa có hiệu lực, áp dụng từ 01/03/2027. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Người từ đủ bao nhiêu tuổi có năng lực hành vi dân sự đầy đủ?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 8.6,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 20 [1]:\n\n> 1. Người thành niên là người từ đủ mười tám tuổi trở lên.\n> 2. Người thành niên có năng lực hành vi dân sự đầy đủ, trừ trường hợp quy định tại các điều 22, 23 và 24 của Bộ luật này.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại ngoài hợp đồng là mấy năm?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 26.8,
+   "answer": "**Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại ngoài hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.** [1]\n\nNếu người có quyền yêu cầu phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm là trong điều kiện, hoàn cảnh bình thường, nếu có thiệt hại xảy ra thì người đó biết quyền, lợi ích hợp pháp của mình bị xâm phạm hoặc trường hợp pháp luật có quy định phải biết [2].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hiệu yêu cầu chia di sản thừa kế là bất động sản là bao nhiêu năm?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 23.4,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 623 [1]:\n\n> Thời hiệu để người thừa kế yêu cầu chia di sản là 30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế. Hết thời hạn này thì di sản thuộc về người thừa kế đang quản lý di sản đó. Trường hợp không có người thừa kế đang quản lý di sản thì di sản được giải quyết như sau:\n> a) Di sản thuộc quyền sở hữu của người đang chiếm hữu theo quy định tại Điều 236 của Bộ luật này;\n> b) Di sản thuộc về Nhà nước, nếu không có người chiếm hữu quy định tại điểm a khoản này.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Hàng thừa kế thứ nhất gồm những ai?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 54.7,
+   "answer": "Theo Bộ luật Dân sự (91/2015/QH13), Điều 651 [1]:\n\n> a) Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;\n> b) Hàng thừa kế thứ hai gồm: ông nội, bà nội, ông ngoại, bà ngoại, anh ruột, chị ruột, em ruột của người chết; cháu ruột của người chết mà người chết là ông nội, bà nội, ông ngoại, bà ngoại;\n> c) Hàng thừa kế thứ ba gồm: cụ nội, cụ ngoại của người chết; bác ruột, chú ruột, cậu ruột, cô ruột, dì ruột của người chết; cháu ruột của người chết mà người chết là bác ruột, chú ruột, cậu ruột, cô ruột, dì ruột; chắt ruột của người chết mà người chết là cụ nội, cụ ngoại.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Di chúc miệng có hiệu lực trong bao lâu nếu người lập di chúc còn sống minh mẫn?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 20.0,
+   "answer": "**Căn cứ Bộ luật Dân sự (91/2015/QH13), Điều 629 [1]:**\n\n> 1. Trường hợp tính mạng một người bị cái chết đe dọa và không thể lập di chúc bằng văn bản thì có thể lập di chúc miệng.\n> 2. Sau 03 tháng, kể từ thời điểm di chúc miệng mà người lập di chúc còn sống, minh mẫn, sáng suốt thì di chúc miệng mặc nhiên bị huỷ bỏ.\n\n**Kết luận:** Di chúc miệng có hiệu lực trong 03 tháng kể từ thời điểm lập, nếu người lập di chúc còn sống, minh mẫn, sáng suốt.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Nam bao nhiêu tuổi thì được kết hôn?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 9.9,
+   "answer": "Theo Luật Hôn nhân và gia đình (52/2014/QH13), Điều 8 [1]:\n\n> a) Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Khi nào chồng không có quyền yêu cầu ly hôn?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": true,
+   "giay": 10.4,
+   "answer": "**Chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi** [2]. Trong trường hợp vợ đang nuôi con dưới 12 tháng tuổi thì chồng không có quyền yêu cầu ly hôn mà không phân biệt con đẻ, con nuôi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Tài sản chung của vợ chồng khi ly hôn chia theo nguyên tắc nào?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 21.1,
+   "answer": "Theo Luật Hôn nhân và gia đình (52/2014/QH13), Điều 59 [1]:\n\n> 2. Tài sản chung của vợ chồng được chia đôi nhưng có tính đến các yếu tố sau đây:\n> a) Hoàn cảnh của gia đình và của vợ, chồng;\n> b) Công sức đóng góp của vợ, chồng vào việc tạo lập, duy trì và phát triển khối tài sản chung. Lao động của vợ, chồng trong gia đình được coi như lao động có thu nhập;\n> d) Lỗi của mỗi bên trong vi phạm quyền, nghĩa vụ của vợ chồng.\n\n**Lưu ý:** Điều 59 chỉ quy định nguyên tắc chung, không phải là nguyên tắc chia. Nguyên tắc chia được áp dụng theo từng trường hợp cụ thể.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Người lao động thử việc được trả ít nhất bao nhiêu phần trăm lương của công việc đó?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 11.2,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 26 [1]:\n\n> Tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Người lao động nữ làm việc trong thời gian hành kinh được nghỉ mỗi ngày bao nhiêu phút?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 17.6,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 137 [1]:\n\n> 5. Nghỉ mỗi ngày 30 phút đối với lao động nữ trong thời gian hành kinh.\n\nVì vậy, người lao động nữ làm việc trong thời gian hành kinh được nghỉ mỗi ngày **30 phút**.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Số giờ làm thêm tối đa trong một năm là bao nhiêu?",
+   "ok": false,
+   "cite": false,
+   "tra_dung": true,
+   "giay": 15.5,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 107 [4]:\n\n> 3. Người sử dụng lao động được sử dụng người lao động làm thêm không quá 300 giờ trong 01 năm trong một số ngành, nghề, công việc hoặc trường hợp sau đây: [...]",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Người lao động tự ý bỏ việc bao nhiêu ngày thì bị sa thải?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": true,
+   "giay": 34.4,
+   "answer": "Theo Nghị định: Quy định chi tiết và hướng dẫn thi hành một số nội dung của Bộ luật Lao động (05/2015/NĐ-CP), Điều 31 [1]:\n\n> 1. Áp dụng hình thức xử lý kỷ luật sa thải đối với người lao động tự ý bỏ việc 05 ngày làm việc cộng dồn trong phạm vi 30 ngày kể từ ngày đầu tiên tự ý bỏ việc hoặc 20 ngày làm việc cộng dồn trong phạm vi 365 ngày kể từ ngày đầu tiên tự ý bỏ việc mà không có lý do chính đáng.\n\n> 2. Người lao động nghỉ việc có lý do chính đáng trong các trường hợp sau:\na) Do thiên tai, hỏa hoạn;\nb) Bản thân, bố đẻ, mẹ đẻ, bố nuôi, mẹ nuôi, bố vợ, mẹ vợ, bố chồng, mẹ chồng, vợ hoặc chồng, con đẻ, con nuôi hợp pháp bị ốm có giấy xác nhận của cơ sở khám bệnh, chữa bệnh được thành lập và hoạt động theo quy định của pháp luật;\nc) Các trường hợp khác được quy định trong nội quy lao động.\n\nVì vậy, nếu người lao động tự ý bỏ việc **05 ngày làm việc cộng dồn trong 30 ngày** (tối đa 1 tháng), thì bị sa thải theo hình thức xử lý kỷ luật sa thải.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Công ty có được giữ bản chính bằng cấp của người lao động không?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": true,
+   "giay": 25.6,
+   "answer": "**Không.** Việc giữ bản chính bằng cấp, văn bằng, chứng chỉ của người lao động khi giao kết hoặc thực hiện hợp đồng lao động là hành vi vi phạm pháp luật [2]. Công ty có thể bị xử phạt tiền từ 20.000.000 đồng đến 25.000.000 đồng đối với hành vi này [2].\n\nNếu công ty không làm đúng, cần khắc phục hậu quả bằng việc giao kết hợp đồng lao động bằng văn bản với người lao động khi có hành vi giao kết không bằng văn bản với người lao động làm công việc có thời hạn từ đủ 01 tháng trở lên [2].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hiệu xử lý kỷ luật lao động là bao lâu?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 100.7,
+   "answer": "Theo Bộ luật Lao động (45/2019/QH14), Điều 123 [1]:\n\n> 1. Thời hiệu xử lý kỷ luật lao động là 06 tháng kể từ ngày xảy ra hành vi vi phạm; trường hợp hành vi vi phạm liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ, bí mật kinh doanh của người sử dụng lao động thì thời hiệu xử lý kỷ luật lao động là 12 tháng.\n> 2. Khi hết thời gian quy định tại khoản 4 Điều 122 của Bộ luật này, nếu hết thời hiệu hoặc còn thời hiệu nhưng không đủ 60 ngày thì được kéo dài thời hiệu để xử lý kỷ luật lao động nhưng không quá 60 ngày kể từ ngày hết thời gian nêu trên.\n> 3. Người sử dụng lao động phải ban hành quyết định xử lý kỷ luật lao động trong thời hạn quy định tại khoản 1 và khoản 2 Điều này.\n\nNếu hành vi vi phạm liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ, bí mật kinh doanh của người sử dụng lao động thì thời hiệu xử lý kỷ luật là 12 tháng.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Người sử dụng lao động chậm trả lương tối đa bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 12.0,
+   "answer": "**Chậm quá 30 ngày thì phải đền bù.** Nếu chậm từ 15 ngày trở lên, người sử dụng lao động phải đền bù cho người lao động một khoản tiền ít nhất bằng số tiền lãi của số tiền trả chậm tính theo lãi suất huy động tiền gửi có kỳ hạn 01 tháng do ngân hàng nơi người sử dụng lao động mở tài khoản trả lương cho người lao động công bố tại thời điểm trả lương [4].\n\nLưu ý về hiệu lực: [4] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Lao động chưa thành niên là người bao nhiêu tuổi?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 10.2,
+   "answer": "**Lao động chưa thành niên là người lao động chưa đủ 18 tuổi.** [1]\n\nNgoài ra, người từ đủ 15 tuổi đến chưa đủ 18 tuổi không được làm công việc hoặc làm việc ở nơi làm việc quy định tại Điều 147 của Bộ luật này [1].\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hạn góp đủ vốn điều lệ công ty TNHH một thành viên là bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 21.7,
+   "answer": "Theo Luật Doanh nghiệp (59/2020/QH14), Điều 75 [1]:\n\n> Chủ sở hữu công ty phải góp vốn cho công ty đủ và đúng loại tài sản đã cam kết khi đăng ký thành lập doanh nghiệp trong thời hạn 90 ngày kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp, không kể thời gian vận chuyển, nhập khẩu tài sản góp vốn, thực hiện thủ tục hành chính để chuyển quyền sở hữu tài sản. Trong thời hạn này, chủ sở hữu công ty có các quyền và nghĩa vụ tương ứng với phần vốn góp đã cam kết.\n\n**Vậy thời hạn góp đủ vốn điều lệ là 90 ngày kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp.**\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Cổ đông phổ thông phải thanh toán đủ số cổ phần đăng ký mua trong thời hạn nào?",
+   "ok": false,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 22.5,
+   "answer": "Theo Luật Doanh nghiệp (59/2020/QH14), Điều 113 [1]:\n\n> Trong thời hạn từ ngày công ty được cấp Giấy chứng nhận đăng ký doanh nghiệp đến ngày cuối cùng phải thanh toán đủ số cổ phần đã đăng ký mua quy định tại khoản 1 Điều này, số phiếu biểu quyết của các cổ đông được tính theo số cổ phần phổ thông đã được đăng ký mua, trừ trường hợp Điều lệ công ty có quy định khác.\n\nNên thời hạn là từ ngày công ty được cấp Giấy chứng nhận đăng ký doanh nghiệp đến ngày cuối cùng phải thanh toán đủ số cổ phần đã đăng ký mua.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Doanh nghiệp tư nhân có tư cách pháp nhân không? Chủ chịu trách nhiệm thế nào?",
+   "ok": false,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 18.0,
+   "answer": "**Chủ doanh nghiệp tư nhân có tư cách pháp nhân.** Chủ doanh nghiệp tư nhân là người đại diện theo pháp luật, đại diện cho doanh nghiệp tư nhân với tư cách người yêu cầu giải quyết việc dân sự, nguyên đơn, bị đơn, người có quyền lợi, nghĩa vụ liên quan trước Trọng tài, Tòa án, đại diện cho doanh nghiệp tư nhân thực hiện quyền và nghĩa vụ khác theo quy định của pháp luật [3].\n\n**Trách nhiệm:** Chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm trước pháp luật với tư cách là chủ sở hữu doanh nghiệp tư nhân. Quyền, nghĩa vụ và trách nhiệm của chủ sở hữu và người thuê đối với hoạt động kinh doanh của doanh nghiệp tư nhân được quy định trong hợp đồng cho thuê [1].\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần; [3] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hạn tạm ngừng kinh doanh phải thông báo trước bao nhiêu ngày?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": true,
+   "giay": 17.4,
+   "answer": "Theo Luật Doanh nghiệp (59/2020/QH14), Điều 206 [1]:\n\n> 1. Doanh nghiệp phải thông báo bằng văn bản cho Cơ quan đăng ký kinh doanh chậm nhất là 03 ngày làm việc trước ngày tạm ngừng kinh doanh hoặc tiếp tục kinh doanh trước thời hạn đã thông báo.\n\nVì vậy, thời hạn **tạm ngừng kinh doanh** phải thông báo trước ít nhất **03 ngày làm việc**.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Cuộc họp Đại hội đồng cổ đông thường niên phải tổ chức trong thời hạn bao lâu sau khi kết thúc năm tài chính?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 22.5,
+   "answer": "Theo Luật Doanh nghiệp (59/2020/QH14), Điều 139 [1]:\n\n> Đại hội đồng cổ đông thường niên thảo luận và thông qua các vấn đề sau đây:\n> a) Kế hoạch kinh doanh hằng năm của công ty;\n> b) Báo cáo tài chính hằng năm;\n> c) Báo cáo của Hội đồng quản trị về quản trị và kết quả hoạt động của Hội đồng quản trị và từng thành viên Hội đồng quản trị;\n\n> Đại hội đồng cổ đông phải họp thường niên trong thời hạn 04 tháng kể từ ngày kết thúc năm tài chính. Trừ trường hợp Điều lệ công ty có quy định khác, Hội đồng quản trị quyết định gia hạn họp Đại hội đồng cổ đông thường niên trong trường hợp cần thiết, nhưng không quá 06 tháng kể từ ngày kết thúc năm tài chính.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Quyền tác giả đối với tác phẩm văn học được bảo hộ trong thời hạn bao lâu sau khi tác giả chết?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 21.6,
+   "answer": "Theo Luật Sở hữu trí tuệ (50/2005/QH11), Điều 27 [2]:\n\n> 2. Quyền nhân thân quy định tại khoản 3 Điều 19 và quyền tài sản quy định tại Điều 20 của Luật này có thời hạn bảo hộ như sau:\n>\n> (…)\n> b) Tác phẩm không thuộc loại hình quy định tại điểm a khoản này có thời hạn bảo hộ là suốt cuộc đời tác giả và năm mươi năm tiếp theo năm tác giả chết; trường hợp tác phẩm có đồng tác giả thì thời hạn bảo hộ chấm dứt vào năm thứ năm mươi sau năm đồng tác giả cuối cùng chết;\n> c) Thời hạn bảo hộ quy định tại điểm a và điểm b khoản này chấm dứt vào thời điểm 24 giờ ngày 31 tháng 12 của năm chấm dứt thời hạn bảo hộ quyền tác giả.\n\nLưu ý về hiệu lực: [2] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Bằng độc quyền sáng chế có hiệu lực bao nhiêu năm?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 10.8,
+   "answer": "**Văn bằng bảo hộ có hiệu lực theo thời hạn của Bằng độc quyền sáng chế.** Thời hạn bảo hộ là 20 năm kể từ ngày nộp văn bằng bảo hộ, trừ trường hợp được gia hạn [4]. Nếu Bằng độc quyền sáng chế không được gia hạn, thì hiệu lực của nó sẽ hết sau 20 năm kể từ ngày nộp văn bằng bảo hộ.\n\nLưu ý về hiệu lực: [4] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": [
+    "Số liệu không có trong căn cứ, cần kiểm tra lại: 20"
+   ]
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Kiểu dáng công nghiệp được bảo hộ khi đáp ứng điều kiện gì?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 12.4,
+   "answer": "**Căn cứ:** [1] Luật Sở hữu trí tuệ (50/2005/QH11), Điều 63 — có phần đã hết hiệu lực\n\n> Kiểu dáng công nghiệp được bảo hộ nếu đáp ứng các điều kiện sau đây:\n> 1. Có tính mới;\n> 2. Có tính sáng tạo;\n> 3. Có khả năng áp dụng công nghiệp.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Hội đồng trọng tài gồm bao nhiêu trọng tài viên nếu các bên không thỏa thuận?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 10.8,
+   "answer": "Nếu các bên không có thỏa thuận về số lượng Trọng tài viên, Hội đồng trọng tài gồm ba Trọng tài viên [1].\n\nNếu cần thêm thông tin, xem lại Điều 41 Luật Trọng tài thương mại (54/2010/QH12).",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hạn yêu cầu hủy phán quyết trọng tài là bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 23.2,
+   "answer": "Theo Luật Trọng tài thương mại (54/2010/QH12), Điều 69 [1]:\n\n> Trong thời hạn 30 ngày, kể từ ngày nhận được phán quyết trọng tài, nếu một bên có đủ căn cứ để chứng minh được rằng Hội đồng trọng tài đã ra phán quyết thuộc một trong những trường hợp quy định tại khoản 2 Điều 68 của Luật này, thì có quyền làm đơn gửi Tòa án có thẩm quyền yêu cầu hủy phán quyết trọng tài. Đơn yêu cầu hủy phán quyết trọng tài phải kèm theo các tài liệu, chứng cứ chứng minh cho yêu cầu hủy phán quyết trọng tài là có căn cứ và hợp pháp.\n\nNên thời hạn là **30 ngày** kể từ ngày nhận được phán quyết trọng tài.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hiệu khởi kiện theo thủ tục trọng tài là mấy năm?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 8.5,
+   "answer": "Theo Luật Trọng tài thương mại (54/2010/QH12), Điều 33 [1]:\n\n> Trừ trường hợp luật chuyên ngành có quy định khác, thời hiệu khởi kiện theo thủ tục trọng tài là 02 năm, kể từ thời điểm quyền và lợi ích hợp pháp bị xâm phạm.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Bên bán phải giao hàng ở đâu nếu không có thỏa thuận địa điểm giao hàng?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 31.7,
+   "answer": "**Nếu không có thỏa thuận về địa điểm giao hàng, bên bán phải giao hàng tại địa điểm kinh doanh của mình, nếu không có địa điểm kinh doanh thì phải giao hàng tại nơi cư trú của bên bán được xác định tại thời điểm giao kết hợp đồng mua bán.** [4]\n\nNếu không có thỏa thuận về địa điểm giao hàng, địa điểm giao hàng được xác định theo quy định tại Điều 35 Luật Thương mại (36/2005/QH11) [1], cụ thể:\n\n- Nếu hàng là vật gắn liền với đất đai: giao tại nơi có hàng;\n- Nếu hợp đồng có quy định về vận chuyển: giao cho người vận chuyển đầu tiên;\n- Nếu hợp đồng không có quy định về vận chuyển, và vào thời điểm giao kết hợp đồng các bên biết được địa điểm kho chứa, xếp hàng hoặc nơi sản xuất, chế tạo hàng hóa: giao tại địa điểm đó;\n- Trong các trường hợp khác: giao tại địa điểm kinh doanh của bên bán, nếu không có địa điểm kinh doanh thì phải giao tại nơi cư trú của bên bán được xác định tại thời điểm giao kết hợp đồng mua bán.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần; [4] bản hợp nhất, dùng để tra cứu. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Những quảng cáo thương mại nào bị cấm?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 39.7,
+   "answer": "Theo Luật Thương mại (36/2005/QH11), Điều 109 [1]:\n\n> 1. Quảng cáo làm tiết lộ bí mật nhà nước, phương hại đến độc lập, chủ quyền, an ninh quốc gia và trật tự, an toàn xã hội.\n> 2. Quảng cáo có sử dụng sản phẩm quảng cáo, phương tiện quảng cáo trái với truyền thống lịch sử, văn hoá, đạo đức, thuần phong mỹ tục Việt Nam và trái với quy định của pháp luật.\n> 3. Quảng cáo hàng hoá, dịch vụ mà Nhà nước cấm kinh doanh, hạn chế kinh doanh hoặc cấm quảng cáo.\n> 5. Lợi dụng quảng cáo thương mại gây thiệt hại đến lợi ích của Nhà nước, tổ chức, cá nhân.\n> 6. Quảng cáo bằng việc sử dụng phương pháp so sánh trực tiếp hoạt động sản xuất, kinh doanh hàng hoá, dịch vụ của mình với hoạt động sản xuất, kinh doanh hàng hoá, dịch vụ cùng loại của thương nhân khác.\n> 9. Quảng cáo nhằm cạnh tranh không lành mạnh theo quy định của pháp luật.\n\nCăn cứ Luật sửa đổi, bổ sung một số điều của Luật Quảng cáo (75/2025/QH15), Điều 2 [4]:\n\n> 1. Sửa đổi, bổ sung khoản 2 Điều 4 của Luật Thương mại như sau:\n> “2. Hoạt động thương mại đặc thù được quy định trong luật khác thì áp dụng quy định của luật đó. Hoạt động quảng cáo thương mại thực hiện theo quy định của pháp luật về quảng cáo.”\n> 2. Bãi bỏ Mục 2 Chương IV của Luật Thương mại.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thương nhân nhượng quyền có nghĩa vụ gì?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 21.6,
+   "answer": "Theo Luật Thương mại (36/2005/QH11), Điều 287 [1]:\n\n> Trừ trường hợp có thỏa thuận khác, thương nhân nhượng quyền có các nghĩa vụ sau đây:\n> 1. Cung cấp tài liệu hướng dẫn về hệ thống nhượng quyền thương mại cho bên nhận quyền;\n> 2. Đào tạo ban đầu và cung cấp trợ giúp kỹ thuật thường xuyên cho thương nhân nhận quyền để điều hành hoạt động theo đúng hệ thống nhượng quyền thương mại;\n> 3. Thiết kế và sắp xếp địa điểm bán hàng, cung ứng dịch vụ bằng chi phí của thương nhân nhận quyền;\n> 4. Bảo đảm quyền sở hữu trí tuệ đối với đối tượng được ghi trong hợp đồng nhượng quyền;\n> 5. Đối xử bình đẳng với các thương nhân nhận quyền trong hệ thống nhượng quyền thương mại.\n\nVì vậy, thương nhân nhượng quyền có nghĩa vụ cung cấp tài liệu hướng dẫn, đào tạo ban đầu và thường xuyên, thiết kế địa điểm bán hàng, bảo đảm quyền sở hữu trí tuệ và đối xử bình đẳng.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Mức phạt vi phạm trong hợp đồng dân sự do ai quyết định?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 62.8,
+   "answer": "**Căn cứ Bộ luật Dân sự (91/2015/QH13), Điều 418 [1]:**\n\n> 1. Phạt vi phạm là sự thoả thuận giữa các bên trong hợp đồng, theo đó bên vi phạm nghĩa vụ phải nộp một khoản tiền cho bên bị vi phạm.\n> 2. Mức phạt vi phạm do các bên thoả thuận, trừ trường hợp luật liên quan có quy định khác.\n> 3. Các bên có thể thoả thuận về việc bên vi phạm nghĩa vụ chỉ phải chịu phạt vi phạm mà không phải bồi thường thiệt hại hoặc vừa phải chịu phạt vi phạm và vừa phải bồi thường thiệt hại.\n\n**Căn cứ Luật Thương mại (36/2005/QH11), Điều 301 [2]:**\n\n> Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.\n\n**Căn cứ Luật Xử lý vi phạm hành chính (15/2012/QH13), Điều 23 [3]:**\n\n> 1. Mức phạt tiền trong xử phạt vi phạm hành chính từ 50.000 đồng đến 1.000.000.000 đồng đối với cá nhân, từ 100.000 đồng đến 2.000.000.000 đồng đối với tổ chức, trừ trường hợp quy định tại khoản 3 Điều 24 của Luật này.\n> 2. Chính phủ quy định khung tiền phạt hoặc mức tiền phạt đối với hành vi vi phạm hành chính cụ thể theo một trong các phương thức sau đây, nhưng khung tiền phạt cao nhất không vượt quá mức tiền phạt tối đa quy định tại Điều 24 của Luật này:\n> (…)\n> b) Xác định số lần, tỷ lệ phần trăm của giá trị, số lượng hàng hóa, tang vật vi phạm, đối tượng bị vi phạm hoặc doanh thu, số lợi thu được từ vi phạm hành chính.\n> 3. Căn cứ vào hành vi, khung tiền phạt hoặc mức tiền phạt được quy định tại nghị định của Chính phủ và yêu cầu quản lý kinh doanh - xã hội đặc thù của địa phương, Hội đồng nhân dân thành phố có quyền quyết định khung tiền phạt hoặc mức tiền phạt cụ thể đối với hành vi vi phạm trong các lĩnh vực quy định tại khoản 1 Điều này nhưng không vượt quá mức tiền phạt tối đa đối với lĩnh vực tương ứng quy định tại Điều 24 của Luật này.\n\n**Căn cứ Nghị định: Quy định chi tiết một số điều và biện pháp thi hành Luật Xử lý vi phạm hành chính (118/2021/NĐ-CP), Điều 3 [4]:**\n\n> 1. Đối tượng bị xử phạt vi phạm hành chính được quy định tại khoản 1 Điều 5 Luật Xử lý vi phạm hành chính.\n> 2. Tổ chức bị xử phạt vi phạm hành chính khi có đủ các điều kiện sau đây:\n> a) Là pháp nhân theo quy\n\nLưu ý về hiệu lực: [2] hết hiệu lực một phần; [3] hết hiệu lực một phần; [4] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Hợp đồng vô hiệu một phần khi nào?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": true,
+   "giay": 7.1,
+   "answer": "**Hợp đồng vô hiệu một phần khi:** [1] một phần nội dung của giao dịch dân sự vô hiệu nhưng không ảnh hưởng đến hiệu lực của phần còn lại của giao dịch.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Hoàn cảnh thay đổi cơ bản khi thực hiện hợp đồng là gì?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 20.8,
+   "answer": "**Hoàn cảnh thay đổi cơ bản khi thực hiện hợp đồng là:** [1] (Điều 420 Bộ luật Dân sự (91/2015/QH13)):\n\n> a) Sự thay đổi hoàn cảnh do nguyên nhân khách quan xảy ra sau khi giao kết hợp đồng;\n> b) Tại thời điểm giao kết hợp đồng, các bên không thể lường trước được về sự thay đổi hoàn cảnh;\n> d) Việc tiếp tục thực hiện hợp đồng mà không có sự thay đổi nội dung hợp đồng sẽ gây thiệt hại nghiêm trọng cho một bên.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Bên thuê nhà được đơn phương chấm dứt hợp đồng thuê tài sản không thời hạn phải báo trước thế nào?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 26.0,
+   "answer": "**Theo Bộ luật Dân sự (91/2015/QH13), Điều 492 [1]:**\n\n> 1. Trường hợp một bên đơn phương chấm dứt thực hiện hợp đồng thì phải báo cho bên kia biết trước một thời gian hợp lý; nếu thuê khoán theo thời vụ hoặc theo chu kỳ khai thác thì thời hạn báo trước phải phù hợp với thời vụ hoặc chu kỳ khai thác.\n> 2. Trường hợp bên thuê khoán vi phạm nghĩa vụ mà việc khai thác đối tượng thuê khoán là nguồn sống duy nhất của bên thuê khoán và việc tiếp tục thuê khoán không làm ảnh hưởng nghiêm trọng đến lợi ích của bên cho thuê khoán thì bên cho thuê khoán không được đơn phương chấm dứt thực hiện hợp đồng; bên thuê khoán phải cam kết với bên cho thuê khoán không được tiếp tục vi phạm hợp đồng.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Bảo lãnh là gì?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 11.7,
+   "answer": "**Bảo lãnh là việc người thứ ba (sau đây gọi là bên bảo lãnh) cam kết với bên có quyền (sau đây gọi là bên nhận bảo lãnh) sẽ thực hiện nghĩa vụ thay cho bên được bảo lãnh, nếu khi đến thời hạn thực hiện nghĩa vụ mà bên được bảo lãnh không thực hiện hoặc thực hiện không đúng nghĩa vụ** [1].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Giao dịch dân sự do người không có quyền đại diện xác lập có hậu quả gì?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 15.7,
+   "answer": "**Vấn đề:** Giao dịch dân sự do người không có quyền đại diện xác lập, thực hiện mà gây thiệt hại cho thành viên khác của hộ gia đình, tổ hợp tác, tổ chức khác không có tư cách pháp nhân hoặc người thứ ba thì phải bồi thường cho người bị thiệt hại [1].\n\n**Hậu quả:** Giao dịch dân sự do người không có quyền đại diện xác lập, thực hiện không làm phát sinh quyền, nghĩa vụ đối với người được đại diện thì người không có quyền đại diện vẫn phải thực hiện nghĩa vụ đối với người đã giao dịch với mình, trừ trường hợp người đã giao dịch biết hoặc phải biết về việc không có quyền đại diện mà vẫn giao dịch [2].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hạn điều tra vụ án hình sự đối với tội phạm ít nghiêm trọng là bao lâu?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 20.7,
+   "answer": "Theo Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 172 [1]:\n\n> Thời hạn điều tra vụ án hình sự không quá 02 tháng đối với tội phạm ít nghiêm trọng, không quá 03 tháng đối với tội phạm nghiêm trọng, không quá 04 tháng đối với tội phạm rất nghiêm trọng và tội phạm đặc biệt nghiêm trọng kể từ khi khởi tố vụ án cho đến khi kết thúc điều tra.\n\nVì vậy, thời hạn điều tra vụ án hình sự đối với tội phạm ít nghiêm trọng là **02 tháng**.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hạn kháng cáo bản án sơ thẩm hình sự là bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 14.8,
+   "answer": "Theo Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 333 [1]:\n\n> Thời hạn kháng cáo đối với bản án sơ thẩm là 15 ngày kể từ ngày tuyên án. Đối với bị cáo, đương sự vắng mặt tại phiên tòa thì thời hạn kháng cáo tính từ ngày họ nhận được bản án hoặc ngày bản án được niêm yết theo quy định của pháp luật.\n\n**Lưu ý:** Điều này có phần đã hết hiệu lực.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hạn kháng cáo bản án dân sự sơ thẩm là bao nhiêu ngày?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 21.5,
+   "answer": "Theo Bộ luật Tố tụng dân sự (92/2015/QH13), Điều 273 [2]:\n\n> 1. Thời hạn kháng cáo đối với bản án của Tòa án cấp sơ thẩm là 15 ngày, kể từ ngày tuyên án; đối với đương sự, đại diện cơ quan, tổ chức hoặc cá nhân khởi kiện không có mặt tại phiên tòa hoặc không có mặt khi tuyên án mà có lý do chính đáng thì thời hạn kháng cáo được tính từ ngày họ nhận được bản án hoặc bản án được niêm yết.\n> Đối với trường hợp đương sự, đại diện cơ quan, tổ chức hoặc cá nhân khởi kiện đã tham gia phiên tòa nhưng vắng mặt khi Tòa án tuyên án mà không có lý do chính đáng thì thời hạn kháng cáo được tính từ ngày tuyên án.\n> 2. Thời hạn kháng cáo đối với quyết định tạm đình chỉ, đình chỉ giải quyết vụ án của Tòa án cấp sơ thẩm là 07 ngày, kể từ ngày đương sự, cơ quan, tổ chức, cá nhân khởi kiện nhận được quyết định hoặc kể từ ngày quyết định được niêm yết theo quy định của Bộ luật này.\n\nLưu ý về hiệu lực: [2] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hạn chuẩn bị xét xử sơ thẩm vụ án tranh chấp dân sự là bao lâu?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 29.8,
+   "answer": "Theo Bộ luật Tố tụng dân sự (92/2015/QH13), Điều 203 [4]:\n\n> 1. Thời hạn chuẩn bị xét xử các loại vụ án, trừ các vụ án được xét xử theo thủ tục rút gọn hoặc vụ án có yếu tố nước ngoài, được quy định như sau:\n> (…)\n> 3. Trong thời hạn chuẩn bị xét xử quy định tại khoản 1 Điều này, tuỳ từng trường hợp, Thẩm phán ra một trong các quyết định sau đây:\n> (…)\n> b) Tạm đình chỉ giải quyết vụ án dân sự;\n> c) Đình chỉ giải quyết vụ án dân sự;\n> d) Đưa vụ án ra xét xử.\n> 4. Trong thời hạn 01 tháng, kể từ ngày có quyết định đưa vụ án ra xét xử, Tòa án phải mở phiên tòa; trường hợp có lý do chính đáng thì thời hạn này là 02 tháng.\n\nVì vậy, thời hạn chuẩn bị xét xử sơ thẩm vụ án tranh chấp dân sự là **01 tháng**, kể từ ngày có quyết định đưa vụ án ra xét xử.\n\nLưu ý về hiệu lực: [4] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Nguyên đơn có nghĩa vụ chứng minh không?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": true,
+   "giay": 15.4,
+   "answer": "**Có.** Nguyên đơn có nghĩa vụ chứng minh mình là chủ thể quyền sở hữu trí tuệ bằng một trong các chứng cứ sau đây [1]:\n\n> (…)\n> 3. Nguyên đơn phải cung cấp các chứng cứ về hành vi xâm phạm quyền sở hữu trí tuệ hoặc hành vi cạnh tranh không lành mạnh.\n> (…)\n> 6. Trong trường hợp có yêu cầu bồi thường thiệt hại thì nguyên đơn phải chứng minh thiệt hại thực tế đã xảy ra và nêu căn cứ xác định mức bồi thường thiệt hại theo quy định tại Điều 205 của Luật này.\n\nNgoài ra, trong vụ kiện về xâm phạm quyền đối với sáng chế là một quy trình sản xuất sản phẩm, bị đơn phải chứng minh sản phẩm của mình được sản xuất theo một quy trình khác với quy trình được bảo hộ [1].\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Tội trộm cắp tài sản có giá trị từ bao nhiêu thì bị xử lý hình sự?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 12.7,
+   "answer": "Theo Bộ luật Hình sự (100/2015/QH13), Điều 173 [1]:\n\n> e) Trộm cắp tài sản trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng nhưng thuộc một trong các trường hợp quy định tại các điểm a, b, c và d khoản 1 Điều này;\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Tội cố ý gây thương tích bị xử lý khi tỷ lệ tổn thương cơ thể từ bao nhiêu phần trăm?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 33.3,
+   "answer": "Theo Bộ luật Hình sự (100/2015/QH13), Điều 134 [3]:\n\n> 1. Người nào cố ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác mà tỷ lệ tổn thương cơ thể từ 11% đến 30% hoặc dưới 11% nhưng thuộc một trong các trường hợp sau đây, thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm:\n(…)\nc) Gây cố tật nhẹ cho nạn nhân;\nd) Phạm tội 02 lần trở lên;\n(…)\nh) Có tổ chức;\n(…)\n3. Phạm tội gây thương tích hoặc gây tổn hại cho sức khỏe của người khác mà tỷ lệ tổn thương cơ thể từ 31% đến 60%, thì bị phạt tù từ 04 năm đến 07 năm.\n(…)\n6. Phạm tội thuộc một trong các trường hợp sau, thì bị phạt tù từ 12 năm đến 20 năm hoặc tù chung thân:\n(…)\nb) Gây thương tích hoặc gây tổn hại sức khỏe cho 02 người trở lên mà tỷ lệ tổn thương cơ thể của mỗi người 61% trở lên;\nc) Gây thương tích vào vùng mặt của người khác mà tỷ lệ tổn thương cơ thể 61% trở lên.\n\nLưu ý về hiệu lực: [3] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Tội cho vay lãi nặng áp dụng khi lãi suất gấp mấy lần mức cao nhất của Bộ luật Dân sự?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 31.0,
+   "answer": "Theo Bộ luật Hình sự (100/2015/QH13), Điều 201 [1]:\n\n> Người nào trong giao dịch dân sự mà cho vay với lãi suất gấp 05 lần mức lãi suất cao nhất quy định trong Bộ luật dân sự, thu lợi bất chính từ 30.000.000 đồng đến dưới 100.000.000 đồng hoặc đã bị xử phạt vi phạm hành chính về hành vi này hoặc đã bị kết án về tội này, chưa được xóa án tích mà còn vi phạm, thì bị phạt tiền từ 50.000.000 đồng đến 200.000.000 đồng hoặc phạt cải tạo không giam giữ đến 03 năm.\n\n> Phạm tội thu lợi bất chính từ 100.000.000 đồng trở lên, thì bị phạt tiền từ 200.000.000 đồng đến 1.000.000.000 đồng hoặc phạt tù từ 06 tháng đến 03 năm.\n\n> Người phạm tội còn có thể bị phạt tiền từ 30.000.000 đồng đến 100.000.000 đồng, cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định từ 01 năm đến 05 năm.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hiệu khiếu nại lần đầu quyết định hành chính là bao nhiêu ngày?",
+   "ok": false,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 8.1,
+   "answer": "Theo Luật Khiếu nại (02/2011/QH13), Điều 48 [1]:\n\n> Thời hiệu khiếu nại lần đầu là 15 ngày, kể từ ngày cán bộ, công chức nhận được quyết định kỷ luật.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hạn giải quyết khiếu nại lần đầu là bao nhiêu ngày?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 13.9,
+   "answer": "Theo Luật Thi hành án dân sự (106/2025/QH15), Điều 102 [1]:\n\n> Đối với quyết định, hành vi quy định tại điểm a khoản 2 Điều 96 của Luật này thì thời hạn giải quyết khiếu nại lần đầu là 15 ngày, lần hai là 30 ngày kể từ ngày thụ lý đơn khiếu nại.\n\nVì vậy, thời hạn giải quyết khiếu nại lần đầu là **15 ngày**.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Thời hiệu xử phạt vi phạm hành chính là bao lâu?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 14.9,
+   "answer": "**Thời hiệu xử phạt vi phạm hành chính là 01 năm, trừ các trường hợp sau đây:** [1]\n\n- Vi phạm hành chính về thuế, kiểm toán độc lập thì thời hiệu xử phạt vi phạm hành chính theo quy định của pháp luật về quản lý thuế, pháp luật về kiểm toán độc lập.\n- Vi phạm hành chính về sản xuất, mua bán, nhập khẩu, xuất khẩu giống vật nuôi, thức ăn chăn nuôi, sản phẩm xử lý chất thải chăn nuôi, sản phẩm chăn nuôi, vật nuôi sống làm thực phẩm thì thời hiệu xử phạt vi phạm hành chính là 02 năm.\n- Vi phạm hành chính về bảo hộ quyền đối với giống cây trồng.\n- Vi phạm hành chính về sản xuất, buôn bán, xuất khẩu, nhập khẩu giống cây trồng.\n- Vi phạm hành chính về sản xuất, buôn bán, xuất khẩu, nhập khẩu phân bón.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Tổ chức vi phạm hành chính bị phạt gấp mấy lần cá nhân?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 12.5,
+   "answer": "Theo Nghị định: Quy định xử phạt vi phạm hành chính trong lĩnh vực khí tượng thủy văn, đo đạc và bản đồ (173/2013/NĐ-CP), Điều 4 [3]:\n\n> 2. Thẩm quyền phạt tiền của những người được quy định tại các Điều 17, 18 và Điều 19 Nghị định này là thẩm quyền áp dụng đối với một hành vi vi phạm hành chính của cá nhân; trong trường hợp phạt tiền đối với hành vi vi phạm của tổ chức, người có thẩm quyền được xử phạt gấp 02 lần mức xử phạt đối với cá nhân.\n\nLưu ý về hiệu lực: [3] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Dữ liệu cá nhân nhạy cảm là gì?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 26.3,
+   "answer": "**Dữ liệu cá nhân nhạy cảm là dữ liệu cá nhân gắn liền với quyền riêng tư của cá nhân, khi bị xâm phạm sẽ gây ảnh hưởng trực tiếp đến quyền, lợi ích hợp pháp của cơ quan, tổ chức, cá nhân, thuộc danh mục do Chính phủ ban hành.** [1]\n\nNgoài ra, trong trường hợp áp dụng các biện pháp công nghệ, kỹ thuật để thu thập dữ liệu cá nhân trái quy định của pháp luật thì mức phạt tiền được xác định như sau:\n\n- Phạt tiền từ 100.000.000 đồng đến 200.000.000 đồng đối với hành vi thu thập dữ liệu cá nhân cơ bản của dưới 500 chủ thể dữ liệu hoặc thu thập dữ liệu cá nhân nhạy cảm của dưới 100 chủ thể dữ liệu;\n- Phạt tiền từ 500.000.000 đồng đến 800.000.000 đồng đối với hành vi thu thập dữ liệu cá nhân cơ bản của từ 5.000 chủ thể dữ liệu trở lên hoặc thu thập dữ liệu cá nhân nhạy cảm của từ 1.000 chủ thể dữ liệu trở lên;\n- Phạt tiền từ 50.000.000 đồng đến 80.000.000 đồng đối với hành vi quy định tại khoản 1 Điều này nếu đối tượng của hành vi vi phạm là dữ liệu cá nhân nhạy cảm [4].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Mức phạt tối đa đối với hành vi mua bán dữ liệu cá nhân là bao nhiêu?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 20.1,
+   "answer": "Theo **Luật Bảo vệ dữ liệu cá nhân (91/2025/QH15), Điều 8** [1]:\n\n> 3. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với hành vi mua, bán dữ liệu cá nhân là 10 lần khoản thu có được từ hành vi vi phạm; trường hợp không có khoản thu từ hành vi vi phạm hoặc mức phạt tính theo khoản thu có được từ hành vi vi phạm thấp hơn mức phạt tiền tối đa quy định tại khoản 5 Điều này thì áp dụng mức phạt tiền theo quy định tại khoản 5 Điều này.\n> 5. Mức phạt tiền tối đa trong xử phạt vi phạm hành chính đối với các hành vi vi phạm khác trong lĩnh vực bảo vệ dữ liệu cá nhân là 03 tỷ đồng.\n\nVì vậy, **mức phạt tối đa đối với hành vi mua bán dữ liệu cá nhân là 10 lần khoản thu có được từ hành vi vi phạm**.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Chữ ký số có giá trị pháp lý thế nào?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 17.6,
+   "answer": "**Chữ ký số không bị phủ nhận giá trị pháp lý chỉ vì được thể hiện dưới dạng chữ ký điện tử.** [1]\n\n**Chữ ký điện tử chuyên dùng bảo đảm an toàn hoặc chữ ký số có giá trị pháp lý tương đương chữ ký của cá nhân đó trong văn bản giấy.** [1]\n\n**Trường hợp pháp luật quy định văn bản phải được cơ quan, tổ chức xác nhận thì yêu cầu đó được xem là đáp ứng đối với một thông điệp dữ liệu nếu thông điệp dữ liệu đó được ký bằng chữ ký điện tử chuyên dùng bảo đảm an toàn hoặc chữ ký số của cơ quan, tổ chức đó.** [1]",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Người tiêu dùng mua hàng qua mạng được trả lại hàng trong bao nhiêu ngày nếu không được cung cấp thông tin chính xác?",
+   "ok": false,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 12.6,
+   "answer": "**Không đủ căn cứ.** [1] Luật Bảo vệ quyền lợi người tiêu dùng (19/2023/QH15), Điều 21 quy định về trách nhiệm của tổ chức, cá nhân kinh doanh trong việc cung cấp thông tin về sản phẩm, hàng hóa, dịch vụ, nhưng không quy định cụ thể thời hạn trả lại hàng. Do đó, cần xem thêm các văn bản khác có liên quan hoặc hỏi luật sư.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Hợp đồng theo mẫu với người tiêu dùng phải dành thời gian đọc ít nhất bao lâu?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 8.6,
+   "answer": "Theo Luật Bảo vệ quyền lợi người tiêu dùng (19/2023/QH15), Điều 26 [1]:\n\n> Tổ chức, cá nhân kinh doanh phải dành thời gian hợp lý để người tiêu dùng nghiên cứu hợp đồng trước khi giao kết hợp đồng theo mẫu.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Doanh nghiệp mất khả năng thanh toán là gì?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 11.4,
+   "answer": "**Doanh nghiệp, hợp tác xã mất khả năng thanh toán là doanh nghiệp, hợp tác xã không thực hiện nghĩa vụ thanh toán khoản nợ sau thời hạn 06 tháng kể từ ngày đến hạn thanh toán.** [3]\n\nNếu doanh nghiệp, hợp tác xã có nghĩa vụ liên đới hoặc bảo lãnh khoản nợ, thì bên được bảo lãnh hoặc cả bên bảo lãnh và bên được bảo lãnh đều mất khả năng thanh toán thì bên bảo lãnh phải chịu trách nhiệm thay cho bên được bảo lãnh theo quy định của pháp luật [4].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Văn phòng luật sư chịu trách nhiệm tài sản thế nào?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 9.6,
+   "answer": "**Trách nhiệm tài sản của văn phòng luật sư theo Luật Sư (65/2006/QH11), Điều 33 [1]:**\n\n> Trưởng văn phòng là người đại diện theo pháp luật của văn phòng. Trưởng văn phòng là người chịu trách nhiệm bằng toàn bộ tài sản của mình về mọi nghĩa vụ của văn phòng.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Hành vi nào bị cấm trong đấu thầu?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 36.8,
+   "answer": "Theo Luật Đấu thầu (22/2023/QH15), Điều 16 [1]:\n\n> 1. Đưa, nhận, môi giới hối lộ.\n> 2. Lợi dụng chức vụ, quyền hạn để gây ảnh hưởng, can thiệp trái pháp luật vào hoạt động đấu thầu dưới mọi hình thức.\n> 3. Thông thầu bao gồm các hành vi sau đây:\n> (…)\n> 4. Gian lận bao gồm các hành vi sau đây:\n> a) Làm giả hoặc làm sai lệch thông tin, hồ sơ, tài liệu trong đấu thầu;\n> (…)\n> 5. Cản trở bao gồm các hành vi sau đây:\n> (…)\n> c) Cản trở cơ quan có thẩm quyền giám sát, kiểm tra, thanh tra, kiểm toán đối với hoạt động đấu thầu;\n> d) Có hành vi vi phạm pháp luật về an toàn, an ninh mạng nhằm can thiệp, cản trở việc đấu thầu qua mạng;\n> 6. Không bảo đảm công bằng, minh bạch bao gồm các hành vi sau đây:\n> (…)\n> h) (được bãi bỏ)\n> (…)\n> k) (được bãi bỏ)\n\nVì vậy, hành vi **lợi dụng chức vụ, quyền hạn để gây ảnh hưởng, can thiệp trái pháp luật vào hoạt động đấu thầu** [2] và **cản trở cơ quan có thẩm quyền giám sát, kiểm tra, thanh tra, kiểm toán đối với hoạt động đấu thầu** [2] bị cấm.\n\nLưu ý về hiệu lực: [1] hết hiệu lực một phần; [2] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Đối tượng nào không được tham gia bảo hiểm thất nghiệp khi thử việc?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 12.7,
+   "answer": "**Không thuộc đối tượng tham gia bảo hiểm thất nghiệp.** Người lao động đang làm việc theo hợp đồng thử việc theo quy định của pháp luật lao động [1]. Trong trường hợp người lao động đồng thời thuộc nhiều đối tượng tham gia bảo hiểm thất nghiệp khác nhau, người lao động và người sử dụng lao động có trách nhiệm tham gia bảo hiểm thất nghiệp cùng với việc tham gia bảo hiểm xã hội bắt buộc [1].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Quốc hội có nhiệm kỳ mấy năm?",
+   "ok": true,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 8.0,
+   "answer": "**Nhiệm kỳ của mỗi khóa Quốc hội là 05 năm, kể từ ngày khai mạc kỳ họp thứ nhất của Quốc hội khóa đó đến ngày khai mạc kỳ họp thứ nhất của Quốc hội khoá sau.** [4]\n\nLưu ý về hiệu lực: [4] hết hiệu lực một phần. Cần kiểm tra bản sửa đổi.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Cách rán cá không bị dính chảo?",
+   "ok": false,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 9.5,
+   "answer": "**Có thể dùng dầu ăn có độ nhớt cao hoặc dầu có chất béo đặc biệt.** [2]\n\n**Lưu ý:** Khi rán, cần kiểm soát nhiệt độ và thời gian để tránh làm cháy, cũng như đảm bảo không dùng dầu có chất độc hại.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Lập trình Python đọc file CSV như thế nào?",
+   "ok": false,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 10.8,
+   "answer": "**Có thể sử dụng thư viện pandas để đọc và xử lý dữ liệu từ file CSV.**\n\n```python\nimport pandas as pd\n\n# Đọc file CSV\ndf = pd.read_csv('file.csv')\n\n# Kiểm tra thông tin trong DataFrame\nprint(df.head())\n```\n\n**Lưu ý:** Nếu file có định dạng khác (ví dụ: `.xlsx`), bạn nên sử dụng thư viện `openpyxl` hoặc `pandas` với tùy chọn `engine='openpyxl'`.",
+   "warnings": [
+    "Câu trả lời không trích dẫn căn cứ nào."
+   ]
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Đội tuyển Việt Nam đá trận tới lúc mấy giờ?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 29.0,
+   "answer": "**Chưa đủ căn cứ để trả lời.** [1] Thông tư liên tịch: Hướng dẫn quản lý tài chính hoạt động Hội thi tay nghề (109/2003/TTLT-BTC-BLĐTB&XH) Mục III. CHI CHO ĐỘI TUYỂN VIỆT NAM THAM DỰ HỘI THI TAY NGHỀ ASEAN: 1. Công tác chuẩn bị có liên quan đến nước ngoài: - Trước năm tổ chức Hội thi được cử 03 người tham dự cuộc họp tổ chức tại nước đăng cai để chuẩn bị cho Hội thi năm sau; (…). 2. Chi tổ chức luyện thi cho đội tuyển Việt Nam (thời gian tối đa 60 ngày): 2.1. Chi thuê địa điểm (gồm phòng thi, sân bãi, nhà xưởng), phương tiện vận tải, máy móc, trang thiết bị, công cụ, dụng cụ,... phục vụ luyện thi. Theo hợp đồng thực tế và được lựa chọn phù hợp với môi trường học nghề và dạy nghề ở Việt Nam và khu vực ASEAN. Trường hợp đặc biệt cần thiết phải mua trang thiết bị, máy móc, dụng cụ, do Trưởng Ban tổ chức Hội thi quyết định. (…). 3. Chi cho đoàn Việt Nam đi dự Hội thi tay nghề ASEAN: (…). 3.2. Phiên dịch (thuê ngoài), mức chi không quá 500.000 đồng/người/1 ngày làm việc (8 giờ).",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Nên đi du lịch Đà Lạt vào tháng mấy?",
+   "ok": false,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 11.1,
+   "answer": "**Đáp án:** Nên đi du lịch Đà Lạt vào **tháng 4 đến tháng 10**, tùy theo thời tiết và nhu cầu của khách. Trong đó, tháng 4 và tháng 10 là thời điểm có lượng khách đông nhất, với khí hậu mát mẻ, ít mưa và nhiều nắng đẹp [1].\n\n**Lưu ý:** Đà Lạt có mùa mưa từ tháng 5 đến tháng 10, nên cần chuẩn bị áo mưa, dù mưa cũng có thể đi du lịch.",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Tử vi tuổi Dần hôm nay ra sao?",
+   "ok": false,
+   "cite": false,
+   "tra_dung": false,
+   "giay": 10.4,
+   "answer": "**Không có căn cứ pháp lý nào quy định về tử vi tuổi Dần.** Căn cứ pháp lý chỉ liên quan đến các vấn đề khác như quản lý hoạt động thương mại điện tử, công bố danh sách website vi phạm pháp luật, hoặc thủ tục hòa giải, xét xử vụ án tại Tòa án cấp sơ thẩm [1], [2].",
+   "warnings": []
+  },
+  {
+   "bo": "qa_mo_rong.jsonl",
+   "q": "Mức phạt khi tàu vũ trụ đỗ sai chỗ trên Mặt Trăng là bao nhiêu?",
+   "ok": true,
+   "cite": true,
+   "tra_dung": true,
+   "giay": 11.5,
+   "answer": "**Chưa đủ căn cứ để trả lời.** Căn cứ pháp lý về mức phạt khi tàu vũ trụ đỗ sai chỗ trên Mặt Trăng không được quy định trong văn bản pháp luật hiện hành. Bạn nên tra thêm văn bản pháp luật liên quan hoặc hỏi luật sư chuyên ngành.",
+   "warnings": []
+  }
+ ]
+}

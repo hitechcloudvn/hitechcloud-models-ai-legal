@@ -23,6 +23,8 @@ Model phải đạt **cả bốn** ngưỡng trên 89 câu hỏi mới được 
 | 1.7B | 60% | 70% | 50% | 93% |
 | 4B, 8B, 14B | 65% | 75% | 50% | 93% |
 
+**Model còn không được kém v1.0.0.** Điểm chung (hai phần đúng ý, một phần dẫn đúng điều luật) thấp hơn v1.0.0 quá 2 điểm phần trăm thì không phát hành, dù đạt mọi ngưỡng. Mốc này đo trên cùng kho dữ liệu, nằm ở [`eval/ket-qua-v1.0.0-kho-moi.json`](../eval/ket-qua-v1.0.0-kho-moi.json).
+
 Hai ngưỡng cuối được thêm sau khi một bản thử đạt điểm trả lời nhưng tự chế ngày hiệu lực của luật. Model học tiếp trên GitHub còn phải hơn điểm của bản đang phát hành.
 
 Mỗi model đi riêng: model nào đạt thì công bố ngay, model xong sau được thêm vào cùng bản phát hành.

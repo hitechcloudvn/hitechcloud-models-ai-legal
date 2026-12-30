@@ -1,5 +1,7 @@
 ---
-license: apache-2.0
+license: other
+license_name: mitnc-1.0
+license_link: https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/LICENSE
 language:
 - vi
 base_model:
@@ -28,7 +30,7 @@ Model ngôn ngữ tiếng Việt cho pháp luật, hợp đồng, thủ tục h�
 | GGUF Q4_K_M | 1,1 GB | 2,5 GB, cắt 2 phần |
 | RAM khi chạy | khoảng 3 GB | khoảng 5 GB |
 | Khuôn hội thoại | ChatML, tắt chế độ suy nghĩ | như bên |
-| Giấy phép | Apache 2.0, xem [NOTICE](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/NOTICE) | như bên |
+| Giấy phép | [MIT + No Claude (MITNC-1.0)](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/LICENSE) cho phần tinh chỉnh, Apache 2.0 cho model nền, xem [NOTICE](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/NOTICE) | như bên |
 
 Tệp GGUF nằm trong [Releases](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/releases). Bản 4B phải tải **cả hai phần** vào cùng thư mục, khi chạy chỉ tới phần `00001`. Thư mục này giữ trọng số LoRA (`adapter-1.7b`, `adapter-4b`) để gộp với model nền hoặc huấn luyện tiếp.
 

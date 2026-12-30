@@ -7,7 +7,7 @@ const S = module.exports = {
   vanBan: Object.values(T).reduce((a, x) => a + x.van_ban, 0), vanBanTrungUong: T["van-ban-phap-luat"].van_ban, mucTrungUong: T["van-ban-phap-luat"].muc,
   vanBanDiaPhuong: T["dia-phuong"].van_ban, vanBanHetHieuLuc: T["het-hieu-luc"].van_ban, thuTuc: 4075, bangSoLieu: 127, dieuKhoanMau: 34,  // ba số cuối: đếm khi dựng kho (build_gov.py), không có trong manifest
   hoiDap: muc(/gov-qa\.jsonl/), traLoiBoNganh: muc(/gov-qa-cp/), mauHuanLuyen: muc(/^sft/),
-  manHinh: [["showcase-hoi-dap", 'python -m hitechcloud_legal ask "Làm việc ban đêm được trả thêm ít nhất bao nhiêu phần trăm lương?"', "ask-ban-dem.txt"],
+  manHinh: [["showcase-hoi-dap", 'python -m hitechcloud_legal ask "Người lao động thử việc được trả ít nhất bao nhiêu phần trăm lương của công việc đó?"', "ask-thu-viec.txt"],
     ["showcase-tu-choi", 'python -m hitechcloud_legal ask "Cách trồng rau sạch trên sân thượng?"', "ask-tu-choi.txt"],
     ["showcase-ra-soat", "python -m hitechcloud_legal review hop-dong-mau.txt", "review.txt", 16],
     ["showcase-tra-cuu", 'python -m hitechcloud_legal search "hồ sơ đăng ký kết hôn"', "search.txt", 12],
