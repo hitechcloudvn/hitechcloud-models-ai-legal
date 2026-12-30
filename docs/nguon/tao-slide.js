@@ -23,7 +23,7 @@ const pic = (s, n, x, y, w, maxH, alt) => { const f = path.join(H, n + ".png"), 
   p.addSection({ title: "Tổng quan" });
   let s = add("TOI", "Tổng quan", "HiTechCloud Legal", "Giới thiệu ngắn: trợ lý AI tiếng Việt về pháp luật và hợp đồng, mã nguồn công khai, chạy trên máy của người dùng.");
   s.addText("Trợ lý AI tiếng Việt về pháp luật và hợp đồng. Chạy trên CPU, ngay trên máy của bạn, kèm điều luật để mở ra kiểm tra.", { placeholder: "body" });
-  [[vn(S.vanBan), "văn bản pháp luật"], [vn(S.thuTuc), "thủ tục hành chính"], [vn(S.muc), "mục dữ liệu mở"]].forEach(([a, b], i) => { T(s, a, .8 + i * 3.4, 5.35, 3.2, .7, { fontSize: 36, bold: true, color: C.accent4 }); T(s, b, .8 + i * 3.4, 6.05, 3.2, .4, { fontSize: 16, color: C.accent6 }); });
+  [[vn(S.vanBan), "văn bản pháp luật"], [vn(S.thuTuc), "thủ tục hành chính"], [vn(S.muc), "mục dữ liệu"]].forEach(([a, b], i) => { T(s, a, .8 + i * 3.4, 5.35, 3.2, .7, { fontSize: 36, bold: true, color: C.accent4 }); T(s, b, .8 + i * 3.4, 6.05, 3.2, .4, { fontSize: 16, color: C.accent6 }); });
 
   s = add("NOI_DUNG", "Tổng quan", "Ba rủi ro khi hỏi luật bằng AI và cách xử lý", "Ba rủi ro này là lý do dự án tách phần tra cứu luật ra khỏi model.");
   const risk = [["LuFileQuestion", "Bịa điều luật", "Model trả lời theo trí nhớ nên dễ chế số hiệu, con số.", "Chỉ trả lời theo điều luật vừa tra được. Trích dẫn hoặc con số lạ sẽ bị cảnh báo."], ["LuCalendarClock", "Dẫn luật đã cũ", "Luật đổi liên tục, model không biết.", "Kho luật nằm ngoài model và ghi tình trạng hiệu lực theo ngày bạn hỏi."], ["LuShieldAlert", "Lộ tài liệu", "Hợp đồng bị gửi lên dịch vụ bên ngoài.", "Chạy hoàn toàn trên máy của bạn, không cần GPU, không gửi dữ liệu ra ngoài."]];
@@ -35,7 +35,7 @@ const pic = (s, n, x, y, w, maxH, alt) => { const f = path.join(H, n + ".png"), 
   T(s, "Luật thay đổi thì chỉ cần cập nhật kho dữ liệu, không phải huấn luyện lại model.", .6, 5.85, 12, .4, { fontSize: 18, bold: true, color: C.accent1 });
 
   p.addSection({ title: "Dữ liệu" });
-  s = add("BIEU_DO", "Dữ liệu", `Kho mở ${vn(S.muc)} mục, phần lớn là điều luật`, "Số liệu lấy từ data/manifest.json. Văn bản địa phương và hết hiệu lực là phần tuỳ chọn.");
+  s = add("BIEU_DO", "Dữ liệu", `Kho công khai ${vn(S.muc)} mục, phần lớn là điều luật`, "Số liệu lấy từ data/manifest.json. Văn bản địa phương và hết hiệu lực là phần tuỳ chọn.");
   const b = [...S.bo].reverse();
   s.addChart(p.charts.BAR, [{ name: "Số mục", labels: b.map(x => x[0]), values: b.map(x => x[1]) }], { placeholder: "chart", x: .6, y: 1.65, w: 7.9, h: 5.1, barDir: "bar", barGapWidthPct: 60, chartColors: [C.accent1], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '#"."000', dataLabelFontSize: 13, dataLabelColor: C.text1, dataLabelFontFace: "+mn-lt", catAxisLabelFontSize: 13, catAxisLabelColor: C.text1, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, showTitle: false, altText: "Biểu đồ số mục theo từng bộ dữ liệu" });
   s.addText(list([`${vn(S.vanBanTrungUong)} văn bản trung ương, đến hết Công báo ngày 30/12/2026`, "888 văn bản được ghép lời văn mới từ văn bản hợp nhất", `${vn(S.thuTuc)} thủ tục: trình tự, hồ sơ, thời hạn, phí`, "Mỗi tệp ghi rõ nguồn, giấy phép và mã kiểm tra", "Không vượt chặn các cổng từ chối máy thu thập"]), { placeholder: "body" });
@@ -66,7 +66,7 @@ const pic = (s, n, x, y, w, maxH, alt) => { const f = path.join(H, n + ".png"), 
   s = add("NOI_DUNG", "Chất lượng", "Model chỉ được phát hành khi qua cổng chấm điểm", "Model nào đạt thì công bố model đó, không chờ nhau.");
   const ci = [["Kiểm dữ liệu", "Đối chiếu mã SHA256, tìm dữ liệu cá nhân"], ["Học tiếp", "Từ adapter đang có, trên máy của GitHub"], ["Đóng gói", "Gộp với model nền, nén 4 bit"], ["Chấm điểm", "89 câu hỏi, bốn ngưỡng"], ["Phát hành", "Kèm điểm và mã kiểm tra"]];
   ci.forEach(([a, d], i) => { const x = .6 + i * 2.47, hot = i === 3; box(s, x, 1.9, 2.22, 2.05, "Bước " + a, hot ? C.accent1 : C.background2); T(s, `${i + 1}. ${a}`, x + .2, 2.1, 1.9, .4, { fontSize: 17, bold: true, color: hot ? C.background1 : C.text1 }); T(s, d, x + .2, 2.6, 1.85, 1.2, { fontSize: 14, color: hot ? C.background1 : C.text1 }); });
-  T(s, "Bốn ngưỡng bắt buộc", .6, 4.4, 5, .4, { fontSize: 20, bold: true });
+  T(s, "Bốn ngưỡng bắt buộc, và không được kém v1.0.0", .6, 4.4, 11, .4, { fontSize: 20, bold: true });
   const cell = (t, o = {}) => ({ text: t, options: { fontSize: 15, color: C.text1, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 1, color: "C6D3E0" }, { type: "none" }], margin: [.05, .1, .05, 0], ...o } }), hd = t => cell(t, { bold: true, color: C.accent5, fontSize: 14 });
   s.addTable([["Model", "Đúng ý", "Dẫn đúng điều", "Từ chối đúng", "Không có số liệu lạ"].map(hd), ["1.7B", "từ 60%", "từ 70%", "từ 50%", "từ 93% số câu"].map(t => cell(t)), ["4B", "từ 65%", "từ 75%", "từ 50%", "từ 93% số câu"].map(t => cell(t))], { x: .6, y: 4.95, w: 12.1, colW: [1.7, 2.3, 2.6, 2.5, 3], rowH: .45, objectName: "Bảng ngưỡng" });
 
