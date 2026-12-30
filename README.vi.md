@@ -98,9 +98,11 @@ Kho này công khai nên không chứa tài liệu nội bộ.
 
 | Model | Đúng ý | Dẫn đúng điều luật | Từ chối đúng câu ngoài phạm vi | Câu có số liệu lạ |
 |---|---|---|---|---|
-| **1.7B** | 71/81 (88%) | 62/81 (77%) | 4/8 | 1 |
+| **1.7B** | 70/81 (86%) | 62/81 (77%) | 4/8 | 1 |
 
-**Model 1.7B giữ nguyên như v1.0.0.** Các bản học thêm trên dữ liệu mới đều chấm kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng. Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
+**Model 1.7B giữ nguyên như v1.0.0.** Các bản 1.7B học thêm trên dữ liệu mới đều chấm kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng. Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
+
+Điểm lệch hai, ba câu giữa các máy: cùng model này, máy GitHub chấm 68/81, 62/81 và 5/8.
 
 Riêng phần tra cứu: đúng ở vị trí đầu 55/81 câu, trong 5 kết quả đầu 72/81 câu (`eval/retrieval.py`). Cách chấm, các câu sai và các bản bị loại: [đánh giá](docs/danh-gia.md).
 

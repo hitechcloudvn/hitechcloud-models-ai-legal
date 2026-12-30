@@ -20,7 +20,7 @@ python -m hitechcloud_legal ask "Người lao động thử việc được tr�
 - **Thủ tục hành chính**: 4.075 thủ tục với trình tự, hồ sơ, thời hạn, phí.
 - **Số liệu thống kê**: 127 bảng của Cục Thống kê.
 - **Hỏi đáp**: 76.049 cặp câu hỏi – điều luật, 17.090 câu trả lời của bộ, ngành.
-- **Model 1.7B giữ nguyên như v1.0.0.** Các bản học thêm trên dữ liệu mới đều chấm kém hơn nên không được phát hành.
+- **Model 1.7B giữ nguyên như v1.0.0.** Các bản 1.7B học thêm trên dữ liệu mới đều chấm kém hơn nên không được phát hành.
 - **Ghi chú hiệu lực đáng tin hơn**: tình trạng hiệu lực lấy từ dữ liệu; câu do model tự viết về hiệu lực bị lọc bỏ.
 - **Bản 4B** chưa có trong lần phát hành này. Bản 4B sẽ được thêm khi học lại xong và qua cổng chấm.
 - **Giấy phép mới**: phần của HiTechCloud chuyển từ Apache 2.0 sang [MIT + No Claude License (MITNC-1.0)](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/LICENSE). Dùng tự do kể cả thương mại, trừ Anthropic, PBC và công ty liên kết. Model nền Qwen3 vẫn theo Apache 2.0.
@@ -32,9 +32,9 @@ python -m hitechcloud_legal ask "Người lao động thử việc được tr�
 
 | Model | Đúng ý | Dẫn đúng điều luật | Từ chối đúng câu ngoài phạm vi | Câu có số liệu lạ |
 |---|---|---|---|---|
-| **1.7B** | 71/81 (88%) | 62/81 (77%) | 4/8 | 1 |
+| **1.7B** | 70/81 (86%) | 62/81 (77%) | 4/8 | 1 |
 
-**Model 1.7B giữ nguyên như v1.0.0.** Các bản học thêm trên dữ liệu mới đều trả lời kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng.
+**Model 1.7B giữ nguyên như v1.0.0.** Các bản 1.7B học thêm trên dữ liệu mới đều trả lời kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng.
 
 Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
 

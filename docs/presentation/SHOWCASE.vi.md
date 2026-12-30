@@ -80,7 +80,7 @@ python -m hitechcloud_legal review hop-dong.docx
 
 - **Không thay luật sư.** Kết quả chỉ để tham khảo. Không dùng để quyết định quyền lợi của ai hay thay luật sư trong tranh chấp.
 - **Tra cứu vẫn sót.** Điều luật đúng đứng đầu ở 55 trong 81 câu thử, nằm trong 5 kết quả đầu ở 72 trong 81 câu.
-- **Model vẫn trả lời sai.** Đúng ý 71 trong 81 câu thử. Chỉ từ chối đúng 4 trong 8 câu ngoài pháp luật.
+- **Model vẫn trả lời sai.** Đúng ý 70 trong 81 câu thử. Chỉ từ chối đúng 4 trong 8 câu ngoài pháp luật.
 - **Kho luật còn thiếu.** Chưa có phụ lục, biểu mẫu, án lệ, bản án, công văn hướng dẫn. Ghi chú sửa đổi có thể sót.
 
 ## Xem trước bài giới thiệu
