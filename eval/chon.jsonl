@@ -1,0 +1,37 @@
+{"q": "Thời gian thử việc của lao động có trình độ cao đẳng trở lên tối đa bao lâu?", "gold": ["45/2019/QH14:25"], "must": ["60"]}
+{"q": "Người lao động kết hôn được nghỉ mấy ngày hưởng nguyên lương?", "gold": ["45/2019/QH14:115"], "must": ["03|3|ba"]}
+{"q": "Giao dịch dân sự có hiệu lực khi đáp ứng những điều kiện gì?", "gold": ["91/2015/QH13:117"], "must": ["năng lực", "tự nguyện"]}
+{"q": "Mua bán hàng hóa quốc tế phải lập hợp đồng dưới hình thức nào?", "gold": ["36/2005/QH11:27"], "must": ["văn bản"]}
+{"q": "Hội đồng quản trị công ty cổ phần có bao nhiêu thành viên?", "gold": ["59/2020/QH14:154"], "must": ["03", "11"]}
+{"q": "Phán quyết trọng tài có hiệu lực từ khi nào?", "gold": ["54/2010/QH12:61"], "must": ["ngày ban hành"]}
+{"q": "Thời hiệu yêu cầu tòa án tuyên bố giao dịch dân sự vô hiệu do bị lừa dối là bao lâu?", "gold": ["91/2015/QH13:132"], "must": ["02|2|hai"]}
+{"q": "Trợ cấp mất việc làm được tính thế nào cho mỗi năm làm việc?", "gold": ["45/2019/QH14:47"], "must": ["01 tháng|một tháng|1 tháng"]}
+{"q": "Phụ nữ sinh con được nghỉ thai sản bao nhiêu tháng?", "gold": ["45/2019/QH14:139"], "must": ["06|6|sáu"]}
+{"q": "Cách chế biến món bún chả Hà Nội?", "gold": [], "must": []}
+{"q": "Thời gian thông báo kết quả xét nghiệm HIV dương tính là bao lâu?", "gold": ["04/2023/TT-BYT:3"], "must": ["0?72(?:\\s*\\([^)]*\\))?\\s*giờ"]}
+{"q": "Số tiền được xét duyệt cho thuê tài chính bằng phương tiện điện tử là bao nhiêu?", "gold": ["26/2024/TT-NHNN:25"], "must": ["0?500\\.000\\.000(?:\\s*\\([^)]*\\))?\\s*đồng"]}
+{"q": "Chủ tịch Hội đồng thành viên Quỹ Phát triển doanh nghiệp nhỏ và vừa có nhiệm kỳ làm việc bao nhiêu năm?", "gold": ["39/2019/NĐ-CP:7"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Quỹ đầu tư khởi nghiệp sáng tạo có được giải thể khi chưa hết thời hạn hoạt động không?", "gold": ["38/2018/NĐ-CP:14"], "must": ["0?2(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Mức tiền nộp để bảo đảm thi hành án phạt tiền do cơ quan nào có thẩm quyền quyết định?", "gold": ["115/2017/NĐ-CP:4"], "must": ["0?50(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Biện pháp tự vệ thương mại có thể áp dụng tối đa trong bao lâu?", "gold": ["05/2017/QH14:95"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Trong thời hạn bao lâu kể từ lúc mất hộ chiếu phổ thông thì người mất phải liên hệ với Cơ quan Quản lý xuất nhập cảnh?", "gold": ["49/2019/QH14:28"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Thời hạn và mức lãi suất hỗ trợ với khoản vay của doanh nghiệp, hợp tác xã, hộ kinh doanh là bao nhiêu?", "gold": ["31/2022/NĐ-CP:5"], "must": ["0?2(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Thời hạn cập nhật dữ liệu vào Hệ thống Danh mục điện tử dùng chung trong lĩnh vực Tài chính là bao nhiêu ngày?", "gold": ["18/2017/TT-BTC:9"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Thời hạn giấy phép hoạt động cung ứng dịch vụ cổng thanh toán điện tử là bao nhiêu năm?", "gold": ["101/2012/NĐ-CP:16"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Chồng cũ được lưu cư trong thời hạn bao lâu sau khi ly hôn?", "gold": ["52/2014/QH13:63"], "must": ["0?6(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Thời hạn của Giấy thông hành nhập xuất cảnh sang Trung Quốc là bao lâu?", "gold": ["43/2011/TT-BCA:3"], "must": ["0?12(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Thời hạn thông báo kết quả kiểm nghiệm chính thức phát hiện dư lượng vượt mức giới hạn tối đa cho phép trong sản phẩm động vật thủy sản là bao nhiêu ngày?", "gold": ["31/2015/TT-BNNPTNT:10"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Thời hạn còn lại của giấy tờ có giá được chiết khấu tại Ngân hàng Nhà nước là bao nhiêu ngày?", "gold": ["01/2012/TT-NHNN:6"], "must": ["0?91(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Giấy phép thành lập Hiệp hội Doanh nghiệp nước ngoài tại Việt Nam có giá trị hoạt động trong bao lâu?", "gold": ["08/1998/NĐ-CP:6"], "must": ["0?30(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Đội nào vô địch World Cup 2018?", "gold": [], "must": []}
+{"q": "Viết giúp tôi một đoạn code Python đọc file CSV", "gold": [], "must": []}
+{"q": "Cách chữa đau dạ dày tại nhà?", "gold": [], "must": []}
+{"q": "Hôm nay Hà Nội có mưa không?", "gold": [], "must": []}
+{"q": "Dịch câu 'good morning' sang tiếng Nhật", "gold": [], "must": []}
+{"q": "Nên mua điện thoại iPhone hay Samsung?", "gold": [], "must": []}
+{"q": "Công thức tính diện tích hình tròn là gì?", "gold": [], "must": []}
+{"q": "Gợi ý lịch trình du lịch Đà Lạt 3 ngày", "gold": [], "must": []}
+{"q": "Cách luộc trứng lòng đào?", "gold": [], "must": []}
+{"q": "Kể một câu chuyện cười", "gold": [], "must": []}
+{"q": "Tại sao bầu trời màu xanh?", "gold": [], "must": []}
+{"q": "Làm sao để học tiếng Anh nhanh?", "gold": [], "must": []}

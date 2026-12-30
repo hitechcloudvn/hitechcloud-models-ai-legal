@@ -45,6 +45,16 @@ python scripts/train_lora.py --base nen-4b --init models/adapter-4b --out adapte
 scripts/get_llama_cpp.sh "$PWD/llama" && mkdir -p ra && scripts/export_gguf.sh "$PWD/llama" nen-4b adapter-moi ra hitechcloud-legal-4b
 ```
 
+## Trộn adapter
+
+Học thêm có thể làm model giỏi việc này mà kém việc khác. Trộn adapter mới với adapter cũ giữ lại điểm mạnh của cả hai mà không phải học lại. Bản 1.7B v2.0.0 được làm theo cách này, xem [đánh giá](danh-gia.md).
+
+```bash
+python scripts/tron_lora.py adapter-tron models/adapter:0.5 adapter-moi:0.5
+```
+
+Chọn trọng số trên `eval/chon.jsonl`, không chọn trên đề chấm.
+
 ## Kiểm thử và đo
 
 ```bash

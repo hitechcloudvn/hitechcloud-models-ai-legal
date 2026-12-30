@@ -240,3 +240,12 @@ def test_cong_cham_chan_ban_kem_v1(tmp_path):
         f = tmp_path / f"{y}.json"
         f.write_text(json.dumps({"tong_hop": {"x": {"dung_y": f"{y}/81", "trich_dung_dieu": "60/81", "tu_choi_dung": "8/8", "cau_co_so_la": 0}}}))
         assert subprocess.run([sys.executable, f"{R}/scripts/ci.py", "cham", "1.7b", str(f)], capture_output=True).returncode == code
+
+
+def test_bo_chon_khong_lan_de_cham():
+    """Bộ câu dùng để chọn cách trộn adapter không được trùng câu hỏi hay điều luật của đề chấm."""
+    doc = lambda f: [json.loads(l) for l in open(f"{R}/eval/{f}.jsonl")]
+    cham = doc("qa_eval") + doc("qa_mo_rong"); chon = doc("chon"); dieu = {g for r in cham for g in r["gold"]}
+    assert len(chon) == 37 and not {r["q"].lower() for r in chon} & {r["q"].lower() for r in cham}
+    trung = [r["q"] for r in chon if set(r["gold"]) & dieu]
+    assert not trung, trung

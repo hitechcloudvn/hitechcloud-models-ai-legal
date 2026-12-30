@@ -75,7 +75,7 @@ CÂU HỎI: Thời hiệu khởi kiện tranh chấp hợp đồng là mấy nă
 
 ## Huấn luyện
 
-LoRA r = 16. Bản 4B gắn LoRA từ lớp 18, bản 1.7B từ lớp 8. Dữ liệu: [`data/sft.jsonl.xz`](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/data/sft.jsonl.xz), 6.165 mẫu: trích dẫn điều luật, giải đáp của bộ, ngành cho người dân, định nghĩa, thủ tục hành chính, số liệu, soạn và rà soát điều khoản, từ chối khi thiếu căn cứ. Câu trả lời dựng từ lời văn luật; mọi con số đều phải có trong căn cứ; các Điều dùng để chấm điểm bị loại khỏi bộ huấn luyện (trừ một số trong phần viết tay).
+LoRA gắn từ lớp 8 với bản 1.7B, từ lớp 18 với bản 4B. Bản 1.7B v2.0.0 trộn đều hai adapter r = 16 (v1.0.0 và một bản học trên dữ liệu mới) nên có r = 32. Dữ liệu: [`data/sft.jsonl.xz`](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/data/sft.jsonl.xz), 6.165 mẫu: trích dẫn điều luật, giải đáp của bộ, ngành cho người dân, định nghĩa, thủ tục hành chính, số liệu, soạn và rà soát điều khoản, từ chối khi thiếu căn cứ. Câu trả lời dựng từ lời văn luật; mọi con số đều phải có trong căn cứ; các Điều dùng để chấm điểm bị loại khỏi bộ huấn luyện (trừ một số trong phần viết tay).
 
 ## Đánh giá
 
