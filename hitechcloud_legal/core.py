@@ -29,8 +29,8 @@ def check(answer, rows, question=""):
 
 
 def validity(answer, rows):
-    """Bỏ câu nói về hiệu lực do model tự viết (hay sai ngày), thay bằng tình trạng lấy từ dữ liệu của các văn bản được dẫn."""
-    answer = re.sub(r"(?m)^(?:\*\*)?Lưu ý:?(?:\*\*)?:?\s*[Vv]ăn bản này[^\n]*hiệu lực[^\n]*\n?", "", answer).rstrip()
+    """Bỏ câu "Lưu ý: văn bản này…" do model tự viết (hay sai ngày hiệu lực, văn bản sửa đổi), thay bằng tình trạng lấy từ dữ liệu của các văn bản được dẫn."""
+    answer = re.sub(r"(?m)^(?:\*\*)?Lưu ý:?(?:\*\*)?:?\s*[Vv]ăn bản này[^\n]*\n?", "", answer).rstrip()
     cited = {int(x) for x in re.findall(r"\[(\d{1,2})\]", answer)}
     st = [(i, updates.status(r)) for i, r in enumerate(rows, 1) if i in cited and r.get("number")]
     note = [f"[{i}] {s[0].lower() + s[1:]}" for i, s in st if s and s != "Còn hiệu lực"]

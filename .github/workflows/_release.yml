@@ -25,7 +25,8 @@ jobs:
           mkdir -p cu
           if gh release view "$TAG" >/dev/null 2>&1; then gh release download "$TAG" --pattern "ket-qua-*.json" --dir cu || true
           # tạo bản nháp trước, tải đủ tệp rồi mới công bố: người dùng không bao giờ thấy model thiếu tệp
-          else gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "HiTechCloud Legal $TAG" --notes ""; fi
+          # main vừa đổi tệp workflow trong lúc chạy thì GitHub không cho token gắn thẻ vào commit cũ (lỗi 403): khi đó gắn vào đầu main
+          else gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "HiTechCloud Legal $TAG" --notes "" || gh release create "$TAG" --draft --target main --title "HiTechCloud Legal $TAG" --notes ""; fi
           cp -n ra/ket-qua-*.json cu/ || true
           python3 scripts/ci.py ghi-chu "$TAG" cu > ghi-chu.md
           gh release upload "$TAG" ra/* --clobber
