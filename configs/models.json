@@ -1,7 +1,7 @@
 {
  "ghi_chu": "gpu=true chỉ chạy khi kho có biến GPU_RUNNER (nhãn máy chạy GPU tự quản). tokens là số token học thêm mỗi lần CI chạy.",
  "models": [
-  {"ten": "1.7b", "nen": "Qwen/Qwen3-1.7B", "ban": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "gpu": false, "tokens": 400000, "lop_dau": 8, "lo": 2000, "lr": 6e-5, "nguong": {"dung_y": 0.60, "trich_dung_dieu": 0.70, "tu_choi_dung": 0.50, "khong_so_la": 0.93}},
+  {"ten": "1.7b", "nen": "Qwen/Qwen3-1.7B", "ban": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e", "gpu": false, "tokens": 150000, "lop_dau": 8, "lo": 2000, "lr": 6e-5, "nguong": {"dung_y": 0.60, "trich_dung_dieu": 0.70, "tu_choi_dung": 0.50, "khong_so_la": 0.93}},
   {"ten": "4b", "nen": "Qwen/Qwen3-4B", "ban": "1cfa9a7208912126459214e8b04321603b3df60c", "gpu": false, "tokens": 120000, "lop_dau": 18, "lo": 1200, "lr": 5e-5, "nguong": {"dung_y": 0.65, "trich_dung_dieu": 0.75, "tu_choi_dung": 0.50, "khong_so_la": 0.93}},
   {"ten": "8b", "nen": "Qwen/Qwen3-8B", "ban": "b968826d9c46dd6066d109eabc6255188de91218", "gpu": true, "tokens": 6000000, "lop_dau": 0, "lo": 8000, "lr": 1e-4, "nguong": {"dung_y": 0.65, "trich_dung_dieu": 0.75, "tu_choi_dung": 0.50, "khong_so_la": 0.93}},
   {"ten": "14b", "nen": "Qwen/Qwen3-14B", "ban": "40c069824f4251a91eefaf281ebe4c544efd3e18", "gpu": true, "tokens": 6000000, "lop_dau": 0, "lo": 8000, "lr": 8e-5, "nguong": {"dung_y": 0.65, "trich_dung_dieu": 0.75, "tu_choi_dung": 0.50, "khong_so_la": 0.93}}
