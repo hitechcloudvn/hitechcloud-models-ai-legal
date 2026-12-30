@@ -9,7 +9,7 @@ on:
       model: { description: "1.7b, 4b, 8b, 14b, cách nhau dấu phẩy (trống = mọi model máy hiện có chạy được)", default: "" }
 permissions:
   contents: read
-concurrency: { group: huan-luyen, cancel-in-progress: false }
+concurrency: { group: huan-luyen, cancel-in-progress: true }  # dữ liệu mới thay dữ liệu cũ: bỏ lần học đang chạy trên bộ mẫu cũ
 jobs:
   chuan-bi:
     runs-on: ubuntu-latest

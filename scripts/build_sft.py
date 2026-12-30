@@ -82,15 +82,14 @@ def sample(kind, q, g, answer, nneg, r):
 
 
 def j_quote(q, g, lines, r):
-    """Trích đúng những dòng trả lời câu hỏi. Dòng nào không hiện trong căn cứ rút gọn thì bỏ cả mẫu, tránh dạy model đoán."""
+    """Trích đúng những dòng trả lời câu hỏi, KHÔNG nói về hiệu lực: tình trạng hiệu lực do core.ask lấy từ dữ liệu, dạy model nói thì nó tự chế ngày. Dòng nào không hiện trong căn cứ rút gọn thì bỏ cả mẫu, tránh dạy model đoán."""
     text = g["text"].split("\n"); vis = set(focus(g["text"], q, LIMIT).split("\n"))
     pick = [text[i] for i in lines if i < len(text)]
     if not pick or any(x not in vis for x in pick) or not 60 <= sum(map(len, pick)) <= 800: return None
     body = "\n".join("> " + x for x in pick); nums = {sq(m[0]) for x in pick for m in QTY.finditer(x)}
     short = f" **{nums.pop()}**." if len(nums) == 1 and ASKQ.search(q) else ""  # nêu nguồn trước, con số sau: nêu số trước thì model hay dừng mà quên dẫn nguồn
-    warn = "\n\nLưu ý: văn bản này có phần đã hết hiệu lực, cần kiểm tra bản sửa đổi." if g["status"] == "Hết hiệu lực một phần" and not g.get("hn") else ""
     lead = r.choice(LEAD)
-    return sample("trich-dan", q, g, lambda i: lead.format(l=label(g), i=i) + short + "\n\n" + body + warn, r.choice([1, 2, 3, 3, 3]), r)  # chạy thật có 4 căn cứ
+    return sample("trich-dan", q, g, lambda i: lead.format(l=label(g), i=i) + short + "\n\n" + body, r.choice([1, 2, 3, 3, 3]), r)  # chạy thật có 4 căn cứ
 
 
 def j_agency(q, gold, ans, r):
@@ -141,9 +140,9 @@ def j_stat(g, r):
 
 
 def j_refuse(q, gold, r):
-    law = [x for x in ix.search(q, 40, per_doc=2) if x["number"] != gold.split(":")[0]][-3:]
-    if len(law) < 2 or len(set(query_terms(q)) & set(index_text(" ".join(x["text"] for x in law)).split())) > .6 * len(set(query_terms(q))): return None
-    law = law[:r.choice([2, 3])]; names = "; ".join(f"[{i}] quy định về {x['title'][0].lower() + x['title'][1:]}" if x["title"] else f"[{i}] là {label(x)}" for i, x in enumerate(law, 1))
+    law = [x for x in ix.search(q, 40, per_doc=2) if x["number"] != gold.split(":")[0]][-4:]
+    if len(law) < 3 or len(set(query_terms(q)) & set(index_text(" ".join(x["text"] for x in law)).split())) > .6 * len(set(query_terms(q))): return None
+    law = law[:r.choice([3, 4, 4])]; names = "; ".join(f"[{i}] quy định về {x['title'][0].lower() + x['title'][1:]}" if x["title"] else f"[{i}] là {label(x)}" for i, x in enumerate(law, 1))
     t = f"{REFUSE} {names}. Các căn cứ này không trực tiếp quy định vấn đề được hỏi.\n\nBạn nên tra thêm văn bản chuyên ngành hoặc hỏi luật sư trước khi quyết định."
     return {"kind": "tu-choi", "messages": ask_messages(q, law, LIMIT) + [{"role": "assistant", "content": t}]}
 
@@ -214,11 +213,21 @@ for g in rows[:a.n_hitechcloud]:
 
 # 4. Từ chối: căn cứ cùng lĩnh vực nhưng không chứa câu trả lời, hoặc câu hỏi ngoài phạm vi. Giữ ít: nhiều mẫu từ chối làm model từ chối oan
 collect("tu-choi", ((j_refuse, (r["q"], r["ref"])) for r in QA[::-1]), a.n_tu_choi)
-OFF = ["Thời tiết Hà Nội cuối tuần này thế nào?", "Giá vàng hôm nay bao nhiêu?", "Đội nào sẽ vô địch bóng đá năm nay?", "Cách nấu phở bò ngon?", "Nên mua cổ phiếu nào tuần này?", "Viết giúp tôi bài thơ về mùa thu.", "Tỷ giá đô la tuần tới tăng hay giảm?", "Làm sao để giảm cân nhanh?",
-       "Phim nào đang chiếu rạp hay nhất?", "Dịch giúp tôi câu này sang tiếng Anh.", "Lịch thi đấu tối nay có trận nào?", "Kể một câu chuyện cười đi.", "Mua điện thoại nào tốt trong tầm giá 10 triệu?", "Hôm nay tôi nên mặc gì?"]
-for q in OFF * 2:
-    law = [rnd.choice(rows), art(rnd.choice(hand)[1][0])]
-    add("tu-choi", ask_messages(q, law, 400), f"{REFUSE} Các căn cứ được cung cấp không liên quan đến câu hỏi này. Tôi chỉ hỗ trợ vấn đề pháp lý và hợp đồng.")
+OFF = """Thời tiết Hà Nội cuối tuần này thế nào?|Giá vàng hôm nay bao nhiêu?|Đội nào sẽ vô địch bóng đá năm nay?|Cách nấu phở bò ngon?|Nên mua cổ phiếu nào tuần này?|Viết giúp tôi bài thơ về mùa thu.
+Tỷ giá đô la tuần tới tăng hay giảm?|Làm sao để giảm cân nhanh?|Phim nào đang chiếu rạp hay nhất?|Dịch giúp tôi câu này sang tiếng Anh.|Kể một câu chuyện cười đi.|Hôm nay tôi nên mặc gì?
+Mua điện thoại nào tốt trong tầm giá 10 triệu?|Làm bánh mì tại nhà cần nướng bao nhiêu phút?|Cách trồng hoa hồng trong chậu?|Nên học tiếng Nhật hay tiếng Hàn trước?|Bài hát nào đang được nghe nhiều nhất?
+Cách cài Windows trên máy tính cũ?|Viết công thức Excel cộng một cột.|Laptop bị nóng thì phải làm sao?|Chó con mấy tháng thì cai sữa?|Cây kim tiền bị vàng lá xử lý thế nào?|Mỗi ngày nên uống bao nhiêu nước?
+Đau đầu nên uống thuốc gì?|Chạy bộ buổi sáng hay buổi tối tốt hơn?|Khoảng cách từ Trái Đất đến Sao Mộc là bao nhiêu?|Ai là người phát minh ra bóng đèn?|Đỉnh núi cao nhất thế giới cao bao nhiêu mét?
+Thủ đô của Úc là thành phố nào?|Quán cà phê nào đẹp ở Hội An?|Từ Huế vào Nha Trang đi tàu hay máy bay tiện hơn?|Đi biển Phú Quốc mùa nào ít mưa?|Người yêu giận thì nên nhắn gì?|Tên hay cho bé gái sinh năm nay?
+Xổ số miền Nam chiều nay ra số mấy?|Cung Bảo Bình tháng này may mắn không?|Mơ thấy rắn là điềm gì?|Giá xăng tuần sau tăng hay giảm?|Đồng Ethereum có nên mua lúc này không?|Giá nhà ở quận 7 sang năm thế nào?
+Cách chơi cờ vua cho người mới?|Ca sĩ nào vừa ra album mới?|Tóm tắt truyện Dế Mèn phiêu lưu ký.|Giải phương trình x bình phương trừ 4 bằng 0.|Viết hàm JavaScript đảo ngược chuỗi.|Máy giặt kêu to khi vắt là bị gì?
+Lệ phí cấp hộ chiếu cho người ngoài hành tinh là bao nhiêu?|Nuôi rồng trong chung cư bị phạt bao nhiêu tiền?|Đăng ký quyền sử dụng đất trên Sao Kim làm ở đâu?|Thời hạn cấp bằng lái cỗ máy thời gian là mấy ngày?
+Cưỡi kỳ lân vượt đèn đỏ bị phạt thế nào?|Kết hôn với nhân vật hoạt hình cần giấy tờ gì?|Thuế thu nhập của ma cà rồng tính thế nào?|Bảo hiểm xã hội cho phù thủy đóng bao nhiêu phần trăm?"""
+for q in OFF.replace("\n", "|").split("|"):  # căn cứ lấy bằng chính bộ tra cứu: khi chạy thật câu lạc đề vẫn kèm đủ 4 Điều trông có vẻ gần
+    law = [x for x in ix.search(q, 6) if f"{x['number']}:{x['article']}" not in held][:4]
+    for _ in range(3):
+        rnd.shuffle(law)
+        add("tu-choi", ask_messages(q, law, LIMIT), f"{REFUSE} Các căn cứ được cung cấp không liên quan đến câu hỏi này. Tôi chỉ hỗ trợ vấn đề pháp lý và hợp đồng.")
 
 # 6. Soạn điều khoản
 KINDS = ["hợp đồng cung cấp dịch vụ cloud", "hợp đồng phát triển phần mềm", "hợp đồng thuê máy chủ", "hợp đồng mua bán thiết bị", "hợp đồng dịch vụ bảo trì", "hợp đồng tư vấn", "hợp đồng hợp tác kinh doanh"]

@@ -39,8 +39,10 @@ Tệp GGUF nằm trong [Releases](https://github.com/hitechcloudvn/hitechcloud-m
 **llama.cpp:**
 
 ```bash
-llama-server -m hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf -c 6144 --jinja --chat-template-kwargs '{"enable_thinking":false}'
+llama-server -m hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf -c 6144 -np 1 --cache-ram 0 --jinja --chat-template-kwargs '{"enable_thinking":false}'
 ```
+
+Thiếu `--cache-ram 0` thì `llama-server` giữ bộ đệm lời nhắc, có thể chiếm thêm tới 8 GB RAM.
 
 **Ollama** (chỉ có model, không tra cứu luật):
 
@@ -71,7 +73,7 @@ CÂU HỎI: Thời hiệu khởi kiện tranh chấp hợp đồng là mấy nă
 
 ## Huấn luyện
 
-LoRA r = 16. Bản 4B gắn LoRA từ lớp 18, bản 1.7B từ lớp 8. Dữ liệu: [`data/sft.jsonl.xz`](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/data/sft.jsonl.xz), 6.031 mẫu: trích dẫn điều luật, giải đáp của bộ, ngành cho người dân, định nghĩa, thủ tục hành chính, số liệu, soạn và rà soát điều khoản, từ chối khi thiếu căn cứ. Câu trả lời dựng từ lời văn luật; mọi con số đều phải có trong căn cứ; các Điều dùng để chấm điểm bị loại khỏi bộ huấn luyện (trừ một số trong phần viết tay).
+LoRA r = 16. Bản 4B gắn LoRA từ lớp 18, bản 1.7B từ lớp 8. Dữ liệu: [`data/sft.jsonl.xz`](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/data/sft.jsonl.xz), 6.165 mẫu: trích dẫn điều luật, giải đáp của bộ, ngành cho người dân, định nghĩa, thủ tục hành chính, số liệu, soạn và rà soát điều khoản, từ chối khi thiếu căn cứ. Câu trả lời dựng từ lời văn luật; mọi con số đều phải có trong căn cứ; các Điều dùng để chấm điểm bị loại khỏi bộ huấn luyện (trừ một số trong phần viết tay).
 
 ## Đánh giá
 

@@ -174,16 +174,25 @@ def test_sectors():
 
 def test_release_gate(tmp_path):
     import subprocess
-    def res(name, y, c):
-        p = tmp_path / name; p.write_text(json.dumps({"tong_hop": {"a": {"dung_y": f"{y}/100", "trich_dung_dieu": f"{c}/100", "tu_choi_dung": "5/6"}}})); return str(p)
+    def res(name, y, c, tc=5, la=0):
+        p = tmp_path / name; p.write_text(json.dumps({"tong_hop": {"a": {"dung_y": f"{y}/100", "trich_dung_dieu": f"{c}/100", "tu_choi_dung": f"{tc}/6", "cau_co_so_la": la}}})); return str(p)
     run = lambda *a: subprocess.run([sys.executable, f"{R}/scripts/ci.py", "cham", "1.7b", *a], capture_output=True).returncode
     assert run(res("a", 90, 90)) == 0 and run(res("b", 10, 90)) == 1
+    assert run(res("e", 90, 90, tc=2)) == 1 and run(res("f", 90, 90, la=15)) == 1  # từ chối kém, hoặc hay bịa số liệu
     assert run(res("a", 90, 90), res("c", 80, 90)) == 0 and run(res("a", 90, 90), res("d", 95, 90)) == 1
+
+
+def test_validity_comes_from_data():
+    from hitechcloud_legal import core
+    row = {"number": "54/2010/QH12", "type": "Luật", "status": "Hết hiệu lực một phần", "effective": "2011-01-01"}
+    a = core.validity("Theo Luật Trọng tài thương mại [1]:\n\n> 02 năm.\n\nLưu ý: văn bản này có hiệu lực đến hết ngày 30/6/2024.", [row])
+    assert "2024" not in a and "> 02 năm." in a and "[1] hết hiệu lực một phần" in a
+    assert core.validity("Theo Bộ luật [1]: 5 năm.", [{**row, "status": "Còn hiệu lực"}]) == "Theo Bộ luật [1]: 5 năm."
 
 
 def test_models_config():
     M = json.load(open(f"{R}/configs/models.json"))["models"]
-    assert len({m["ten"] for m in M}) == len(M) and all(len(m["ban"]) == 40 and set(m["nguong"]) == {"dung_y", "trich_dung_dieu"} for m in M)
+    assert len({m["ten"] for m in M}) == len(M) and all(len(m["ban"]) == 40 and set(m["nguong"]) == {"dung_y", "trich_dung_dieu", "tu_choi_dung", "khong_so_la"} for m in M)
 
 
 def test_model_download_choice(monkeypatch, tmp_path):

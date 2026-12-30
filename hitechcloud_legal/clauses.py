@@ -73,7 +73,7 @@ def review(text):
             for p, unit in re.findall(PCT + r"\s*(?:/|mỗi|một|trên)?\s*(ngày|tháng|năm)", low):
                 year = _num(p) * {"ngày": 365, "tháng": 12, "năm": 1}[unit]
                 if year > 20:
-                    add("cao", ln, f"Lãi suất {p}%/{unit} tương đương {year:g}%/năm, vượt giới hạn 20%/năm.",
+                    add("cao", ln, f"Lãi suất {p}%/{unit} tương đương {f'{year:g}'.replace('.', ',')}%/năm, vượt giới hạn 20%/năm.",
                         ["91/2015/QH13:468"], "Đưa về mức không quá 20%/năm; phần vượt không có hiệu lực.")
         if re.search(r"trọng tài", low) and re.search(r"(hoặc|và|/)\s*(tại\s+)?(tòa án|trọng tài)", low):
             add("cao", ln, "Chọn đồng thời Trọng tài và Tòa án, dễ tranh cãi thẩm quyền.",

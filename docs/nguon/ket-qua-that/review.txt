@@ -1,0 +1,25 @@
+1. [CAO] Lãi suất 0,1%/ngày tương đương 36,5%/năm, vượt giới hạn 20%/năm.
+   Trích: Chậm thanh toán chịu lãi 0,1%/ngày.
+   Căn cứ: Điều 468 Bộ luật Dân sự (91/2015/QH13) — Lãi suất [Còn hiệu lực]
+   Đề xuất: Đưa về mức không quá 20%/năm; phần vượt không có hiệu lực.
+2. [CAO] Mức phạt 20% vượt trần 8% của hợp đồng thương mại.
+   Trích: Bên vi phạm chịu phạt 20% giá trị phần nghĩa vụ bị vi phạm.
+   Căn cứ: Điều 301 Luật Thương mại (36/2005/QH11) — Mức phạt vi phạm [Hết hiệu lực một phần]
+   Đề xuất: Giảm còn tối đa 8% giá trị phần nghĩa vụ bị vi phạm và ghi thêm quyền đòi bồi thường thiệt hại.
+   🔔 Cập nhật: Luật số 27/2026/QH16 bãi bỏ quy định này từ 01/01/2028 (gồm cả trần phạt 8% tại Điều 301). Hợp đồng ký từ ngày đó áp dụng Bộ luật Dân sự; hợp đồng ký trước đó vẫn theo Luật Thương mại 2005, trừ khi các bên thỏa thuận khác.
+3. [CAO] Chọn đồng thời Trọng tài và Tòa án, dễ tranh cãi thẩm quyền.
+   Trích: Tranh chấp được giải quyết tại trọng tài hoặc tòa án có thẩm quyền.
+   Căn cứ: Điều 5 Luật Trọng tài thương mại (54/2010/QH12) — Điều kiện giải quyết tranh chấp bằng Trọng tài [Còn hiệu lực]
+   Căn cứ: Điều 317 Luật Thương mại (36/2005/QH11) — Hình thức giải quyết tranh chấp [Hết hiệu lực một phần]
+   Đề xuất: Chỉ chọn một cơ quan; nếu trọng tài thì ghi đúng tên trung tâm.
+   🔔 Cập nhật: Luật số 27/2026/QH16 bãi bỏ quy định này từ 01/01/2028 (gồm cả trần phạt 8% tại Điều 301). Hợp đồng ký từ ngày đó áp dụng Bộ luật Dân sự; hợp đồng ký trước đó vẫn theo Luật Thương mại 2005, trừ khi các bên thỏa thuận khác.
+4. [THIẾU] Chưa thấy điều khoản: Bất khả kháng.
+   Đề xuất: Tham khảo mẫu: python -m hitechcloud_legal draft bat-kha-khang
+5. [THIẾU] Chưa thấy điều khoản: Chấm dứt hợp đồng.
+   Đề xuất: Tham khảo mẫu: python -m hitechcloud_legal draft cham-dut
+6. [THIẾU] Chưa thấy điều khoản: Bảo mật.
+   Đề xuất: Tham khảo mẫu: python -m hitechcloud_legal draft bao-mat
+7. [THIẾU] Chưa thấy điều khoản: Hiệu lực, thời hạn.
+   Đề xuất: Tham khảo mẫu: python -m hitechcloud_legal draft gia-han
+
+Thông tin tham khảo, không thay thế ý kiến luật sư. Hãy kiểm tra hiệu lực văn bản trước khi áp dụng.
