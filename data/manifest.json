@@ -1,6 +1,6 @@
 {
  "phien_ban": "2.0.0",
- "tong_muc": 907346,
+ "tong_muc": 907398,
  "tep": {
   "corpus/hitechcloud-cong-bo.jsonl.xz": {
    "muc": 9835,
@@ -244,9 +244,9 @@
    }
   },
   "sft.jsonl.xz": {
-   "muc": 5979,
-   "byte": 1825732,
-   "sha256": "7308943f0dd29d2075eaa4523a84db3a91c68644c045bc1b42eec3f4b8e58762",
+   "muc": 6031,
+   "byte": 2553304,
+   "sha256": "ab22f9bf397f8a0263e12e4c03589c878a07491ba92c519e4275aa44b5949479",
    "nguon": [
     "Dựng bằng scripts/build_sft.py từ các bộ trên"
    ],

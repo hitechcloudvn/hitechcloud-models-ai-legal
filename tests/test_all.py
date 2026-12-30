@@ -190,7 +190,7 @@ def test_model_download_choice(monkeypatch, tmp_path):
     _scripts(); import get_model as g
     from hitechcloud_legal import llm
     a = lambda *n: [{"name": x, "browser_download_url": "u/" + x} for x in n]
-    R_ = [{"tag_name": "v3", "draft": False, "assets": []}, {"tag_name": "v2", "draft": False, "assets": a("hitechcloud-legal-4b-Q4_K_M-00002-of-00002.gguf", "hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf", "SHA256SUMS")},
+    R_ = [{"tag_name": "v3", "draft": False, "assets": []}, {"tag_name": "v2", "draft": False, "assets": a("hitechcloud-legal-4b-Q4_K_M-00002-of-00002.gguf", "hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf", "SHA256SUMS-4b")},
           {"tag_name": "v1", "draft": False, "assets": a("hitechcloud-legal-1.7b-Q4_K_M.gguf", "SHA256SUMS")}]
     assert g.pick(R_, "4b")[0] == "v2" and len(g.pick(R_, "4b")[1]) == 2 and g.pick(R_, "1.7b")[0] == "v1"
     monkeypatch.setattr(llm, "HERE", str(tmp_path)); (tmp_path / "models").mkdir()

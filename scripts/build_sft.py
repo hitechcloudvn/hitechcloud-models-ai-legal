@@ -87,10 +87,10 @@ def j_quote(q, g, lines, r):
     pick = [text[i] for i in lines if i < len(text)]
     if not pick or any(x not in vis for x in pick) or not 60 <= sum(map(len, pick)) <= 800: return None
     body = "\n".join("> " + x for x in pick); nums = {sq(m[0]) for x in pick for m in QTY.finditer(x)}
-    short = f"**{nums.pop()}.** " if len(nums) == 1 and ASKQ.search(q) else ""
+    short = f" **{nums.pop()}**." if len(nums) == 1 and ASKQ.search(q) else ""  # nêu nguồn trước, con số sau: nêu số trước thì model hay dừng mà quên dẫn nguồn
     warn = "\n\nLưu ý: văn bản này có phần đã hết hiệu lực, cần kiểm tra bản sửa đổi." if g["status"] == "Hết hiệu lực một phần" and not g.get("hn") else ""
     lead = r.choice(LEAD)
-    return sample("trich-dan", q, g, lambda i: short + lead.format(l=label(g), i=i) + "\n\n" + body + warn, r.choice([0, 1, 1, 2, 2, 3]), r)
+    return sample("trich-dan", q, g, lambda i: lead.format(l=label(g), i=i) + short + "\n\n" + body + warn, r.choice([1, 2, 3, 3, 3]), r)  # chạy thật có 4 căn cứ
 
 
 def j_agency(q, gold, ans, r):
@@ -106,14 +106,14 @@ def j_agency(q, gold, ans, r):
             e = re.search(r"[.:;,](?=\s|$)|\n|$", t[m.end():]); k = m.end() + e.start()
             t = t[:k] + f" [{i}]" + t[k:]
         return t
-    return sample("cong-dan", q, gold, answer, r.choice([0, 1, 1, 2]) if len(gold) == 1 else r.choice([0, 1]), r)
+    return sample("cong-dan", q, gold, answer, r.choice([1, 2, 3, 3]) if len(gold) == 1 else r.choice([1, 2]), r)
 
 
 def j_def(term, line, g, r):
     q = r.choice(["{t} là gì?", "Thế nào là {t}?", "Pháp luật định nghĩa {t} như thế nào?", "Khái niệm {t} được hiểu thế nào?"]).format(t=term[0].lower() + term[1:])
     if line not in focus(g["text"], q, LIMIT).split("\n"): return None
     d = re.sub(r"^\d+[a-zđ]?\.\s*", "", line)
-    return sample("dinh-nghia", q[0].upper() + q[1:], g, lambda i: f"**{d[:len(term)]}**{d[len(term):]}\n\nCăn cứ: {label(g)} [{i}].", r.choice([0, 1, 2]), r)
+    return sample("dinh-nghia", q[0].upper() + q[1:], g, lambda i: f"Theo {label(g)} [{i}]:\n\n**{d[:len(term)]}**{d[len(term):]}", r.choice([1, 2, 3, 3]), r)
 
 
 def j_proc(g, r):
@@ -123,7 +123,7 @@ def j_proc(g, r):
     if not ask: return None
     q = r.choice(ask).format(n=name[0].lower() + name[1:])
     if any(x not in focus(g["text"], q, LIMIT).split("\n") for x in body): return None
-    return sample("thu-tuc", q, g, lambda i: f"Theo {name[0].lower() + name[1:]} trên Cổng Dịch vụ công quốc gia (mã {g['number']}) [{i}]:\n\n".replace("Theo ", "Theo thủ tục ", 1) + "\n".join("> " + x for x in body), r.choice([0, 1]), r)
+    return sample("thu-tuc", q, g, lambda i: f"Theo {name[0].lower() + name[1:]} trên Cổng Dịch vụ công quốc gia (mã {g['number']}) [{i}]:\n\n".replace("Theo ", "Theo thủ tục ", 1) + "\n".join("> " + x for x in body), r.choice([1, 2, 3]), r)
 
 
 UNIT = " Bảng trích không ghi đơn vị tính; hãy mở bảng gốc để xem đơn vị trước khi dùng."  # cổng số liệu không trả đơn vị qua API
@@ -137,7 +137,7 @@ def j_stat(g, r):
     y, v = r.choice(c); t = re.sub(r"\s*(phân theo|chia theo).*$", "", g["title"]).strip("* ")
     q = f"{t} của {head} năm {y.replace('Sơ bộ ', '')} là bao nhiêu?"
     if x not in focus(g["text"], q, LIMIT).split("\n"): return None
-    return sample("so-lieu", q, g, lambda i: f"**{v}**{' (số sơ bộ)' if 'Sơ bộ' in y else ''}, theo số liệu Cục Thống kê, bảng \"{t}\" [{i}].{UNIT}", r.choice([0, 1]), r)
+    return sample("so-lieu", q, g, lambda i: f"Theo số liệu Cục Thống kê, bảng \"{t}\" [{i}]: **{v}**{' (số sơ bộ)' if 'Sơ bộ' in y else ''}.{UNIT}", r.choice([1, 2]), r)
 
 
 def j_refuse(q, gold, r):
