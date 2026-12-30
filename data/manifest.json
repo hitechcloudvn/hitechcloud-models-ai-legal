@@ -250,7 +250,7 @@
    "nguon": [
     "Dựng bằng scripts/build_sft.py từ các bộ trên"
    ],
-   "giay_phep": "Apache 2.0 cho phần dựng; lời văn luật như trên"
+   "giay_phep": "MITNC-1.0 cho phần dựng; lời văn luật như trên"
   }
  }
 }

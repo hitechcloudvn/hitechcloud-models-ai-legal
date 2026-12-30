@@ -162,4 +162,6 @@ HTC_LEGAL_LLM_URL=http://127.0.0.1:8080 python eval/answers.py ket-qua.json
 
 ## Nguồn và giấy phép
 
-Mã nguồn và trọng số: Apache 2.0. Nguồn dữ liệu, model nền và phần không thuộc Apache 2.0: xem [NOTICE](NOTICE).
+Từ v2.0.0, mã nguồn, thư viện điều khoản, dữ liệu huấn luyện tự viết và trọng số LoRA của HiTechCloud theo [MIT + No Claude License (MITNC-1.0)](LICENSE): dùng tự do kể cả thương mại, trừ Anthropic, PBC và công ty liên kết. Khi chia sẻ lại phải kèm nguyên giấy phép này. Đây là giấy phép công khai mã nguồn, không phải giấy phép mã nguồn mở theo định nghĩa OSI.
+
+Model nền Qwen3 vẫn theo [Apache 2.0](LICENSES/Apache-2.0.txt). Văn bản pháp luật và dữ liệu của bên thứ ba giữ giấy phép riêng, xem [NOTICE](NOTICE). Các bản v1.0.0 và v1.1.0 đã phát hành vẫn theo Apache 2.0.

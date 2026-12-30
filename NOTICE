@@ -1,8 +1,12 @@
 hitechcloud-models-ai-legal
-Bản quyền 2026 HiTechCloud. Mã nguồn, thư viện điều khoản, dữ liệu huấn luyện tự viết và trọng số LoRA: Apache License 2.0.
+Bản quyền 2026 HiTechCloud. Mã nguồn, thư viện điều khoản, dữ liệu huấn luyện tự viết và trọng số LoRA:
+MIT + No Claude License (LicenseRef-MITNC-1.0), xem tệp LICENSE. Các bản v1.0.0 và v1.1.0 đã phát hành theo Apache License 2.0
+vẫn giữ giấy phép đó. Mẫu giấy phép: https://github.com/the-shop/mitnc/tree/v1.1/versions/MITNC-1.0
+
+Giấy phép trên chỉ áp dụng cho phần HiTechCloud sở hữu, không thay đổi giấy phép của các phần bên thứ ba liệt kê dưới đây.
 
 Model nền
-- Qwen3-1.7B, Qwen3-4B (và Qwen3-8B, Qwen3-14B nếu bật huấn luyện trên GPU), © Alibaba Cloud, Apache License 2.0.
+- Qwen3-1.7B, Qwen3-4B (và Qwen3-8B, Qwen3-14B nếu bật huấn luyện trên GPU), © Alibaba Cloud, Apache License 2.0 (LICENSES/Apache-2.0.txt).
   Model trong bản phát hành là bản ĐÃ SỬA ĐỔI (tinh chỉnh LoRA rồi lượng tử hoá). https://huggingface.co/Qwen
 
 Văn bản pháp luật (data/corpus, data/mo-rong)
@@ -33,6 +37,6 @@ Phần mềm
 - llama.cpp / llama-cpp-python, MIT. Tải và biên dịch khi cần, không kèm trong kho.
 
 data/corpus/hitechcloud-cong-bo.jsonl.xz là văn bản HiTechCloud đã công bố tại https://legal.hitechcloud.vn,
-© HiTechCloud, không thuộc phạm vi Apache 2.0.
+© HiTechCloud, không thuộc phạm vi giấy phép MITNC-1.0.
 
 Chủ sở hữu nội dung muốn gỡ hoặc đính chính dữ liệu: mở Issue trong kho này.

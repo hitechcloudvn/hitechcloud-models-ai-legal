@@ -59,7 +59,7 @@ jobs:
           python scripts/ci.py cham "${{ matrix.m.ten }}" "ra/ket-qua-$TEN.json" $CU
       - name: Gom tệp phát hành
         run: |
-          tar czf "ra/$TEN-adapter.tar.gz" -C adapter .
+          cp LICENSE NOTICE LICENSES/Apache-2.0.txt adapter/ && tar czf "ra/$TEN-adapter.tar.gz" -C adapter .
           (cd ra && sha256sum *.gguf *.tar.gz > "SHA256SUMS-${{ matrix.m.ten }}")
       - uses: actions/upload-artifact@v4
         with: { name: "phat-hanh-${{ matrix.m.ten }}", path: ra/, retention-days: 5, compression-level: 0 }
