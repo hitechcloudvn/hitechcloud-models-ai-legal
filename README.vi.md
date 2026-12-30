@@ -26,7 +26,7 @@ Dự án này trả lời câu hỏi về pháp luật Việt Nam, rà hợp đ�
 
 | | |
 |---|---|
-| Model | `hitechcloud-legal-1.7b` (GGUF 1,1 GB, RAM khoảng 3 GB) và `hitechcloud-legal-4b` (GGUF 2,5 GB, RAM khoảng 5 GB), tinh chỉnh từ Qwen3 |
+| Model | `hitechcloud-legal-1.7b` (GGUF 1,1 GB, RAM khoảng 3 GB), tinh chỉnh từ Qwen3. Bản 4B chưa có trong v2.0.0 vì chưa qua cổng chấm |
 | Kho luật | 23.859 văn bản trung ương đang dùng (303.522 mục); tuỳ chọn thêm 37.777 văn bản địa phương và 17.251 văn bản đã hết hiệu lực |
 | Dữ liệu nhà nước khác | 4.075 thủ tục hành chính, 127 bảng số liệu thống kê, 17.090 câu trả lời của bộ, ngành |
 | Hỏi đáp | 76.049 cặp câu hỏi, điều luật đã kiểm chứng |
@@ -36,19 +36,19 @@ Dự án này trả lời câu hỏi về pháp luật Việt Nam, rà hợp đ�
 
 ## Cài đặt
 
-Cần Python 3.10+ và khoảng 8 GB đĩa trống. Máy yếu (dưới 8 GB RAM) thì thay `4b` bằng `1.7b`.
+Cần Python 3.10+ và khoảng 8 GB đĩa trống. Model dùng khoảng 3 GB RAM.
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/hitechcloudvn/hitechcloud-models-ai-legal
 ```
 ```bash
-cd hitechcloud-models-ai-legal && scripts/get_model.sh 4b
+cd hitechcloud-models-ai-legal && scripts/get_model.sh 1.7b
 ```
 ```bash
 python -m hitechcloud_legal build-index
 ```
 
-`build-index` chạy một lần, mất 3–6 phút. Thêm `--them dia-phuong het-hieu-luc co-quan` để tra cả văn bản địa phương, văn bản đã hết hiệu lực và tài liệu hướng dẫn của cơ quan nhà nước. Đã tải cả hai model thì đặt `HTC_LEGAL_MODEL=1.7b` hoặc `4b` để chọn; mặc định dùng bản lớn hơn. `search`, `draft` và `review` không cần model.
+`build-index` chạy một lần, mất 3–6 phút. Thêm `--them dia-phuong het-hieu-luc co-quan` để tra cả văn bản địa phương, văn bản đã hết hiệu lực và tài liệu hướng dẫn của cơ quan nhà nước. `search`, `draft` và `review` không cần model.
 
 ## Sử dụng
 
@@ -94,7 +94,15 @@ Kho này công khai nên không chứa tài liệu nội bộ.
 
 ## Chất lượng đo được
 
-Bản v2.0.0 đang được chấm điểm, bảng so sánh với model gốc sẽ có ở đây trước khi phát hành. Riêng phần tra cứu: đúng ở vị trí đầu 55/81 câu, trong 5 kết quả đầu 72/81 câu (`eval/retrieval.py`). Điểm của bản v1.0.0: [eval/ket-qua-v1.0.0.json](eval/ket-qua-v1.0.0.json).
+Đo trên 89 câu hỏi (81 câu pháp luật, 8 câu ngoài phạm vi) với kho dữ liệu v2.0.0:
+
+| Model | Đúng ý | Dẫn đúng điều luật | Từ chối đúng câu ngoài phạm vi | Câu có số liệu lạ |
+|---|---|---|---|---|
+| **1.7B** | 71/81 (88%) | 62/81 (77%) | 4/8 | 1 |
+
+**Model 1.7B giữ nguyên như v1.0.0.** Các bản học thêm trên dữ liệu mới đều chấm kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng. Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
+
+Riêng phần tra cứu: đúng ở vị trí đầu 55/81 câu, trong 5 kết quả đầu 72/81 câu (`eval/retrieval.py`). Cách chấm, các câu sai và các bản bị loại: [đánh giá](docs/danh-gia.md).
 
 ## Cập nhật pháp luật
 
@@ -140,6 +148,7 @@ Thu thập và dựng lại, theo thứ tự (mỗi script có hướng dẫn �
 
 ## Giới hạn
 
+- Model có thể trả lời sai, dẫn nhầm điều luật, và thường vẫn trả lời câu hỏi ngoài pháp luật thay vì từ chối.
 - Kho không có phụ lục, biểu mẫu kèm theo văn bản. Khoảng 320 văn bản trong danh mục Công báo không có tệp PDF, một số khác là ảnh quét hoặc không chia theo Điều nên chưa có trong kho.
 - Ghi chú sửa đổi, thay thế và việc ghép văn bản hợp nhất do chương trình tự làm, có thể sót hoặc nhầm. Khi một Điều có biểu tượng chuông, hãy mở luật sửa đổi để đọc.
 - Thủ tục hành chính lấy từ bản sao ngày 23/6/2026; phí và thời hạn có thể đã đổi. Bảng số liệu của Cục Thống kê không kèm đơn vị tính.
@@ -155,9 +164,9 @@ GitHub Actions làm ba việc:
 |---|---|---|
 | Kiểm thử | mỗi pull request, mỗi lần đẩy lên `main` | kiểm dữ liệu, chạy test, đo tra cứu |
 | Phát hành | `VERSION` hoặc `models/adapter-*` trên `main` đổi, và phiên bản đó chưa phát hành | gộp adapter trong `models/`, nén GGUF, chấm điểm, tạo bản phát hành |
-| Huấn luyện | `data/sft.jsonl.xz` hoặc `configs/models.json` trên `main` đổi, hoặc bấm chạy tay | học tiếp từ bản mới nhất, chấm điểm, **chỉ phát hành khi điểm cao hơn bản đang có** |
+| Huấn luyện | `data/sft.jsonl.xz` hoặc `configs/models.json` trên `main` đổi, hoặc bấm chạy tay | học tiếp từ bản mới nhất, chấm điểm, **chỉ phát hành khi điểm cao hơn bản đang có và không kém v1.0.0** |
 
-Máy miễn phí của GitHub không có GPU, nên mỗi lần chỉ học thêm được một phần nhỏ dữ liệu (400.000 token với bản 1.7B, 120.000 token với bản 4B). Bản 8B và 14B đã cấu hình sẵn nhưng **cần máy có GPU**: gắn self-hosted runner rồi đặt biến `GPU_RUNNER` bằng nhãn của máy đó trong Settings → Variables. Chưa có máy này thì hai bản đó chưa được huấn luyện.
+Máy miễn phí của GitHub không có GPU, nên mỗi lần chỉ học thêm được một phần nhỏ dữ liệu (150.000 token với bản 1.7B, 120.000 token với bản 4B). Bản 8B và 14B đã cấu hình sẵn nhưng **cần máy có GPU**: gắn self-hosted runner rồi đặt biến `GPU_RUNNER` bằng nhãn của máy đó trong Settings → Variables. Chưa có máy này thì hai bản đó chưa được huấn luyện.
 
 Đưa cả lên Hugging Face: đặt secret `HF_TOKEN` và biến `HF_REPO`.
 
@@ -184,7 +193,7 @@ HTC_LEGAL_LLM_URL=http://127.0.0.1:8080 python eval/answers.py ket-qua.json
 
 ## Tài liệu
 
-[Sử dụng](docs/su-dung.md), [dữ liệu](docs/du-lieu.md), [huấn luyện](docs/huan-luyen.md), [showcase](docs/showcase.md).
+[Sử dụng](docs/su-dung.md), [dữ liệu](docs/du-lieu.md), [huấn luyện](docs/huan-luyen.md), [đánh giá](docs/danh-gia.md), [showcase](docs/showcase.md), [ghi chú v2.0.0](docs/phat-hanh-v2.0.0.md). Bài giới thiệu dài hơn, có biểu đồ dữ liệu và điểm: [PowerPoint](docs/HiTechCloud-Legal-gioi-thieu.pptx), [PDF](docs/HiTechCloud-Legal-gioi-thieu.pdf).
 
 ## Nguồn và giấy phép
 

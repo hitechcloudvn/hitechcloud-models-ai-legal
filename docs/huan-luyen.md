@@ -12,7 +12,7 @@ GitHub Actions làm ba việc:
 
 ## Giới hạn của máy GitHub
 
-Máy miễn phí của GitHub không có GPU, nên mỗi lần chỉ học thêm được một phần nhỏ dữ liệu (400.000 token với bản 1.7B, 120.000 token với bản 4B). Bản 8B và 14B đã cấu hình sẵn nhưng **cần máy có GPU**: gắn self-hosted runner rồi đặt biến `GPU_RUNNER` bằng nhãn của máy đó trong Settings → Variables. Chưa có máy này thì hai bản đó chưa được huấn luyện.
+Máy miễn phí của GitHub không có GPU, nên mỗi lần chỉ học thêm được một phần nhỏ dữ liệu (150.000 token với bản 1.7B, 120.000 token với bản 4B). Bản 8B và 14B đã cấu hình sẵn nhưng **cần máy có GPU**: gắn self-hosted runner rồi đặt biến `GPU_RUNNER` bằng nhãn của máy đó trong Settings → Variables. Chưa có máy này thì hai bản đó chưa được huấn luyện.
 
 ## Cổng chấm điểm
 
@@ -44,6 +44,16 @@ python scripts/train_lora.py --base nen-4b --init models/adapter-4b --out adapte
 ```bash
 scripts/get_llama_cpp.sh "$PWD/llama" && mkdir -p ra && scripts/export_gguf.sh "$PWD/llama" nen-4b adapter-moi ra hitechcloud-legal-4b
 ```
+
+## Trộn adapter
+
+Học thêm có thể làm model giỏi việc này mà kém việc khác. Trộn adapter mới với adapter cũ là cách thử giữ điểm mạnh của cả hai mà không phải học lại. Bản trộn vẫn phải qua cổng chấm; lần thử cho v2.0.0 đã không qua, xem [đánh giá](danh-gia.md).
+
+```bash
+python scripts/tron_lora.py adapter-tron models/adapter:0.5 adapter-moi:0.5
+```
+
+Chọn trọng số trên `eval/chon.jsonl`, không chọn trên đề chấm.
 
 ## Kiểm thử và đo
 

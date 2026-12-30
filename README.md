@@ -26,7 +26,7 @@ This project answers questions about Vietnamese law, reviews contracts and offer
 
 | | |
 |---|---|
-| Models | `hitechcloud-legal-1.7b` (GGUF 1.1 GB, about 3 GB of RAM) and `hitechcloud-legal-4b` (GGUF 2.5 GB, about 5 GB of RAM), fine-tuned from Qwen3 |
+| Model | `hitechcloud-legal-1.7b` (GGUF 1.1 GB, about 3 GB of RAM), fine-tuned from Qwen3. The 4B model is not part of v2.0.0 because it has not passed the quality gate |
 | Legal library | 23,859 central documents in use (303,522 items); optional 37,777 local documents and 17,251 expired documents |
 | Other government data | 4,075 administrative procedures, 127 statistical tables, 17,090 answers from ministries and agencies |
 | Questions and answers | 76,049 verified pairs of question and article |
@@ -36,19 +36,19 @@ This project answers questions about Vietnamese law, reviews contracts and offer
 
 ## Install
 
-You need Python 3.10 or later and about 8 GB of free disk. On a machine with less than 8 GB of RAM, use `1.7b` instead of `4b`.
+You need Python 3.10 or later and about 8 GB of free disk. The model uses about 3 GB of RAM.
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/hitechcloudvn/hitechcloud-models-ai-legal
 ```
 ```bash
-cd hitechcloud-models-ai-legal && scripts/get_model.sh 4b
+cd hitechcloud-models-ai-legal && scripts/get_model.sh 1.7b
 ```
 ```bash
 python -m hitechcloud_legal build-index
 ```
 
-`build-index` runs once and takes 3 to 6 minutes. Add `--them dia-phuong het-hieu-luc co-quan` to include local documents, expired documents and guidance from government agencies. If you downloaded both models, set `HTC_LEGAL_MODEL=1.7b` or `4b` to choose; the larger one is the default. `search`, `draft` and `review` do not need a model.
+`build-index` runs once and takes 3 to 6 minutes. Add `--them dia-phuong het-hieu-luc co-quan` to include local documents, expired documents and guidance from government agencies. `search`, `draft` and `review` do not need a model.
 
 ## Usage
 
@@ -96,7 +96,15 @@ This repository is public and contains no internal documents.
 
 ## Measured quality
 
-Version 2.0.0 is being scored, and the comparison with the base model will be published here before release. For retrieval alone, the right article came first in 55 of 81 questions and within the top five in 72 of 81 (`eval/retrieval.py`). Scores of v1.0.0: [eval/ket-qua-v1.0.0.json](eval/ket-qua-v1.0.0.json).
+Measured on 89 questions (81 on law, 8 out of scope) with the v2.0.0 library:
+
+| Model | Right answer | Right article cited | Out-of-scope questions refused | Answers with unsupported figures |
+|---|---|---|---|---|
+| **1.7B** | 71/81 (88%) | 62/81 (77%) | 4/8 | 1 |
+
+**The 1.7B model is unchanged from v1.0.0.** Every newly trained version scored lower and was not released. What is new in v2.0.0 is the library, the search and the application. The model's main weakness is that it usually tries to answer questions that are not about law.
+
+For retrieval alone, the right article came first in 55 of 81 questions and within the top five in 72 of 81 (`eval/retrieval.py`). Scoring method, wrong answers and rejected versions: [evaluation](docs/danh-gia.md) (in Vietnamese).
 
 ## Keeping up with the law
 
@@ -130,6 +138,7 @@ Two changes worth knowing:
 
 ## Limits
 
+- The model can answer wrongly or cite the wrong article, and it usually answers questions outside the law instead of refusing.
 - The library has no annexes or forms. About 320 documents in the Gazette index have no PDF, and some others are scans or are not divided into articles, so they are missing.
 - Amendment notes and merged texts are produced by a program and may miss or confuse something. When an article carries a bell mark, open the amending law and read it.
 - Administrative procedures come from a copy dated 23 June 2026; fees and time limits may have changed. The statistical tables carry no units.
@@ -139,11 +148,11 @@ Two changes worth knowing:
 
 ## Training and automatic release
 
-GitHub Actions tests every change, publishes a release when `VERSION` or an adapter changes, and continues training when the training data changes. A newly trained model is released **only when it scores higher than the current one**. GitHub's free machines have no GPU, so each run learns only a small part of the data. The 8B and 14B configurations are ready but **need a GPU machine** and have not been trained. Commands and variables are in [docs/huan-luyen.md](docs/huan-luyen.md).
+GitHub Actions tests every change, publishes a release when `VERSION` or an adapter changes, and continues training when the training data changes. A newly trained model is released **only when it scores higher than the current one and is not worse than v1.0.0**. GitHub's free machines have no GPU, so each run learns only a small part of the data. The 8B and 14B configurations are ready but **need a GPU machine** and have not been trained. Commands and variables are in [docs/huan-luyen.md](docs/huan-luyen.md).
 
 ## Documentation
 
-These documents are in Vietnamese: [usage](docs/su-dung.md), [data](docs/du-lieu.md), [training](docs/huan-luyen.md), [showcase](docs/showcase.md).
+These documents are in Vietnamese: [usage](docs/su-dung.md), [data](docs/du-lieu.md), [training](docs/huan-luyen.md), [evaluation](docs/danh-gia.md), [showcase](docs/showcase.md), [v2.0.0 release notes](docs/phat-hanh-v2.0.0.md). There is also a longer deck with data and score charts: [PowerPoint](docs/HiTechCloud-Legal-gioi-thieu.pptx), [PDF](docs/HiTechCloud-Legal-gioi-thieu.pdf).
 
 ## Sources and licence
 

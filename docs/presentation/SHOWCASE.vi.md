@@ -60,14 +60,14 @@ Tải về: [PowerPoint](hitechcloud-models-ai-legal-vi.pptx) · [PDF](hitechclo
 ## Cài trên một máy tính
 
 1. Kiểm tra máy có Python 3.10 trở lên và khoảng 8 GB đĩa trống
-2. Máy dưới 8 GB RAM thì chọn 1.7b, còn lại chọn 4b
+2. Tải bản 1.7B (1,1 GB), khi chạy dùng khoảng 3 GB RAM
 3. Dựng chỉ mục một lần, mất 3 đến 6 phút
 4. Hỏi một câu rồi mở đúng điều luật được dẫn
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone \
   https://github.com/hitechcloudvn/hitechcloud-models-ai-legal
-cd hitechcloud-models-ai-legal && scripts/get_model.sh 4b
+cd hitechcloud-models-ai-legal && scripts/get_model.sh 1.7b
 python -m hitechcloud_legal build-index
 
 python -m hitechcloud_legal ask "Lương làm đêm tính ra sao?"
@@ -80,7 +80,7 @@ python -m hitechcloud_legal review hop-dong.docx
 
 - **Không thay luật sư.** Kết quả chỉ để tham khảo. Không dùng để quyết định quyền lợi của ai hay thay luật sư trong tranh chấp.
 - **Tra cứu vẫn sót.** Điều luật đúng đứng đầu ở 55 trong 81 câu thử, nằm trong 5 kết quả đầu ở 72 trong 81 câu.
-- **Chưa có điểm trả lời của v2.0.0.** Bản mới còn đang chấm điểm. Kết quả của v1.0.0 nằm trong eval/.
+- **Model vẫn trả lời sai.** Đúng ý 71 trong 81 câu thử. Chỉ từ chối đúng 4 trong 8 câu ngoài pháp luật.
 - **Kho luật còn thiếu.** Chưa có phụ lục, biểu mẫu, án lệ, bản án, công văn hướng dẫn. Ghi chú sửa đổi có thể sót.
 
 ## Xem trước bài giới thiệu

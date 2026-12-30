@@ -60,14 +60,14 @@ Download: [PowerPoint](hitechcloud-models-ai-legal-en.pptx) · [PDF](hitechcloud
 ## Install on one computer
 
 1. Check that you have Python 3.10 or later and about 8 GB of free disk
-2. Choose 1.7b on machines with less than 8 GB of RAM, otherwise 4b
+2. Download the 1.7B model (1.1 GB), which uses about 3 GB of RAM
 3. Build the index once, which takes 3 to 6 minutes
 4. Ask a question and open the article it cites
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone \
   https://github.com/hitechcloudvn/hitechcloud-models-ai-legal
-cd hitechcloud-models-ai-legal && scripts/get_model.sh 4b
+cd hitechcloud-models-ai-legal && scripts/get_model.sh 1.7b
 python -m hitechcloud_legal build-index
 
 python -m hitechcloud_legal ask "Lương làm đêm tính ra sao?"
@@ -80,7 +80,7 @@ python -m hitechcloud_legal review hop-dong.docx
 
 - **Not a lawyer.** Results are for reference. Do not use them to decide someone's rights or to replace a lawyer in a dispute.
 - **Search misses some answers.** The right article came first in 55 of 81 test questions and in the top five in 72 of 81.
-- **Answer quality of v2.0.0 not published.** The scores of the new version are still being measured. The v1.0.0 results are in eval/.
+- **The model makes mistakes.** 71 of 81 test answers were right. It refused only 4 of 8 questions outside the law.
 - **Gaps in the library.** No annexes, forms, case law, judgments or official guidance letters. Amendment notes may miss something.
 
 ## Deck preview
