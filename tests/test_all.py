@@ -257,6 +257,20 @@ def test_cong_cham_voi_chinh_v1(tmp_path):
     assert cham(65, 5, ad) == 1
 
 
+def test_khong_phat_hanh_lai_adapter_da_co(tmp_path):
+    """Adapter 4B trong kho trùng bản đã phát hành thì bỏ qua; khác hoặc chưa từng phát hành thì vẫn phát hành."""
+    import shutil, subprocess
+    ad = tmp_path / "ad"; shutil.copytree(f"{R}/models/adapter-4b", ad); c = ad / "adapter_config.json"
+    c.write_text(json.dumps({**json.loads(c.read_text()), "base_model_name_or_path": "nen"}))  # CI ghi tên thư mục tạm
+    gh = tmp_path / "gh"; gh.write_text(f"""#!/bin/sh
+if [ "$2" = list ]; then echo '[{{"tagName":"v9"}}]'; exit 0; fi
+[ "$5" = hitechcloud-legal-4b-adapter.tar.gz ] && tar czf "$7/$5" -C {ad} .
+"""); gh.chmod(0o755)
+    def run(): return subprocess.run([sys.executable, f"{R}/scripts/ci.py", "chua-phat-hanh", "1.7b,4b"], capture_output=True, text=True, check=True, env={**os.environ, "GITHUB_OUTPUT": "", "PATH": f"{tmp_path}:{os.environ['PATH']}"}).stdout.splitlines()[-1]
+    assert run() == "ten = 1.7b"
+    c.write_text(c.read_text().replace('"r": 16', '"r": 8')); assert run() == "ten = 1.7b,4b"
+
+
 def test_bo_chon_khong_lan_de_cham():
     """Bộ câu dùng để chọn cách trộn adapter không được trùng câu hỏi hay điều luật của đề chấm."""
     doc = lambda f: [json.loads(l) for l in open(f"{R}/eval/{f}.jsonl")]

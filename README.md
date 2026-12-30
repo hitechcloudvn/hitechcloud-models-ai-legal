@@ -26,7 +26,7 @@ This project answers questions about Vietnamese law, reviews contracts and offer
 
 | | |
 |---|---|
-| Model | `hitechcloud-legal-1.7b` (GGUF 1.1 GB, about 3 GB of RAM), fine-tuned from Qwen3. The 4B model is not part of v2.0.0 because it has not passed the quality gate |
+| Model | `hitechcloud-legal-1.7b` (GGUF 1.1 GB, about 3 GB of RAM) and `hitechcloud-legal-4b` (GGUF 2.5 GB, about 6 GB of RAM), fine-tuned from Qwen3. To use 4B, run `scripts/get_model.sh 4b` |
 | Legal library | 23,859 central documents in use (303,522 items); optional 37,777 local documents and 17,251 expired documents |
 | Other government data | 4,075 administrative procedures, 127 statistical tables, 17,090 answers from ministries and agencies |
 | Questions and answers | 76,049 verified pairs of question and article |
@@ -96,15 +96,16 @@ This repository is public and contains no internal documents.
 
 ## Measured quality
 
-Measured on 89 questions (81 on law, 8 out of scope) with the v2.0.0 library:
+Measured on 89 questions (81 on law, 8 out of scope) with the v2.0.0 library. GitHub scored the exact model files that were released:
 
 | Model | Right answer | Right article cited | Out-of-scope questions refused | Answers with unsupported figures |
 |---|---|---|---|---|
-| **1.7B** | 70/81 (86%) | 62/81 (77%) | 4/8 | 1 |
+| **1.7B** (v2.0.0) | 68/81 (84%) | 62/81 (77%) | 5/8 | 1 |
+| **4B** (v2.0.1) | 68/81 (84%) | 65/81 (80%) | 6/8 | 1 |
 
-**The 1.7B model is unchanged from v1.0.0.** Every newly trained 1.7B version scored lower and was not released. What is new in v2.0.0 is the library, the search and the application. The model's main weakness is that it usually tries to answer questions that are not about law.
+**The two are close.** 4B cites the right article in 3 more questions, but it is about half as fast and needs twice the RAM. Choose 1.7B for a small machine. The 1.7B model keeps the fine-tuning of v1.0.0, because every newly trained 1.7B version scored lower. Its main weakness is that it usually tries to answer questions that are not about law.
 
-Scores shift by two or three questions between computers: the same model got 68/81, 62/81 and 5/8 on GitHub's machine.
+Scores shift by two or three questions between computers: the 1.7B model built and scored on our development machine got 70/81, 62/81 and 4/8.
 
 For retrieval alone, the right article came first in 55 of 81 questions and within the top five in 72 of 81 (`eval/retrieval.py`). Scoring method, wrong answers and rejected versions: [evaluation](docs/danh-gia.md) (in Vietnamese).
 
