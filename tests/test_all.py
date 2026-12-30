@@ -235,6 +235,7 @@ def test_in_tung_chu_cung_qua_bo_loc():
 
 def test_cong_cham_chan_ban_kem_v1(tmp_path):
     """Bản đạt mọi ngưỡng cố định nhưng trả lời kém v1.0.0 thì không được phát hành."""
+    import subprocess
     for y, code in ((62, 1), (71, 0)):  # 62/81 là bản thử thật đã bị loại
         f = tmp_path / f"{y}.json"
         f.write_text(json.dumps({"tong_hop": {"x": {"dung_y": f"{y}/81", "trich_dung_dieu": "60/81", "tu_choi_dung": "8/8", "cau_co_so_la": 0}}}))
