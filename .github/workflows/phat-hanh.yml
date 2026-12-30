@@ -1,5 +1,5 @@
 name: Phát hành
-# Tự chạy khi VERSION hoặc adapter trên main đổi. Phiên bản trong VERSION đã phát hành rồi thì không làm gì.
+# Tự chạy khi VERSION hoặc adapter trên main đổi. Adapter nào đổi thì chỉ đóng gói model đó; phiên bản trong VERSION đã phát hành rồi thì tăng số cuối.
 on:
   push:
     branches: [main]
@@ -13,12 +13,15 @@ concurrency: { group: phat-hanh, cancel-in-progress: false }
 jobs:
   chuan-bi:
     runs-on: ubuntu-latest
-    outputs: { matrix: "${{ steps.a.outputs.matrix }}", tag: "${{ steps.b.outputs.tag }}", da_co: "${{ steps.b.outputs.da_co }}" }
+    outputs: { matrix: "${{ steps.a.outputs.matrix }}", tag: "${{ steps.b.outputs.tag }}", da_co: "${{ steps.b.outputs.da_co }}", doi: "${{ steps.doi.outputs.ten }}" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
+      - id: doi
+        env: { TRUOC: "${{ github.event.before }}" }
+        run: echo "ten=$(git diff --name-only "$TRUOC" HEAD -- 'models/adapter-*' 2>/dev/null | sed -n 's#^models/adapter-\([^/]*\)/.*#\1#p' | sort -u | paste -sd,)" | tee -a "$GITHUB_OUTPUT"
       - id: a
-        env: { CHON: "${{ inputs.model || '1.7b,4b' }}", GPU_RUNNER: "${{ vars.GPU_RUNNER }}", CAN_ADAPTER: tat-ca }
+        env: { CHON: "${{ inputs.model || steps.doi.outputs.ten || '1.7b,4b' }}", GPU_RUNNER: "${{ vars.GPU_RUNNER }}", CAN_ADAPTER: tat-ca }
         run: python3 scripts/ci.py ma-tran
       - id: b
         run: python3 scripts/ci.py phien-ban
@@ -26,7 +29,7 @@ jobs:
   # mỗi model đi riêng: model nào đạt thì phát hành ngay, model kia xong sau sẽ được thêm vào cùng bản phát hành
   model:
     needs: chuan-bi
-    if: needs.chuan-bi.outputs.da_co == 'false' || github.event_name == 'workflow_dispatch'
+    if: needs.chuan-bi.outputs.da_co == 'false' || needs.chuan-bi.outputs.doi != '' || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.chuan-bi.outputs.matrix) }}

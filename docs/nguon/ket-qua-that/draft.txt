@@ -1,0 +1,13 @@
+[thư viện điều khoản] Bảo mật thông tin (NDA)
+
+1. Thông tin mật là mọi thông tin kỹ thuật, kinh doanh, tài chính, khách hàng, mã nguồn, tài liệu do một Bên cung cấp cho Bên kia liên quan đến Hợp đồng, bất kể hình thức thể hiện, được đánh dấu "mật" hoặc theo bản chất phải được hiểu là mật.
+2. Bên nhận thông tin cam kết: (a) chỉ sử dụng cho mục đích thực hiện Hợp đồng; (b) chỉ tiết lộ cho nhân sự, nhà thầu cần biết và đã cam kết bảo mật tương đương; (c) bảo vệ bằng biện pháp không thấp hơn mức bảo vệ thông tin mật của chính mình.
+3. Nghĩa vụ bảo mật không áp dụng với thông tin: (a) đã công khai không do lỗi của Bên nhận; (b) Bên nhận đã có hợp pháp trước khi được cung cấp; (c) do Bên nhận tự phát triển độc lập; (d) phải cung cấp theo yêu cầu bằng văn bản của cơ quan nhà nước có thẩm quyền, sau khi đã thông báo cho Bên tiết lộ trong phạm vi pháp luật cho phép.
+4. Khi Hợp đồng chấm dứt hoặc theo yêu cầu, Bên nhận phải hoàn trả hoặc hủy thông tin mật trong vòng [15] ngày và xác nhận bằng văn bản.
+5. Nghĩa vụ bảo mật có hiệu lực trong suốt thời hạn Hợp đồng và [03] năm sau khi chấm dứt; riêng bí mật kinh doanh và dữ liệu cá nhân được bảo mật cho đến khi không còn được pháp luật bảo hộ.
+6. Bên vi phạm phải bồi thường toàn bộ thiệt hại thực tế phát sinh và chịu phạt vi phạm theo Hợp đồng.
+
+Căn cứ: Điều 387 Bộ luật Dân sự (91/2015/QH13) — Thông tin trong giao kết hợp đồng [Còn hiệu lực]
+Căn cứ: Điều 84 Luật Sở hữu trí tuệ (50/2005/QH11) — Điều kiện chung đối với bí mật kinh doanh được bảo hộ [Hết hiệu lực một phần]
+Căn cứ: Điều 78 Luật Thương mại (36/2005/QH11) — Nghĩa vụ của bên cung ứng dịch vụ [Hết hiệu lực một phần]
+🔔 Cập nhật: Luật số 27/2026/QH16 bãi bỏ quy định này từ 01/01/2028 (gồm cả trần phạt 8% tại Điều 301). Hợp đồng ký từ ngày đó áp dụng Bộ luật Dân sự; hợp đồng ký trước đó vẫn theo Luật Thương mại 2005, trừ khi các bên thỏa thuận khác.
