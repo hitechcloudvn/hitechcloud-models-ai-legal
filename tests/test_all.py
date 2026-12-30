@@ -231,3 +231,11 @@ def test_in_tung_chu_cung_qua_bo_loc():
             for i in range(0, len(a), n): live(a[i:i + n])
             assert "31/12" not in "".join(out)
             ans = core.validity(a, rows) + "\n\nLưu ý về hiệu lực: [1]"; live.finish(ans); assert "".join(out) == ans
+
+
+def test_cong_cham_chan_ban_kem_v1(tmp_path):
+    """Bản đạt mọi ngưỡng cố định nhưng trả lời kém v1.0.0 thì không được phát hành."""
+    for y, code in ((62, 1), (71, 0)):  # 62/81 là bản thử thật đã bị loại
+        f = tmp_path / f"{y}.json"
+        f.write_text(json.dumps({"tong_hop": {"x": {"dung_y": f"{y}/81", "trich_dung_dieu": "60/81", "tu_choi_dung": "8/8", "cau_co_so_la": 0}}}))
+        assert subprocess.run([sys.executable, f"{R}/scripts/ci.py", "cham", "1.7b", str(f)], capture_output=True).returncode == code
