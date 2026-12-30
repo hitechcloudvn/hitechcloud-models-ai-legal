@@ -21,7 +21,7 @@ const pic = (s, n, x, y, w, maxH, alt) => { const f = path.join(H, n + ".png"), 
 
 (async () => {
   p.addSection({ title: "Tổng quan" });
-  let s = add("TOI", "Tổng quan", "HiTechCloud Legal", "Giới thiệu ngắn: trợ lý AI tiếng Việt về pháp luật và hợp đồng, mã nguồn mở, chạy trên máy của người dùng.");
+  let s = add("TOI", "Tổng quan", "HiTechCloud Legal", "Giới thiệu ngắn: trợ lý AI tiếng Việt về pháp luật và hợp đồng, mã nguồn công khai, chạy trên máy của người dùng.");
   s.addText("Trợ lý AI tiếng Việt về pháp luật và hợp đồng. Chạy trên CPU, ngay trên máy của bạn, kèm điều luật để mở ra kiểm tra.", { placeholder: "body" });
   [[vn(S.vanBan), "văn bản pháp luật"], [vn(S.thuTuc), "thủ tục hành chính"], [vn(S.muc), "mục dữ liệu mở"]].forEach(([a, b], i) => { T(s, a, .8 + i * 3.4, 5.35, 3.2, .7, { fontSize: 36, bold: true, color: C.accent4 }); T(s, b, .8 + i * 3.4, 6.05, 3.2, .4, { fontSize: 16, color: C.accent6 }); });
 
@@ -75,7 +75,7 @@ const pic = (s, n, x, y, w, maxH, alt) => { const f = path.join(H, n + ".png"), 
   s.addText("Dùng thử trong ba lệnh", { placeholder: "title" }); s.addText("Cần Python 3.10 trở lên và khoảng 8 GB đĩa trống. Bản 1.7B chạy được trên máy còn trống 3 GB RAM.", { placeholder: "body" });
   ["git clone https://github.com/hitechcloudvn/hitechcloud-models-ai-legal", "cd hitechcloud-models-ai-legal && scripts/get_model.sh 1.7b", "python -m hitechcloud_legal build-index"].forEach((t, i) => { box(s, .8, 2.95 + i * .85, 11.7, .68, "Lệnh " + (i + 1), C.text1); T(s, t, 1.1, 2.95 + i * .85, 11.2, .68, { fontSize: 17, color: C.background1, fontFace: "Courier New", valign: "middle" }); });
   T(s, "github.com/hitechcloudvn/hitechcloud-models-ai-legal", .8, 5.95, 11, .4, { fontSize: 18, bold: true, color: C.accent4, hyperlink: { url: "https://github.com/hitechcloudvn/hitechcloud-models-ai-legal" } });
-  T(s, "Mã nguồn và trọng số: Apache 2.0. Nguồn dữ liệu: xem NOTICE.", .8, 6.4, 11, .4, { fontSize: 15, color: C.accent6 });
+  T(s, "Mã nguồn và trọng số LoRA: MIT + No Claude License (MITNC-1.0). Model nền Qwen3: Apache 2.0. Nguồn dữ liệu: xem NOTICE.", .8, 6.4, 11, .4, { fontSize: 15, color: C.accent6 });
 
   await p.writeFile({ fileName: OUT }); if (process.env.APPLY_THEME) await require(process.env.APPLY_THEME).applyTheme(OUT, THEME); console.log(OUT);
 })();

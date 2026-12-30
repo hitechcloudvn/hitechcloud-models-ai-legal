@@ -14,7 +14,7 @@ SRC = {
     "gov/gov-qa-cp": (["Cổng TTĐT Chính phủ, chinhsachonline.chinhphu.vn"], "Trả lời công khai của cơ quan nhà nước, dẫn nguồn khi dùng; đã bỏ tên người hỏi"),
     "gov/gov-qa.": (["Câu hỏi: phuocsang/hoidap-thuvienphapluat-200k (nhãn MIT) và Zalo AI Legal Text Retrieval (MIT); căn cứ: kho luật này"], "Chỉ gồm câu hỏi và số hiệu Điều; không chứa lời giải của bên biên tập"),
     "gov/gov-admin": (["Cổng thông tin điện tử của các bộ, ngành, tỉnh"], "Tài liệu hành chính công khai, dẫn nguồn khi dùng"),
-    "sft": (["Dựng bằng scripts/build_sft.py từ các bộ trên"], "Apache 2.0 cho phần dựng; lời văn luật như trên"),
+    "sft": (["Dựng bằng scripts/build_sft.py từ các bộ trên"], "MITNC-1.0 cho phần dựng; lời văn luật như trên"),
 }
 
 
