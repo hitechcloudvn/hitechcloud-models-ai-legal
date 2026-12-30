@@ -1,0 +1,36 @@
+name: Phát hành
+# Tự chạy khi tệp VERSION trên main đổi. Phiên bản trong VERSION đã phát hành rồi thì không làm gì.
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+    inputs:
+      model: { description: "model cần đóng gói, cách nhau dấu phẩy (trống = tất cả)", default: "" }
+permissions:
+  contents: read
+concurrency: { group: phat-hanh, cancel-in-progress: false }
+jobs:
+  chuan-bi:
+    runs-on: ubuntu-latest
+    outputs: { matrix: "${{ steps.a.outputs.matrix }}", tag: "${{ steps.b.outputs.tag }}", da_co: "${{ steps.b.outputs.da_co }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: a
+        env: { CHON: "${{ inputs.model || '1.7b,4b' }}" }
+        run: python3 scripts/ci.py ma-tran
+      - id: b
+        run: python3 scripts/ci.py phien-ban
+      - run: python3 scripts/check_data.py
+  dong-goi:
+    needs: chuan-bi
+    if: needs.chuan-bi.outputs.da_co == 'false' || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/_dong-goi.yml
+    with: { matrix: "${{ needs.chuan-bi.outputs.matrix }}", nguon: kho }
+  phat-hanh:
+    needs: [chuan-bi, dong-goi]
+    uses: ./.github/workflows/_release.yml
+    permissions: { contents: write }
+    with: { tag: "${{ needs.chuan-bi.outputs.tag }}" }
+    secrets: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }

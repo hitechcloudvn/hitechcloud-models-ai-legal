@@ -1,0 +1,63 @@
+name: Huấn luyện
+# Dữ liệu huấn luyện trên main đổi thì tự học tiếp từ bản mới nhất, chấm điểm, và chỉ phát hành khi hơn bản đang có.
+on:
+  push:
+    branches: [main]
+    paths: ["data/sft.jsonl.xz", "configs/models.json"]
+  workflow_dispatch:
+    inputs:
+      model: { description: "1.7b, 4b, 8b, 14b, cách nhau dấu phẩy (trống = mọi model máy hiện có chạy được)", default: "" }
+permissions:
+  contents: read
+concurrency: { group: huan-luyen, cancel-in-progress: false }
+jobs:
+  chuan-bi:
+    runs-on: ubuntu-latest
+    outputs: { matrix: "${{ steps.a.outputs.matrix }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        env: { CHON: "${{ inputs.model }}", GPU_RUNNER: "${{ vars.GPU_RUNNER }}" }
+        run: python3 scripts/ci.py ma-tran
+      - run: python3 scripts/check_data.py
+  # một job trên máy của GitHub tối đa 6 giờ nên chia chặng, mỗi chặng học tiếp từ điểm dừng của chặng trước
+  chang-1:
+    needs: chuan-bi
+    uses: ./.github/workflows/_train.yml
+    with: { matrix: "${{ needs.chuan-bi.outputs.matrix }}", phan: "1" }
+  chang-2:
+    needs: [chuan-bi, chang-1]
+    uses: ./.github/workflows/_train.yml
+    with: { matrix: "${{ needs.chuan-bi.outputs.matrix }}", phan: "2" }
+  chang-3:
+    needs: [chuan-bi, chang-2]
+    uses: ./.github/workflows/_train.yml
+    with: { matrix: "${{ needs.chuan-bi.outputs.matrix }}", phan: "3", cuoi: true }
+  dong-goi:
+    needs: [chuan-bi, chang-3]
+    uses: ./.github/workflows/_dong-goi.yml
+    with: { matrix: "${{ needs.chuan-bi.outputs.matrix }}", nguon: moi }
+  phien-ban:
+    needs: dong-goi
+    # model nào không hơn bản cũ thì job của nó báo đỏ; model đạt vẫn được phát hành
+    if: ${{ !cancelled() && needs.dong-goi.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    outputs: { tag: "${{ steps.b.outputs.tag }}", co: "${{ steps.c.outputs.co }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: b
+        run: python3 scripts/ci.py phien-ban
+      - id: c
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '[.artifacts[]|select(.name|startswith("phat-hanh-"))]|length')
+          echo "co=$([ "$n" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+    permissions: { contents: read, actions: read }
+  phat-hanh:
+    needs: phien-ban
+    if: ${{ !cancelled() && needs.phien-ban.outputs.co == 'true' }}
+    uses: ./.github/workflows/_release.yml
+    permissions: { contents: write }
+    with: { tag: "${{ needs.phien-ban.outputs.tag }}" }
+    secrets: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
