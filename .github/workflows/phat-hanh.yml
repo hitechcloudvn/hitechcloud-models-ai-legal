@@ -1,9 +1,9 @@
 name: Phát hành
-# Tự chạy khi tệp VERSION trên main đổi. Phiên bản trong VERSION đã phát hành rồi thì không làm gì.
+# Tự chạy khi VERSION hoặc adapter trên main đổi. Phiên bản trong VERSION đã phát hành rồi thì không làm gì.
 on:
   push:
     branches: [main]
-    paths: [VERSION]
+    paths: [VERSION, "models/adapter-*/**"]
   workflow_dispatch:
     inputs:
       model: { description: "model cần đóng gói, cách nhau dấu phẩy (trống = tất cả)", default: "" }

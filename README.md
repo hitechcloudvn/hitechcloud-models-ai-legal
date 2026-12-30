@@ -132,7 +132,7 @@ GitHub Actions làm ba việc:
 | Workflow | Khi nào chạy | Làm gì |
 |---|---|---|
 | Kiểm thử | mỗi pull request, mỗi lần đẩy lên `main` | kiểm dữ liệu, chạy test, đo tra cứu |
-| Phát hành | `VERSION` trên `main` đổi | gộp adapter trong `models/`, nén GGUF, chấm điểm, tạo bản phát hành |
+| Phát hành | `VERSION` hoặc `models/adapter-*` trên `main` đổi, và phiên bản đó chưa phát hành | gộp adapter trong `models/`, nén GGUF, chấm điểm, tạo bản phát hành |
 | Huấn luyện | `data/sft.jsonl.xz` hoặc `configs/models.json` trên `main` đổi, hoặc bấm chạy tay | học tiếp từ bản mới nhất, chấm điểm, **chỉ phát hành khi điểm cao hơn bản đang có** |
 
 Máy miễn phí của GitHub không có GPU, nên mỗi lần chỉ học thêm được một phần nhỏ dữ liệu (400.000 token với bản 1.7B, 120.000 token với bản 4B). Bản 8B và 14B đã cấu hình sẵn nhưng **cần máy có GPU**: gắn self-hosted runner rồi đặt biến `GPU_RUNNER` bằng nhãn của máy đó trong Settings → Variables. Chưa có máy này thì hai bản đó chưa được huấn luyện.
