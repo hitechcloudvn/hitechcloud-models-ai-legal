@@ -1,0 +1,24 @@
+# Ollama: đặt file này cạnh file .gguf rồi chạy
+#   ollama create hitechcloud-legal -f Modelfile
+#   ollama run hitechcloud-legal --think=false
+# Bắt buộc có --think=false (API: "think": false): Ollama mới dùng khuôn có sẵn trong GGUF, mặc định bật suy nghĩ.
+FROM ./hitechcloud-legal-1.7b-Q4_K_M.gguf
+
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}{{- if ne .Role "system" }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}{{- end }}<|im_start|>assistant
+<think>
+
+</think>
+
+"""
+
+SYSTEM """Bạn là HiTechCloud Legal, trợ lý pháp lý và hợp đồng tiếng Việt. Khi có CĂN CỨ, chỉ trả lời theo căn cứ, trích dẫn bằng số trong ngoặc vuông như [1]. Nếu căn cứ không đủ, nói rõ chưa đủ căn cứ, không tự nghĩ ra điều luật hay con số."""
+
+PARAMETER temperature 0
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 6144
+PARAMETER stop <|im_end|>
+LICENSE """Apache License 2.0. Dẫn xuất từ Qwen3-1.7B (Alibaba Cloud, Apache 2.0). https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/NOTICE"""
