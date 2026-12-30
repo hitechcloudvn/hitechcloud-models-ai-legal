@@ -101,6 +101,25 @@ class Index:
                 break
         return out
 
+    def with_amendments(self, q, rows):
+        """Điều đứng đầu đã bị sửa (hoặc sắp bị sửa và câu hỏi hướng tới tương lai): chèn chính đoạn luật sửa nó, giữ nguyên số căn cứ."""
+        k, out, new = len(rows), [], []
+        for i, r in enumerate(rows):
+            out.append(r)
+            if i > 1 or len(new) == 2:
+                continue
+            for a in updates.auto()["amended"].get(r["number"], {}).get(str(r["article"]).lower(), [])[::-1]:
+                if a["verb"] == "bãi bỏ" or a["from"] > updates.today() and not FUTURE.search(q):
+                    continue
+                m = re.match(r"(?:khoản (\S+) )?Điều (\S+) ", a["where"])
+                hit = self.c.execute("SELECT * FROM art WHERE article=? AND number=? AND title LIKE ? LIMIT 1",
+                                     (m[2], a["doc"], f"%(khoản {m[1]}%" if m[1] else "%")).fetchone()
+                if hit and all(hit["id"] != x.get("id") for x in rows + new):
+                    new.append(dict(hit, score=r["score"]))
+                    out.append(new[-1])
+                    break
+        return out[:max(k, 2)] if new else rows
+
     def _explicit(self, q):
         nums = [m.lower() for m in REF.findall(norm(q))]
         if not nums:

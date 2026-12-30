@@ -116,7 +116,7 @@ python scripts/add_congbao.py work/cb - work/congbao.jsonl
 ## Giới hạn
 
 - Kho không có phụ lục, biểu mẫu kèm theo văn bản. 20 văn bản năm 2025–2026 chưa lấy được vì bản Công báo là ảnh quét hoặc không chia theo Điều, đáng chú ý: Nghị định 63/2026 (bí mật nhà nước), 186/2026, 228/2025 (xử phạt kiểm toán độc lập), Nghị quyết 205/2025/QH15.
-- Ghi chú sửa đổi, thay thế do chương trình tự dò, có thể sót. Khi một Điều có 🔔, hãy mở luật sửa đổi để đọc nội dung mới; kho không tự ghép thành văn bản hợp nhất. Điều 244 Luật Đất đai 2024 bị thiếu ở nguồn.
+- Ghi chú sửa đổi, thay thế do chương trình tự dò, có thể sót. `ask` tự đưa đoạn luật sửa đổi vào căn cứ, nhưng kho không ghép thành văn bản hợp nhất và model nhỏ vẫn có thể trộn lẫn nội dung cũ với mới. Khi một Điều có 🔔, hãy mở luật sửa đổi để đọc. Điều 244 Luật Đất đai 2024 bị thiếu ở nguồn.
 - Trạng thái hiệu lực lấy theo nguồn dữ liệu, có thể chậm hơn thực tế. Không bao gồm án lệ, bản án, công văn hướng dẫn.
 - Không dùng để tự động quyết định quyền lợi của cá nhân, hay thay luật sư trong tranh chấp và tố tụng.
 

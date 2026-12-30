@@ -125,3 +125,13 @@ def test_split_keeps_all_text():
     assert [x["article"] for x in arts] == ["1", "2"] and "Trích dẫn" in " ".join(arts[0]["body"])
     parts = a.pieces(arts[0], True)
     assert len(parts) == 3 and "".join("".join(b) for _, b in parts).replace(" ", "") == "".join(ps[1:5]).replace(" ", "")
+
+
+@need_db
+def test_amendment_text_joins_sources(monkeypatch):
+    ix, q = index.Index(DB), "Người lao động được nghỉ lễ, tết những ngày nào?"
+    monkeypatch.setenv("HTC_LEGAL_TODAY", "2027-02-28")
+    assert "52/2026/QH16" not in [r["number"] for r in ix.with_amendments(q, ix.search(q, 4))]
+    monkeypatch.setenv("HTC_LEGAL_TODAY", "2027-03-01")
+    rows = ix.with_amendments(q, ix.search(q, 4))
+    assert len(rows) == 4 and any(r["number"] == "52/2026/QH16" and "Ngày Văn hóa Việt Nam" in r["text"] for r in rows)

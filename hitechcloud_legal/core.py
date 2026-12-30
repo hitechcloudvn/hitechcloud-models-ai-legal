@@ -29,7 +29,7 @@ def check(answer, rows, question=""):
 
 
 def ask(index, question, k=4, stream=None, extra=None):
-    rows = index.search(question, k)
+    rows = index.with_amendments(question, index.search(question, k))
     if extra:  # chỉ mục riêng (tài liệu nội bộ) lưu trên máy người dùng
         rows = (extra.search(question, 2) + rows)[:k + 1]
     if not rows:

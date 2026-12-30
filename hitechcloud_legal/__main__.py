@@ -58,7 +58,7 @@ def main():
         print("" if r["sources"] else r["answer"], "\n\nCăn cứ đã dùng:")
         for x in r["sources"]:
             print(f"  [{x['n']}] {x['label']} — {x['title']} | {x['status']}" + (f" | hiệu lực từ {x['effective']}" if x["effective"] else ""))
-        for u in dict.fromkeys(u for x in r["sources"] if f"[{x['n']}]" in r["answer"] for u in x["updates"]):
+        for u in dict.fromkeys(u for x in r["sources"] for u in x["updates"]):
             print("🔔 Cập nhật:", u)
         for w in r["warnings"]:
             print("⚠", w)
