@@ -220,3 +220,14 @@ def test_workflows_need_adapter_and_full_download():
     assert run("cpu").returncode == 0 and "thiếu models/adapter-14b" in run("tat-ca").stderr  # 14B chưa có adapter: học được, chưa phát hành được
     for w in ("_train", "_dong-goi"):  # hf chỉ nhận một mẫu cho mỗi --include
         assert '--include "*.json" --include "*.safetensors" --include "*.txt"' in open(f"{R}/.github/workflows/{w}.yml").read()
+
+
+def test_in_tung_chu_cung_qua_bo_loc():
+    """Màn hình dòng lệnh in từng chữ phải giống hệt câu trả lời đã lọc, kể cả khi câu tự chế bị cắt giữa chừng."""
+    rows = [{"number": "x", "status": "", "text": ""}]
+    for a in ["Theo Điều 1 [2].\n\n**Lưu ý:** văn bản này có hiệu lực đến 31/12/2024.\n", "A\nLưu ý: văn bản này sai\n\nB\n", "Theo lưu ý: văn bản này\nB\n\nLưu ý: văn bản này", "A\nLưu ý: phải báo trước", "Lưu"]:
+        for n in (1, 2, 5, 999):
+            out = []; live = core.Live(out.append)
+            for i in range(0, len(a), n): live(a[i:i + n])
+            assert "31/12" not in "".join(out)
+            ans = core.validity(a, rows) + "\n\nLưu ý về hiệu lực: [1]"; live.finish(ans); assert "".join(out) == ans

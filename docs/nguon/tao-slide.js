@@ -46,7 +46,7 @@ const pic = (s, n, x, y, w, maxH, alt) => { const f = path.join(H, n + ".png"), 
   for (const [i, [ic, a, cmd, d]] of use.entries()) { const x = .6 + (i % 2) * 6.2, y = 1.75 + Math.floor(i / 2) * 2.5; box(s, x, y, 5.9, 2.2, "Thẻ " + a); await dot(s, x + .3, y + .35, ic, a); T(s, [{ text: a, options: { bold: true, fontSize: 21 } }, { text: "   lệnh " + cmd, options: { fontSize: 14, color: C.accent1, bold: true } }], x + 1.3, y + .35, 4.3, .4); T(s, d, x + 1.3, y + .9, 4.3, 1.1, { fontSize: 16 }); }
 
   if (fs.existsSync(path.join(H, "showcase-hoi-dap.png"))) {
-    s = add("NOI_DUNG", "Dùng thử", "Hỏi đáp: câu trả lời luôn kèm danh sách căn cứ", "Ảnh dựng từ kết quả chạy thật, nguyên văn ở docs/nguon/ket-qua-that/ask-ban-dem.txt.");
+    s = add("NOI_DUNG", "Dùng thử", "Hỏi đáp: câu trả lời luôn kèm danh sách căn cứ", "Ảnh dựng từ kết quả chạy thật, nguyên văn ở docs/nguon/ket-qua-that/ask-thu-viec.txt.");
     pic(s, "showcase-hoi-dap", .6, 1.65, 8.2, 5.1, "Kết quả chạy thật của lệnh ask"); T(s, list(["Hỏi bằng câu thường ngày", "Câu trả lời trích nguyên văn điều luật, kèm số căn cứ", "Mỗi căn cứ có tên văn bản, Điều và tình trạng hiệu lực", "Có luật sắp thay đổi thì hiện 🔔"]), 9.15, 1.85, 3.55, 4.6, { fontSize: 16 });
   }
   s = add("NOI_DUNG", "Dùng thử", "Rà hợp đồng: chỉ ra rủi ro kèm căn cứ", "Hợp đồng mẫu tự soạn để minh hoạ. Kết quả rà soát là đầu ra thật của lệnh review.");

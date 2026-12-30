@@ -25,7 +25,7 @@ python -m hitechcloud_legal build-index --them dia-phuong het-hieu-luc co-quan
 ## Hỏi đáp: `ask`
 
 ```bash
-python -m hitechcloud_legal ask "Làm việc ban đêm được trả thêm ít nhất bao nhiêu phần trăm lương?"
+python -m hitechcloud_legal ask "Người lao động thử việc được trả ít nhất bao nhiêu phần trăm lương của công việc đó?"
 ```
 
 Chương trình tìm bốn Điều sát nhất, model trả lời dựa trên đó và ghi số căn cứ như `[1]`. Bên dưới câu trả lời luôn có:
