@@ -4,6 +4,7 @@
     ci.py ma-tran                     -> ghi "matrix" (model sẽ chạy) vào $GITHUB_OUTPUT
     ci.py phien-ban                   -> ghi "tag" (phiên bản kế tiếp) và "da_co" vào $GITHUB_OUTPUT
     ci.py cham <model> <mới.json> [<cũ.json>]  -> kiểm cổng chất lượng, thoát mã 1 nếu không đạt
+    ci.py tai <mẫu tên tệp> <thư mục> -> tải từ bản phát hành mới nhất có tệp đó
     ci.py ghi-chu <tag> <thư mục kết quả>      -> in ghi chú phát hành
 """
 import glob, json, os, re, subprocess, sys
@@ -36,6 +37,15 @@ def version():
     out("tag", "v" + v)
 
 
+def fetch(pattern, dst):
+    """Tải tệp từ bản phát hành mới nhất CÓ tệp đó (bản mới nhất có thể chỉ gồm một model). Không có thì thoát mã 1."""
+    tags = json.loads(subprocess.run(["gh", "release", "list", "--limit", "50", "--exclude-drafts", "--json", "tagName"], capture_output=True, text=True, check=True).stdout)
+    for t in tags:
+        if not subprocess.run(["gh", "release", "download", t["tagName"], "--pattern", pattern, "--dir", dst, "--clobber"], capture_output=True).returncode:
+            print(pattern, "từ", t["tagName"]); return
+    sys.exit(f"chưa có {pattern} trong bản phát hành nào")
+
+
 def score(path):
     s = {"dung_y": [0, 0], "trich_dung_dieu": [0, 0], "tu_choi_dung": [0, 0]}
     for r in json.load(open(path))["tong_hop"].values():
@@ -63,4 +73,4 @@ def notes(tag, d):
 
 
 if __name__ == "__main__":
-    {"ma-tran": matrix, "phien-ban": version, "cham": grade, "ghi-chu": notes}[sys.argv[1]](*sys.argv[2:])
+    {"ma-tran": matrix, "phien-ban": version, "cham": grade, "ghi-chu": notes, "tai": fetch}[sys.argv[1]](*sys.argv[2:])

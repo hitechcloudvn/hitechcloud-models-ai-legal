@@ -23,14 +23,15 @@ jobs:
       - id: b
         run: python3 scripts/ci.py phien-ban
       - run: python3 scripts/check_data.py
-  dong-goi:
+  # mỗi model đi riêng: model nào đạt thì phát hành ngay, model kia xong sau sẽ được thêm vào cùng bản phát hành
+  model:
     needs: chuan-bi
     if: needs.chuan-bi.outputs.da_co == 'false' || github.event_name == 'workflow_dispatch'
-    uses: ./.github/workflows/_dong-goi.yml
-    with: { matrix: "${{ needs.chuan-bi.outputs.matrix }}", nguon: kho }
-  phat-hanh:
-    needs: [chuan-bi, dong-goi]
-    uses: ./.github/workflows/_release.yml
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.chuan-bi.outputs.matrix) }}
+    name: ${{ matrix.m.ten }}
+    uses: ./.github/workflows/_mot-model.yml
     permissions: { contents: write }
-    with: { tag: "${{ needs.chuan-bi.outputs.tag }}" }
+    with: { m: "${{ toJSON(matrix.m) }}", tag: "${{ needs.chuan-bi.outputs.tag }}" }
     secrets: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }

@@ -1,0 +1,20 @@
+name: Đóng gói, chấm điểm rồi phát hành một model (dùng lại)
+on:
+  workflow_call:
+    inputs:
+      m: { type: string, required: true, description: "một phần tử của ma trận model, dạng JSON" }
+      tag: { type: string, required: true }
+    secrets:
+      HF_TOKEN: { required: false }
+permissions:
+  contents: read
+jobs:
+  dong-goi:
+    uses: ./.github/workflows/_dong-goi.yml
+    with: { matrix: '{"m":[${{ inputs.m }}]}', nguon: kho }
+  phat-hanh:
+    needs: dong-goi
+    uses: ./.github/workflows/_release.yml
+    permissions: { contents: write }
+    with: { tag: "${{ inputs.tag }}", mau: "phat-hanh-${{ fromJSON(inputs.m).ten }}" }
+    secrets: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }

@@ -45,6 +45,7 @@ jobs:
           mkdir -p ra && XOA_NEN=1 scripts/export_gguf.sh "$PWD/llama" nen adapter ra "$TEN"
       - run: python -m hitechcloud_legal build-index
       - name: Chấm điểm
+        env: { GH_TOKEN: "${{ github.token }}", NGUON: "${{ inputs.nguon }}" }
         run: |
           F=$(ls ra/$TEN-Q4_K_M*.gguf | head -1)
           # -march=native: máy chạy lại bộ đệm có thể khác CPU, nên thử chạy trước rồi mới tin
@@ -52,7 +53,10 @@ jobs:
           llama/bin/llama-server -m "$F" -c 6144 -t "$(nproc)" --port 8099 >server.log 2>&1 &
           timeout 300 bash -c 'until curl -sf localhost:8099/health; do sleep 2; done' || { tail -30 server.log; exit 1; }
           HTC_LEGAL_LLM_URL=http://127.0.0.1:8099 python eval/answers.py "ra/ket-qua-$TEN.json"
-          python scripts/ci.py cham "${{ matrix.m.ten }}" "ra/ket-qua-$TEN.json" ${{ inputs.nguon == 'moi' && format('eval/ket-qua-hitechcloud-legal-{0}.json', matrix.m.ten) || '' }}
+          CU="eval/ket-qua-$TEN.json"
+          if [ "$NGUON" = moi ]; then mkdir -p cu && python scripts/ci.py tai "ket-qua-$TEN.json" cu && CU="cu/ket-qua-$TEN.json" || true; else CU=""; fi
+          # shellcheck disable=SC2086
+          python scripts/ci.py cham "${{ matrix.m.ten }}" "ra/ket-qua-$TEN.json" $CU
       - name: Gom tệp phát hành
         run: |
           tar czf "ra/$TEN-adapter.tar.gz" -C adapter .

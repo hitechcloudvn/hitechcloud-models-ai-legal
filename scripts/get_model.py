@@ -8,7 +8,8 @@ def pick(releases, name):
     for r in releases:
         a = {x["name"]: x["browser_download_url"] for x in r["assets"]}
         g = sorted(k for k in a if k.startswith(f"hitechcloud-legal-{name}-Q4_K_M") and k.endswith(".gguf"))
-        if g and "SHA256SUMS" in a and not r["draft"]: return r["tag_name"], {k: a[k] for k in g}, a["SHA256SUMS"]
+        sums = a.get(f"SHA256SUMS-{name}") or a.get("SHA256SUMS")
+        if g and sums and not r["draft"]: return r["tag_name"], {k: a[k] for k in g}, sums
     sys.exit(f"chưa có bản phát hành nào chứa model {name}")
 
 

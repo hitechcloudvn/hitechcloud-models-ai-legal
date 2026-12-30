@@ -35,7 +35,7 @@ jobs:
           pip install -r requirements-train.txt
           # học tiếp từ adapter tốt nhất hiện có: bản phát hành mới nhất, không có thì adapter trong kho
           mkdir -p goc
-          if gh release download --pattern "hitechcloud-legal-${{ matrix.m.ten }}-adapter.tar.gz" --dir . 2>/dev/null; then tar xzf hitechcloud-legal-${{ matrix.m.ten }}-adapter.tar.gz -C goc
+          if python scripts/ci.py tai "hitechcloud-legal-${{ matrix.m.ten }}-adapter.tar.gz" .; then tar xzf hitechcloud-legal-${{ matrix.m.ten }}-adapter.tar.gz -C goc
           elif [ -d "models/adapter-${{ matrix.m.ten }}" ]; then git lfs install --local && git lfs pull --include "models/adapter-${{ matrix.m.ten }}/*" && cp -r "models/adapter-${{ matrix.m.ten }}/." goc/; fi
           rm -f goc/train_stats.json
           hf download "${{ matrix.m.nen }}" --revision "${{ matrix.m.ban }}" --local-dir nen --include "*.json" --include "*.safetensors" --include "*.txt"
