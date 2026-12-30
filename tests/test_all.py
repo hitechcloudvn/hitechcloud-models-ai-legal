@@ -202,3 +202,12 @@ def test_tidy_masks_and_normalizes():
     _scripts(); import merge_corpus as m
     assert m.tidy("Liên hệ:\nabc@gmail.com, 0912345678") == "Liên hệ:\n[EMAIL], [SỐ ĐIỆN THOẠI]"
     assert m.tidy("ệ") == "ệ" and m.tidy("mã 1.0912345678 và 01/0912345678") == "mã 1.0912345678 và 01/0912345678"
+
+
+def test_workflows_need_adapter_and_full_download():
+    import subprocess
+    env = {**os.environ, "GITHUB_OUTPUT": "", "GPU_RUNNER": "may-gpu", "CHON": "14b"}
+    run = lambda need: subprocess.run([sys.executable, f"{R}/scripts/ci.py", "ma-tran"], env={**env, "CAN_ADAPTER": need}, capture_output=True, text=True)
+    assert run("cpu").returncode == 0 and "thiếu models/adapter-14b" in run("tat-ca").stderr  # 14B chưa có adapter: học được, chưa phát hành được
+    for w in ("_train", "_dong-goi"):  # hf chỉ nhận một mẫu cho mỗi --include
+        assert '--include "*.json" --include "*.safetensors" --include "*.txt"' in open(f"{R}/.github/workflows/{w}.yml").read()

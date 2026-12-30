@@ -2,7 +2,9 @@
 license: apache-2.0
 language:
 - vi
-base_model: Qwen/Qwen3-1.7B
+base_model:
+- Qwen/Qwen3-1.7B
+- Qwen/Qwen3-4B
 base_model_relation: quantized
 pipeline_tag: text-generation
 tags:
@@ -14,35 +16,31 @@ tags:
 - rag
 ---
 
-# HiTechCloud Legal 1.7B
+# HiTechCloud Legal
 
-Model ngôn ngữ tiếng Việt cho pháp luật, hợp đồng và điều khoản, chạy trên CPU. Được tinh chỉnh từ [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) để trả lời **dựa trên điều luật được đưa vào câu hỏi** và ghi rõ nguồn.
+Model ngôn ngữ tiếng Việt cho pháp luật, hợp đồng, thủ tục hành chính, chạy trên CPU. Tinh chỉnh từ Qwen3 để trả lời **dựa trên điều luật được đưa vào câu hỏi** và ghi rõ nguồn.
 
 ## Thông số
 
-| | |
-|---|---|
-| Kiến trúc | Qwen3, 28 lớp, 1,72 tỷ tham số |
-| Phiên bản | 1.0.0 |
-| Định dạng | GGUF, lượng tử hoá Q4_K_M, 1,1 GB |
-| Ngữ cảnh | tối đa 40.960 token; đã đo với 6.144 |
-| RAM | khoảng 3 GB |
-| Tốc độ | khoảng 14 giây cho một câu hỏi trên 4 nhân Xeon, tính cả nạp model |
-| Khuôn hội thoại | ChatML, tắt chế độ suy nghĩ |
-| Giấy phép | Apache 2.0, xem [NOTICE](../NOTICE) |
+| | 1.7B | 4B |
+|---|---|---|
+| Model nền | [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) |
+| GGUF Q4_K_M | 1,1 GB | 2,5 GB, cắt 2 phần |
+| RAM khi chạy | khoảng 3 GB | khoảng 5 GB |
+| Khuôn hội thoại | ChatML, tắt chế độ suy nghĩ | như bên |
+| Giấy phép | Apache 2.0, xem [NOTICE](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/NOTICE) | như bên |
 
-## Các file
-
-| File | Nội dung |
-|---|---|
-| `hitechcloud-legal-1.7b-Q4_K_M.gguf` | model hoàn chỉnh, dùng file này |
-| `Modelfile` | cấu hình cho Ollama |
-| `adapter/` | trọng số LoRA để gộp với Qwen3-1.7B hoặc huấn luyện tiếp |
-| `SHA256SUMS` | mã kiểm tra |
+Tệp GGUF nằm trong [Releases](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/releases). Bản 4B phải tải **cả hai phần** vào cùng thư mục, khi chạy chỉ tới phần `00001`. Thư mục này giữ trọng số LoRA (`adapter-1.7b`, `adapter-4b`) để gộp với model nền hoặc huấn luyện tiếp.
 
 ## Cách dùng
 
-**Khuyên dùng:** bộ công cụ trong [kho này](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal), vì có tra cứu 10.400 văn bản pháp luật và kiểm tra trích dẫn.
+**Khuyên dùng:** bộ công cụ trong [kho này](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal), vì có tra cứu văn bản pháp luật và kiểm tra trích dẫn.
+
+**llama.cpp:**
+
+```bash
+llama-server -m hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf -c 6144 --jinja --chat-template-kwargs '{"enable_thinking":false}'
+```
 
 **Ollama** (chỉ có model, không tra cứu luật):
 
@@ -53,13 +51,13 @@ ollama create hitechcloud-legal -f Modelfile
 ollama run hitechcloud-legal --think=false
 ```
 
-Phải có `--think=false` (qua API: `"think": false`), nếu không model sẽ suy nghĩ dài bằng tiếng Anh trước khi trả lời.
-
-**llama.cpp:**
+`Modelfile` trỏ tới bản 1.7B. Muốn dùng bản 4B với Ollama thì nối hai phần trước, rồi sửa dòng `FROM`:
 
 ```bash
-llama-server -m hitechcloud-legal-1.7b-Q4_K_M.gguf -c 6144 --jinja --chat-template-kwargs '{"enable_thinking":false}'
+llama-gguf-split --merge hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf hitechcloud-legal-4b-Q4_K_M.gguf
 ```
+
+Phải có `--think=false` (qua API: `"think": false`), nếu không model sẽ suy nghĩ dài bằng tiếng Anh trước khi trả lời.
 
 Khi dùng model riêng lẻ, hãy đưa điều luật vào câu hỏi theo mẫu dưới. Hỏi thẳng mà không kèm điều luật thì model dễ bịa số hiệu, con số.
 
@@ -73,23 +71,15 @@ CÂU HỎI: Thời hiệu khởi kiện tranh chấp hợp đồng là mấy nă
 
 ## Huấn luyện
 
-LoRA (r = 16, lớp 8–27) trên 444 mẫu: hỏi đáp có căn cứ, tình huống, soạn điều khoản, rà soát, từ chối. Bản phát hành dùng 60% cường độ LoRA. Dữ liệu: [`data/sft.jsonl`](../data/sft.jsonl), mã: [`scripts/train_lora.py`](../scripts/train_lora.py).
+LoRA r = 16. Bản 4B gắn LoRA từ lớp 18, bản 1.7B từ lớp 8. Dữ liệu: [`data/sft.jsonl.xz`](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/data/sft.jsonl.xz), 5.979 mẫu: trích dẫn điều luật, giải đáp của bộ, ngành cho người dân, định nghĩa, thủ tục hành chính, số liệu, soạn và rà soát điều khoản, từ chối khi thiếu căn cứ. Câu trả lời dựng từ lời văn luật; mọi con số đều phải có trong căn cứ; các Điều dùng để chấm điểm bị loại khỏi bộ huấn luyện (trừ một số trong phần viết tay).
 
 ## Đánh giá
 
-Đo cùng phần tra cứu điều luật, bộ 24 câu viết tay, chấm bằng khớp từ khoá:
-
-| | Qwen3-1.7B gốc | HiTechCloud Legal 1.7B |
-|---|---|---|
-| Trả lời đúng ý chính | 16/22 | 16/22 |
-| Dẫn đúng điều luật | 10/22 | **19/22** |
-| Từ chối đúng câu ngoài phạm vi | 1/2 | 2/2 |
-
-Bộ thử nhỏ, chỉ để tham khảo. Lưu ý về cách đo: xem [README chính](../README.md#chất-lượng-đo-được).
+Bản v2.0.0 đang được chấm điểm; kết quả sẽ có ở đây trước khi phát hành.
 
 ## Giới hạn
 
-- Khoảng 1/4 số câu vẫn sai hoặc thiếu. Luôn mở điều luật được dẫn để kiểm tra.
+- Có thể trả lời sai hoặc thiếu. Luôn mở điều luật được dẫn để kiểm tra.
 - Có thể trả lời cả câu ngoài pháp luật.
-- Tự soạn điều khoản còn yếu: có thể lẫn vai các bên hoặc dẫn sai điều luật. Nên dùng 34 điều khoản soạn sẵn (`python -m hitechcloud_legal draft`).
+- Tự soạn điều khoản còn yếu. Nên dùng 34 điều khoản soạn sẵn (`python -m hitechcloud_legal draft`).
 - Không thay thế ý kiến luật sư; không dùng để tự động quyết định quyền lợi của cá nhân.

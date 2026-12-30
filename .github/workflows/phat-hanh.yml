@@ -1,9 +1,9 @@
 name: Phát hành
-# Tự chạy khi tệp VERSION trên main đổi. Phiên bản trong VERSION đã phát hành rồi thì không làm gì.
+# Tự chạy khi VERSION hoặc adapter trên main đổi. Phiên bản trong VERSION đã phát hành rồi thì không làm gì.
 on:
   push:
     branches: [main]
-    paths: [VERSION]
+    paths: [VERSION, "models/adapter-*/**"]
   workflow_dispatch:
     inputs:
       model: { description: "model cần đóng gói, cách nhau dấu phẩy (trống = tất cả)", default: "" }
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - id: a
-        env: { CHON: "${{ inputs.model || '1.7b,4b' }}" }
+        env: { CHON: "${{ inputs.model || '1.7b,4b' }}", GPU_RUNNER: "${{ vars.GPU_RUNNER }}", CAN_ADAPTER: tat-ca }
         run: python3 scripts/ci.py ma-tran
       - id: b
         run: python3 scripts/ci.py phien-ban
