@@ -147,7 +147,9 @@ These documents are in Vietnamese: [usage](docs/su-dung.md), [data](docs/du-lieu
 
 ## Sources and licence
 
-Source code and weights: Apache 2.0, see [LICENSE](LICENSE). Data sources, base models and the parts not under Apache 2.0: see [NOTICE](NOTICE).
+From v2.0.0, HiTechCloud's source code, clause library, self-written training data and LoRA weights are under the [MIT + No Claude License (MITNC-1.0)](LICENSE): free to use, also commercially, except by Anthropic, PBC and its affiliates. Anyone who shares the work again must include the full licence. The source is public, but this is not an open source licence by the OSI definition.
+
+The Qwen3 base models stay under [Apache 2.0](LICENSES/Apache-2.0.txt). Legal texts and third-party data keep their own licences, see [NOTICE](NOTICE). Releases v1.0.0 and v1.1.0 remain under Apache 2.0.
 
 ## Project documents
 
