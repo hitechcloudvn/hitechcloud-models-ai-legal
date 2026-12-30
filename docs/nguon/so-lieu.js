@@ -18,5 +18,5 @@ S.bo = [["Văn bản trung ương", muc(/van-ban-phap-luat/), "luật, nghị đ
 // điểm: cộng hai bộ qa_eval và qa_mo_rong
 const diem = (ten, tep) => { const p = path.join(R, "eval", tep); if (!fs.existsSync(p)) return null; const o = { ten, dung_y: [0, 0], trich_dung_dieu: [0, 0], tu_choi_dung: [0, 0], giay: 0, so_la: 0 }, H = J("eval/" + tep).tong_hop; if (!H["qa_mo_rong.jsonl"]) return null;
   for (const r of Object.values(H)) { for (const k of ["dung_y", "trich_dung_dieu", "tu_choi_dung"]) r[k].split("/").forEach((x, i) => o[k][i] += +x); o.so_la += r.cau_co_so_la || 0; } return o; };
-const model = [diem("1.7B", "ket-qua-v1.0.0-kho-moi.json"), diem("4B", "ket-qua-hitechcloud-legal-4b.json")].filter(Boolean);
+const model = [diem("1.7B", "ket-qua-hitechcloud-legal-1.7b.json"), diem("4B", "ket-qua-hitechcloud-legal-4b.json")].filter(Boolean);
 if (model.length) S.diem = { model, tieuDe: "Điểm trên 89 câu hỏi, cùng kho dữ liệu", moTa: "81 câu pháp luật và 8 câu ngoài phạm vi. Số câu ngoài phạm vi ít nên cột cuối chỉ để tham khảo.", nguon: "Nguồn: eval/ket-qua-*.json, bộ câu hỏi qa_eval và qa_mo_rong. Mỗi model trả lời từng câu một lần, chấm bằng từ khoá và số hiệu Điều." };

@@ -28,11 +28,11 @@ Model ngôn ngữ tiếng Việt cho pháp luật, hợp đồng, thủ tục h�
 |---|---|---|
 | Model nền | [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) |
 | GGUF Q4_K_M | 1,1 GB | 2,5 GB, cắt 2 phần |
-| RAM khi chạy | khoảng 3 GB | khoảng 5 GB |
+| RAM khi chạy | khoảng 3 GB | khoảng 6 GB |
 | Khuôn hội thoại | ChatML, tắt chế độ suy nghĩ | như bên |
 | Giấy phép | [MIT + No Claude (MITNC-1.0)](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/LICENSE) cho phần tinh chỉnh, Apache 2.0 cho model nền, xem [NOTICE](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/NOTICE) | như bên |
 
-Tệp GGUF nằm trong [Releases](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/releases). **Bản 4B chưa có trong v2.0.0** vì chưa qua cổng chấm. Bản 4B phải tải **cả hai phần** vào cùng thư mục, khi chạy chỉ tới phần `00001`. Thư mục này giữ trọng số LoRA (`adapter-1.7b`, `adapter-4b`) để gộp với model nền hoặc huấn luyện tiếp.
+Tệp GGUF nằm trong [Releases](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/releases). Bản 1.7B nằm trong **v2.0.0**, bản 4B trong **v2.0.1**; `scripts/get_model.sh` tự tìm đúng bản. Tải 4B bằng tay thì phải lấy **cả hai phần** vào cùng thư mục, khi chạy chỉ tới phần `00001`. Thư mục này giữ trọng số LoRA (`adapter-1.7b`, `adapter-4b`) để gộp với model nền hoặc huấn luyện tiếp.
 
 ## Cách dùng
 
@@ -83,11 +83,12 @@ LoRA gắn từ lớp 8 với bản 1.7B, từ lớp 18 với bản 4B. r = 16. 
 
 | Model | Đúng ý | Dẫn đúng điều luật | Từ chối đúng câu ngoài phạm vi | Câu có số liệu lạ |
 |---|---|---|---|---|
-| **1.7B** | 70/81 (86%) | 62/81 (77%) | 4/8 | 1 |
+| **1.7B** (v2.0.0) | 68/81 (84%) | 62/81 (77%) | 5/8 | 1 |
+| **4B** (v2.0.1) | 68/81 (84%) | 65/81 (80%) | 6/8 | 1 |
 
-**Model 1.7B giữ nguyên như v1.0.0.** Các bản 1.7B học thêm trên dữ liệu mới đều trả lời kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng.
+Đây là điểm GitHub chấm trên đúng tệp model đã phát hành. Hai model gần như ngang nhau: 4B dẫn đúng điều luật nhiều hơn 3 câu, nhưng chậm gấp đôi và cần gấp đôi RAM. Chênh vài câu nằm trong sai số giữa các lần chấm, nên **chọn 1.7B nếu máy yếu, 4B nếu máy còn khoảng 6 GB RAM và bạn ưu tiên dẫn đúng điều luật**.
 
-Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
+Bản 1.7B dùng nguyên phần học thêm của v1.0.0, vì các bản 1.7B học trên dữ liệu mới đều kém hơn. Điểm yếu lớn nhất của nó: thường vẫn cố trả lời câu hỏi ngoài pháp luật.
 
 Cách chấm và các câu trả lời sai: [đánh giá](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/docs/danh-gia.md).
 

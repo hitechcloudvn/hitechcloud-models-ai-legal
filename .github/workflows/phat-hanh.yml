@@ -1,5 +1,5 @@
 name: Phát hành
-# Tự chạy khi VERSION hoặc adapter trên main đổi. Adapter nào đổi thì chỉ đóng gói model đó; phiên bản trong VERSION đã phát hành rồi thì tăng số cuối.
+# Tự chạy khi VERSION hoặc adapter trên main đổi. Adapter nào đổi thì chỉ đóng gói model đó, trừ adapter đã có trong bản phát hành; phiên bản trong VERSION đã phát hành rồi thì tăng số cuối.
 on:
   push:
     branches: [main]
@@ -18,8 +18,8 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - id: doi
-        env: { TRUOC: "${{ github.event.before }}" }
-        run: echo "ten=$(git diff --name-only "$TRUOC" HEAD -- 'models/adapter-*' 2>/dev/null | sed -n 's#^models/adapter-\([^/]*\)/.*#\1#p' | sort -u | paste -sd,)" | tee -a "$GITHUB_OUTPUT"
+        env: { TRUOC: "${{ github.event.before }}", GH_TOKEN: "${{ github.token }}" }
+        run: python3 scripts/ci.py chua-phat-hanh "$(git diff --name-only "$TRUOC" HEAD -- 'models/adapter-*' 2>/dev/null | sed -n 's#^models/adapter-\([^/]*\)/.*#\1#p' | sort -u | paste -sd,)"
       - id: a
         env: { CHON: "${{ inputs.model || steps.doi.outputs.ten || '1.7b,4b' }}", GPU_RUNNER: "${{ vars.GPU_RUNNER }}", CAN_ADAPTER: tat-ca }
         run: python3 scripts/ci.py ma-tran

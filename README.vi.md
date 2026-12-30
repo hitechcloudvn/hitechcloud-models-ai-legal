@@ -26,7 +26,7 @@ Dự án này trả lời câu hỏi về pháp luật Việt Nam, rà hợp đ�
 
 | | |
 |---|---|
-| Model | `hitechcloud-legal-1.7b` (GGUF 1,1 GB, RAM khoảng 3 GB), tinh chỉnh từ Qwen3. Bản 4B chưa có trong v2.0.0 vì chưa qua cổng chấm |
+| Model | `hitechcloud-legal-1.7b` (GGUF 1,1 GB, RAM khoảng 3 GB) và `hitechcloud-legal-4b` (GGUF 2,5 GB, RAM khoảng 6 GB), tinh chỉnh từ Qwen3. Muốn dùng 4B thì chạy `scripts/get_model.sh 4b` |
 | Kho luật | 23.859 văn bản trung ương đang dùng (303.522 mục); tuỳ chọn thêm 37.777 văn bản địa phương và 17.251 văn bản đã hết hiệu lực |
 | Dữ liệu nhà nước khác | 4.075 thủ tục hành chính, 127 bảng số liệu thống kê, 17.090 câu trả lời của bộ, ngành |
 | Hỏi đáp | 76.049 cặp câu hỏi, điều luật đã kiểm chứng |
@@ -94,15 +94,16 @@ Kho này công khai nên không chứa tài liệu nội bộ.
 
 ## Chất lượng đo được
 
-Đo trên 89 câu hỏi (81 câu pháp luật, 8 câu ngoài phạm vi) với kho dữ liệu v2.0.0:
+Đo trên 89 câu hỏi (81 câu pháp luật, 8 câu ngoài phạm vi) với kho dữ liệu v2.0.0. GitHub chấm trên đúng tệp model đã phát hành:
 
 | Model | Đúng ý | Dẫn đúng điều luật | Từ chối đúng câu ngoài phạm vi | Câu có số liệu lạ |
 |---|---|---|---|---|
-| **1.7B** | 70/81 (86%) | 62/81 (77%) | 4/8 | 1 |
+| **1.7B** (v2.0.0) | 68/81 (84%) | 62/81 (77%) | 5/8 | 1 |
+| **4B** (v2.0.1) | 68/81 (84%) | 65/81 (80%) | 6/8 | 1 |
 
-**Model 1.7B giữ nguyên như v1.0.0.** Các bản 1.7B học thêm trên dữ liệu mới đều chấm kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng. Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
+**Hai model gần ngang nhau.** Bản 4B dẫn đúng điều luật nhiều hơn 3 câu, nhưng chậm gấp đôi và cần gấp đôi RAM. Máy yếu thì chọn 1.7B. Bản 1.7B dùng nguyên phần học thêm của v1.0.0, vì các bản 1.7B học trên dữ liệu mới đều chấm kém hơn. Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
 
-Điểm lệch hai, ba câu giữa các máy: cùng model này, máy GitHub chấm 68/81, 62/81 và 5/8.
+Điểm lệch hai, ba câu giữa các máy: bản 1.7B đóng gói và chấm trên máy phát triển được 70/81, 62/81 và 4/8.
 
 Riêng phần tra cứu: đúng ở vị trí đầu 55/81 câu, trong 5 kết quả đầu 72/81 câu (`eval/retrieval.py`). Cách chấm, các câu sai và các bản bị loại: [đánh giá](docs/danh-gia.md).
 
