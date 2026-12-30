@@ -4,29 +4,29 @@ Trợ lý AI tiếng Việt về **pháp luật, hợp đồng và điều kho�
 
 | | |
 |---|---|
-| Model | `hitechcloud-legal-1.7b`, 1,72 tỷ tham số, tinh chỉnh từ Qwen3-1.7B |
-| File | GGUF Q4_K_M, khoảng 1,1 GB |
-| RAM | khoảng 3 GB khi chạy hỏi đáp |
-| Kho luật | 199.680 mục (Điều hoặc phần của Điều dài) từ 10.400 văn bản quy phạm pháp luật, 9.835 mục từ văn bản HiTechCloud đã công bố |
+| Model | `hitechcloud-legal-1.7b` (GGUF 1,1 GB, RAM khoảng 3 GB) và `hitechcloud-legal-4b` (GGUF 2,5 GB, RAM khoảng 5 GB), tinh chỉnh từ Qwen3 |
+| Kho luật | 23.859 văn bản trung ương đang dùng (303.522 mục); tuỳ chọn thêm 37.777 văn bản địa phương và 17.251 văn bản đã hết hiệu lực |
+| Dữ liệu nhà nước khác | 4.075 thủ tục hành chính, 127 bảng số liệu thống kê, 17.090 câu trả lời của bộ, ngành |
+| Hỏi đáp | 76.049 cặp câu hỏi – điều luật đã kiểm chứng |
 | Điều khoản mẫu | 34 điều khoản song hành với căn cứ và lưu ý |
 
 > Kết quả chỉ để tham khảo, không thay thế ý kiến luật sư. Model nhỏ có thể sai; luôn mở điều luật được dẫn và kiểm tra hiệu lực trước khi dùng.
 
 ## Cài đặt
 
-Cần Python 3.10+, Git LFS và khoảng 4 GB đĩa trống.
+Cần Python 3.10+ và khoảng 8 GB đĩa trống. Máy yếu (dưới 8 GB RAM) thì thay `4b` bằng `1.7b`.
 
 ```bash
-git clone https://github.com/hitechcloudvn/hitechcloud-models-ai-legal
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/hitechcloudvn/hitechcloud-models-ai-legal
 ```
 ```bash
-cd hitechcloud-models-ai-legal && scripts/get_model.sh
+cd hitechcloud-models-ai-legal && scripts/get_model.sh 4b
 ```
 ```bash
 python -m hitechcloud_legal build-index
 ```
 
-`build-index` chạy một lần, mất khoảng 2 phút. `search`, `draft` và `review` không cần model.
+`build-index` chạy một lần, mất 3–6 phút. Thêm `--them dia-phuong het-hieu-luc co-quan` để tra cả văn bản địa phương, văn bản đã hết hiệu lực và tài liệu hướng dẫn của cơ quan nhà nước. Đã tải cả hai model thì đặt `HTC_LEGAL_MODEL=1.7b` hoặc `4b` để chọn; mặc định dùng bản lớn hơn. `search`, `draft` và `review` không cần model.
 
 ## Sử dụng
 
@@ -72,28 +72,13 @@ Kho này công khai nên không chứa tài liệu nội bộ.
 
 ## Chất lượng đo được
 
-Cùng phần tra cứu, cùng câu hỏi, cả hai đều nén Q4_K_M:
-
-| Bộ 24 câu viết tay | Qwen3-1.7B gốc | hitechcloud-legal-1.7b |
-|---|---|---|
-| Trả lời đúng ý chính | 16/22 | 16/22 |
-| Dẫn đúng điều luật | 10/22 | **19/22** |
-| Từ chối đúng câu ngoài phạm vi | 1/2 | 2/2 |
-
-Tinh chỉnh giúp dẫn nguồn tốt hơn rõ rệt, **không** làm tăng số câu trả lời đúng. Khoảng 1/4 số câu vẫn sai hoặc thiếu, ví dụ câu hỏi trần phạt 8% và trần lãi suất cho vay giữa cá nhân ở dạng ngắn. Câu trả lời từng câu: [eval/ket-qua-v1.0.0.json](eval/ket-qua-v1.0.0.json).
-
-- Bộ câu hỏi nhỏ, chấm bằng khớp từ khoá, nên chỉ có giá trị tham khảo. Một số điều luật trong bộ này cũng xuất hiện trong dữ liệu huấn luyện viết tay (câu hỏi khác), và kết quả của bản thử đầu trên bộ này đã được dùng để tìm lỗi dữ liệu.
-- Trên bộ 12 câu dùng để chọn phiên bản: đúng ý 9/11, dẫn đúng 8/11, nhưng 0/1 từ chối: model vẫn trả lời câu hỏi nấu ăn. Đừng dựa vào model để chặn câu hỏi ngoài phạm vi.
-- Truy hồi điều luật: đúng ở vị trí đầu 17/22, trong 5 kết quả đầu 20/22.
-- Sau khi mở rộng kho ngày 30/12/2026, cả hai bộ câu hỏi được chấm lại với cùng model và cho kết quả y như trên. Hai bộ này chưa có câu hỏi về luật thông qua tháng 11/2026.
+Bản v2.0.0 đang được chấm điểm, bảng so sánh với model gốc sẽ có ở đây trước khi phát hành. Riêng phần tra cứu: đúng ở vị trí đầu 55/81 câu, trong 5 kết quả đầu 72/81 câu (`eval/retrieval.py`). Điểm của bản v1.0.0: [eval/ket-qua-v1.0.0.json](eval/ket-qua-v1.0.0.json).
 
 ## Cập nhật pháp luật
 
-Dữ liệu luật nằm ngoài model, nên cập nhật luật không cần huấn luyện lại. Kho hiện có **toàn văn phần điều khoản** của:
+Dữ liệu luật nằm ngoài model, nên cập nhật luật không cần huấn luyện lại. Kho lấy đến hết danh mục Công báo ngày 30/12/2026, gồm cả 62 luật, bộ luật mang số từ 01 đến 62/2026/QH16.
 
-- cả 62 luật, bộ luật mang số từ 01 đến 62/2026/QH16, gồm 38 luật thông qua tháng 11/2026 (số 25 đến 62);
-- 1.419 văn bản trung ương ban hành năm 2026 và 1.476 văn bản năm 2025, lấy đến hết danh mục Công báo ngày 30/12/2026;
-- thông tư, nghị quyết và quyết định quy phạm của Thủ tướng từ năm 2012, luật và nghị định từ năm 2000, còn hiệu lực theo nguồn.
+888 văn bản đã được ghép lời văn từ văn bản hợp nhất trên Công báo: 9.469 Điều cập nhật nội dung, 418 Điều bổ sung mới. Những Điều này ghi rõ số văn bản hợp nhất trong trường `hop_nhat`. Văn bản hợp nhất không khớp văn bản gốc (52 trường hợp) thì giữ nguyên bản gốc.
 
 Tình trạng tính theo **ngày bạn hỏi**: luật chưa có hiệu lực được ghi rõ ngày áp dụng và xếp sau luật đang áp dụng, trừ khi câu hỏi nhắc tới quy định mới. Đến ngày có hiệu lực, thứ tự tự đổi. Đặt `HTC_LEGAL_TODAY=2027-07-01` để xem trước.
 
@@ -102,47 +87,77 @@ Hai thay đổi đáng chú ý:
 - [Luật 27/2026/QH16](https://congbao.chinhphu.vn/van-ban/luat-so-27-2026-qh16-472123.htm) bỏ trần phạt 8% của Luật Thương mại từ **01/01/2028** (khoản 11 Điều 1, khoản 2 Điều 5); hợp đồng ký trước đó vẫn theo quy định cũ, trừ khi các bên thỏa thuận khác (khoản 1 Điều 6).
 - [Luật 52/2026/QH16](https://congbao.chinhphu.vn/van-ban/luat-so-52-2026-qh16-472146.htm) thêm hai ngày nghỉ lễ 27/7 và 24/11, hiệu lực **01/3/2027** (khoản 8 Điều 1).
 
-Dựng lại kho:
+`find_replaced.py` và `find_amended.py` đọc điều khoản thi hành để tạo `data/updates-cong-bao.json` (441 văn bản bị thay thế, 3.455 điều bị sửa hoặc bãi bỏ mà kho chưa ghép); ghi chú viết tay nằm ở `data/updates.json`. Các ghi chú này hiện 🔔 cạnh căn cứ.
 
-```bash
-python scripts/fetch_congbao.py list work/cb 2025-01-01 && python scripts/fetch_congbao.py get work/cb
-```
-```bash
-python scripts/add_congbao.py work/cb - work/congbao.jsonl
-```
+## Bộ dữ liệu
 
-`scripts/build_corpus.py` tạo phần văn bản cũ hơn, `merge_corpus.py` gộp hai nguồn. `find_replaced.py` và `find_amended.py` đọc điều khoản thi hành để tạo `data/updates-cong-bao.json` (425 văn bản bị thay thế, 4.395 điều bị sửa hoặc bãi bỏ); ghi chú viết tay nằm ở `data/updates.json`. Các ghi chú này hiện 🔔 cạnh căn cứ.
+| Bộ | Nội dung | Số mục | Tệp |
+|---|---|---|---|
+| GOV-LAW | văn bản quy phạm pháp luật tách theo Điều | 775.848 | `data/corpus`, `data/mo-rong` |
+| GOV-FIN, ADMIN, ENV, EDU, HEALTH, GEO | nhãn lĩnh vực trong GOV-LAW (trường `bo`); GEO gồm nghị quyết sắp xếp đơn vị hành chính | xem [thong-ke.json](data/thong-ke.json) | như trên |
+| GOV-PROC | thủ tục hành chính: trình tự, hồ sơ, thời hạn, phí | 21.793 | `data/gov/gov-proc.jsonl.xz` |
+| GOV-STAT | bảng số liệu Cục Thống kê (dân số, lao động, doanh nghiệp, công nghiệp) | 572 | `data/gov/gov-stat.jsonl.xz` |
+| GOV-ADMIN | quy trình, hướng dẫn trên cổng của cơ quan nhà nước | 180 | `data/gov/gov-admin.jsonl.xz` |
+| GOV-QA | câu hỏi kèm số hiệu Điều trả lời | 76.049 | `data/gov/gov-qa.jsonl.xz` |
+| GOV-QA-CP | hỏi đáp của người dân với bộ, ngành trên Cổng Chính phủ | 17.090 | `data/gov/gov-qa-cp.jsonl.xz` |
+| SFT | mẫu huấn luyện dựng từ các bộ trên | 5.979 | `data/sft.jsonl.xz` |
+
+[data/manifest.json](data/manifest.json) ghi nguồn, giấy phép, ngày mới nhất, số mục và SHA256 của từng tệp. [danh-muc-cong-gov-vn.json](data/gov/danh-muc-cong-gov-vn.json) liệt kê 1.175 tên miền `.gov.vn` đã thấy và tình trạng của từng cổng.
+
+Nguồn chưa lấy được: `vbpl.vn` và `dichvucong.gov.vn` không cho máy thu thập kết nối trực tiếp (dùng bản sao CC BY 4.0), 95 cổng khác không phản hồi hoặc từ chối máy tự động, trong đó có cổng của các bộ Giáo dục, Y tế, Nội vụ và Bảo hiểm xã hội. Chúng tôi không vượt chặn. Hầu hết tên miền còn lại mới chỉ thấy qua liên kết, chưa thu thập.
+
+Thu thập và dựng lại, theo thứ tự (mỗi script có hướng dẫn ở đầu tệp):
+
+| Bước | Script |
+|---|---|
+| Thu thập | `fetch_congbao.py`, `fetch_gov.py`, `fetch_thong_ke.py` |
+| Làm sạch, tách Điều | `build_corpus.py`, `add_congbao.py`, `build_gov.py`, `build_qa.py` |
+| Gộp, ghép văn bản hợp nhất, gắn nhãn | `merge_corpus.py`, `find_replaced.py`, `find_amended.py` |
+| Dựng mẫu huấn luyện và đề chấm | `build_sft.py`, `build_eval.py` |
+| Ghi nguồn gốc, kiểm tra | `build_manifest.py`, `check_data.py` |
 
 ## Giới hạn
 
-- Kho không có phụ lục, biểu mẫu kèm theo văn bản. 20 văn bản năm 2025–2026 chưa lấy được vì bản Công báo là ảnh quét hoặc không chia theo Điều, đáng chú ý: Nghị định 63/2026 (bí mật nhà nước), 186/2026, 228/2025 (xử phạt kiểm toán độc lập), Nghị quyết 205/2025/QH15.
-- Ghi chú sửa đổi, thay thế do chương trình tự dò, có thể sót. `ask` tự đưa đoạn luật sửa đổi vào căn cứ, nhưng kho không ghép thành văn bản hợp nhất và model nhỏ vẫn có thể trộn lẫn nội dung cũ với mới. Khi một Điều có 🔔, hãy mở luật sửa đổi để đọc. Điều 244 Luật Đất đai 2024 bị thiếu ở nguồn.
+- Kho không có phụ lục, biểu mẫu kèm theo văn bản. Khoảng 320 văn bản trong danh mục Công báo không có tệp PDF, một số khác là ảnh quét hoặc không chia theo Điều nên chưa có trong kho.
+- Ghi chú sửa đổi, thay thế và việc ghép văn bản hợp nhất do chương trình tự làm, có thể sót hoặc nhầm. Khi một Điều có 🔔, hãy mở luật sửa đổi để đọc.
+- Thủ tục hành chính lấy từ bản sao ngày 23/6/2026; phí và thời hạn có thể đã đổi. Bảng số liệu của Cục Thống kê không kèm đơn vị tính.
+- Trả lời của bộ, ngành áp dụng cho từng tình huống, tại thời điểm trả lời; mặc định không đưa vào tra cứu.
 - Trạng thái hiệu lực lấy theo nguồn dữ liệu, có thể chậm hơn thực tế. Không bao gồm án lệ, bản án, công văn hướng dẫn.
 - Không dùng để tự động quyết định quyền lợi của cá nhân, hay thay luật sư trong tranh chấp và tố tụng.
 
-## Tự dựng lại
+## Huấn luyện và phát hành tự động
+
+GitHub Actions làm ba việc:
+
+| Workflow | Khi nào chạy | Làm gì |
+|---|---|---|
+| Kiểm thử | mỗi pull request, mỗi lần đẩy lên `main` | kiểm dữ liệu, chạy test, đo tra cứu |
+| Phát hành | `VERSION` trên `main` đổi | gộp adapter trong `models/`, nén GGUF, chấm điểm, tạo bản phát hành |
+| Huấn luyện | `data/sft.jsonl.xz` hoặc `configs/models.json` trên `main` đổi, hoặc bấm chạy tay | học tiếp từ bản mới nhất, chấm điểm, **chỉ phát hành khi điểm cao hơn bản đang có** |
+
+Máy miễn phí của GitHub không có GPU, nên mỗi lần chỉ học thêm được một phần nhỏ dữ liệu (400.000 token với bản 1.7B, 120.000 token với bản 4B). Bản 8B và 14B đã cấu hình sẵn nhưng **cần máy có GPU**: gắn self-hosted runner rồi đặt biến `GPU_RUNNER` bằng nhãn của máy đó trong Settings → Variables. Chưa có máy này thì hai bản đó chưa được huấn luyện.
+
+Đưa cả lên Hugging Face: đặt secret `HF_TOKEN` và biến `HF_REPO`.
+
+Chạy trên máy riêng:
 
 ```bash
-pip install -r requirements-train.txt
+pip install -r requirements-train.txt && hf download Qwen/Qwen3-4B --local-dir nen-4b
 ```
 ```bash
-python scripts/train_lora.py --base Qwen/Qwen3-1.7B --lr 1.5e-4 --out adapter-moi
+python scripts/train_lora.py --base nen-4b --init models/adapter-4b --out adapter-moi --first-layer 18 --batch-tokens 1200 --tokens 200000
 ```
 ```bash
-LLAMA_CPP=~/llama.cpp scripts/export_gguf.sh Qwen/Qwen3-1.7B adapter-moi /tmp/export
+scripts/get_llama_cpp.sh "$PWD/llama" && mkdir -p ra && scripts/export_gguf.sh "$PWD/llama" nen-4b adapter-moi ra hitechcloud-legal-4b
 ```
-
-Bản phát hành dùng 60% cường độ LoRA (`lora_alpha` 19,2 thay vì 32 trong `adapter_config.json`), chọn trên `eval/qa_dev.jsonl`. Adapter nằm ở `models/adapter`.
-
-`data/sft.jsonl` có 444 mẫu: trích dẫn điều luật, soạn thảo, tình huống, từ chối khi thiếu căn cứ, rà soát, văn bản HiTechCloud. Huấn luyện trên 4 nhân CPU mất khoảng 33 phút với hơn 4 GB RAM.
 
 Kiểm thử và đo:
 
 ```bash
-python -m pytest -q tests && python eval/retrieval.py
+python scripts/check_data.py && python -m pytest -q tests && python eval/retrieval.py
 ```
 ```bash
-HTC_LEGAL_LLM_URL=http://127.0.0.1:8080 python eval/answers.py
+HTC_LEGAL_LLM_URL=http://127.0.0.1:8080 python eval/answers.py ket-qua.json
 ```
 
 ## Nguồn và giấy phép
