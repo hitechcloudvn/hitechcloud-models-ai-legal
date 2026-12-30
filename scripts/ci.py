@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Việc phụ cho GitHub Actions (chỉ dùng thư viện chuẩn).
+
+    ci.py ma-tran                     -> ghi "matrix" (model sẽ chạy) vào $GITHUB_OUTPUT
+    ci.py phien-ban                   -> ghi "tag" (phiên bản kế tiếp) và "da_co" vào $GITHUB_OUTPUT
+    ci.py cham <model> <mới.json> [<cũ.json>]  -> kiểm cổng chất lượng, thoát mã 1 nếu không đạt
+    ci.py ghi-chu <tag> <thư mục kết quả>      -> in ghi chú phát hành
+"""
+import glob, json, os, re, subprocess, sys
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+M = json.load(open(f"{R}/configs/models.json"))["models"]
+
+
+def out(k, v):
+    print(k, "=", v)
+    if os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"], "a").write(f"{k}={v}\n")
+
+
+def matrix():
+    gpu = os.environ.get("GPU_RUNNER", "").strip(); want = {x for x in re.split(r"[\s,]+", os.environ.get("CHON", "").lower()) if x}
+    unknown = want - {m["ten"] for m in M}
+    if unknown: sys.exit(f"không có model: {', '.join(sorted(unknown))}")
+    a = [{**{k: v for k, v in m.items() if k != "nguong"}, "may": gpu if m["gpu"] else "ubuntu-latest"} for m in M if (gpu or not m["gpu"]) and (not want or m["ten"] in want)]
+    if not a: sys.exit("các model đã chọn cần máy GPU: đặt biến GPU_RUNNER trong Settings > Variables")
+    out("matrix", json.dumps({"m": a}))
+
+
+def version():
+    v = open(f"{R}/VERSION").read().strip(); tags = set(subprocess.run(["git", "tag", "-l", "v*"], capture_output=True, text=True, cwd=R).stdout.split())
+    out("da_co", str("v" + v in tags).lower())
+    while "v" + v in tags:  # phiên bản đã phát hành thì tăng số cuối
+        a = v.split("."); v = ".".join(a[:2] + [str(int(a[2]) + 1)])
+    out("tag", "v" + v)
+
+
+def score(path):
+    s = {"dung_y": [0, 0], "trich_dung_dieu": [0, 0], "tu_choi_dung": [0, 0]}
+    for r in json.load(open(path))["tong_hop"].values():
+        for k in s:
+            x, n = map(int, r[k].split("/")); s[k][0] += x; s[k][1] += n
+    return {k: x / n if n else 1.0 for k, (x, n) in s.items()}
+
+
+def grade(name, new, old=None):
+    th, a = next(m["nguong"] for m in M if m["ten"] == name), score(new); bad = [f"{k} {a[k]:.0%} dưới ngưỡng {v:.0%}" for k, v in th.items() if a[k] < v]
+    if old and os.path.exists(old):
+        b = score(old); mean = lambda s: (2 * s["dung_y"] + s["trich_dung_dieu"]) / 3
+        print("bản cũ:", {k: f"{v:.0%}" for k, v in b.items()})
+        if mean(a) <= mean(b): bad.append(f"không hơn bản đang có ({mean(a):.1%} so với {mean(b):.1%})")
+    print(name, {k: f"{v:.0%}" for k, v in a.items()}); print("KHÔNG ĐẠT: " + "; ".join(bad) if bad else "ĐẠT")
+    sys.exit(bool(bad))
+
+
+def notes(tag, d):
+    t = f"{R}/docs/phat-hanh-{tag}.md"; print(open(t).read() if os.path.exists(t) else f"# HiTechCloud Legal {tag}\n\nBản huấn luyện tiếp tự động từ bản trước, đã qua cổng chất lượng.")
+    print("\n## Kết quả kiểm thử trên GitHub Actions\n\n| Model | Bộ câu hỏi | Đúng ý | Trích đúng Điều | Đọc hiểu khi tra đúng | Từ chối đúng | Giây mỗi câu |\n|---|---|---|---|---|---|---|")
+    for f in sorted(glob.glob(f"{d}/**/ket-qua-*.json", recursive=True)):
+        for b, r in json.load(open(f))["tong_hop"].items():
+            print(f"| {os.path.basename(f)[8:-5]} | {b.replace('.jsonl', '')} | {r['dung_y']} | {r['trich_dung_dieu']} | {r['doc_hieu']} | {r['tu_choi_dung']} | {r['giay_moi_cau']} |")
+
+
+if __name__ == "__main__":
+    {"ma-tran": matrix, "phien-ban": version, "cham": grade, "ghi-chu": notes}[sys.argv[1]](*sys.argv[2:])

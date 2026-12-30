@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
-"""Dựng bộ SFT: hỏi đáp có căn cứ, từ chối khi thiếu căn cứ, soạn điều khoản, rà soát điều khoản."""
-import argparse, json, os, random, re, sys
+"""Dựng bộ SFT: hỏi đáp có căn cứ, từ chối khi thiếu căn cứ, soạn điều khoản, rà soát điều khoản.
+
+    python scripts/build_sft.py --db build/legal.db --out data/sft.jsonl.xz
+
+Câu trả lời luôn dựng từ chính lời văn luật trong kho (hoặc lời trả lời của bộ, ngành). Mỗi con số trong câu trả lời đều phải có
+trong căn cứ. Mọi Điều dùng để chấm điểm (eval/*.jsonl) bị loại khỏi bộ huấn luyện.
+"""
+import argparse, glob, json, lzma, os, random, re, sys
+from multiprocessing import Pool
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from hitechcloud_legal import clauses as C
 from hitechcloud_legal.index import Index
-from hitechcloud_legal.prompts import REFUSE, ask_messages, label, plain_messages
-from hitechcloud_legal.text import index_text, query_terms
+from hitechcloud_legal import core, updates
+from hitechcloud_legal.index import read_rows
+from hitechcloud_legal.prompts import REFUSE, ask_messages, focus, label, plain_messages
+from hitechcloud_legal.text import index_text, query_terms, scrub
 
 R = os.path.join(os.path.dirname(__file__), "..")
 ap = argparse.ArgumentParser()
-ap.add_argument("--db", default="build/legal.db"); ap.add_argument("--zalo"); ap.add_argument("--out", default="data/sft.jsonl")
-ap.add_argument("--n-zalo", type=int, default=70); ap.add_argument("--n-title", type=int, default=40); ap.add_argument("--n-hitech", type=int, default=30)
+ap.add_argument("--db", default="build/legal.db"); ap.add_argument("--out", default="data/sft.jsonl.xz")
+for k, v in (("trich", 3000), ("cong-dan", 1500), ("dinh-nghia", 500), ("thu-tuc", 500), ("so-lieu", 150), ("hitechcloud", 30), ("tu-choi", 250)):
+    ap.add_argument("--n-" + k, type=int, default=v)
 a = ap.parse_args()
 rnd = random.Random(2026)
-ix = Index(a.db)
-held = {g for l in open(f"{R}/eval/qa_eval.jsonl") for g in json.loads(l)["gold"]}
+ix = Index(a.db, fast=True)
+held = {g for f in glob.glob(f"{R}/eval/qa_*.jsonl") for l in open(f) for g in json.loads(l)["gold"]}
 out = []
 
 
@@ -53,79 +63,162 @@ for s, refs, ans in hand:
         t = re.sub(r"\[(\d)\]", lambda m: f"[{new[int(m.group(1))]}]", ans)
         add("tinh-huong", ask_messages(s, [rows[i] for i in idx], 700), t)
 
-# 2. Trích dẫn đúng khoản cho câu hỏi tự nhiên (Zalo, MIT) - chỉ khi Điều còn trong corpus hiện hành
+# 2. Hỏi đáp có căn cứ, dựng song song: mỗi việc tự tìm thêm căn cứ nhiễu bằng chính bộ tra cứu thật
 LEAD = ["Theo {l} [{i}]:", "Vấn đề này được quy định tại {l} [{i}]:", "Căn cứ {l} [{i}]:"]
+QTY = re.compile(r"(?<![\d/.,-])\d+(?:[.,]\d+)*(?:\s*\([^)]{2,20}\))?\s*(?:%|phần trăm|ngày làm việc|ngày|tháng|năm|giờ|tuổi|đồng|triệu đồng|lần|người|m2|km/h|km)(?!\w)(?! \d)", re.I)
+ASKQ = re.compile(r"bao nhiêu|bao lâu|mấy|thời hạn|mức nào|tối đa|tối thiểu", re.I)
+LIMIT = 900  # bằng độ dài mỗi căn cứ khi chạy thật (prompts.context)
+sq = lambda t: re.sub(r"\s+", " ", t).strip()
 
 
-def quote(text, limit=650):
-    """Chỉ trích nguyên vẹn. Cắt bớt điểm a), b) khi trích sẽ dạy model bỏ sót ý quan trọng."""
-    body = text.split("\n")[1:]
-    return "\n".join("> " + x for x in body) if len(text) <= limit else ""
+def sample(kind, q, g, answer, nneg, r):
+    """answer(i) -> lời giải khi căn cứ đúng mang số i (nhiều căn cứ: danh sách số). Trả None nếu lời giải có số liệu không nằm trong căn cứ."""
+    gold = g if isinstance(g, list) else [g]; ids = {(x["number"], x["article"]) for x in gold}
+    rows = gold + ([x for x in ix.search(q, 6) if (x["number"], x["article"]) not in ids and f"{x['number']}:{x['article']}" not in held][:nneg] if nneg else [])
+    r.shuffle(rows); n = [rows.index(x) + 1 for x in gold]; t = answer(n if isinstance(g, list) else n[0])
+    seen = [{**x, "text": focus(x["text"], q, LIMIT)} for x in rows]
+    if not t or [w for w in core.check(t, seen, q)]: return None
+    return {"kind": kind, "messages": ask_messages(q, rows, LIMIT) + [{"role": "assistant", "content": t.strip()}]}
 
 
-def grounded(kind, s, g, nneg):
-    rows = [g] + negatives(s, [g], nneg)
-    rnd.shuffle(rows)
-    i = rows.index(g) + 1
-    body = quote(g["text"])
-    if len(body) < 40: return False
-    tail = "\n\nLưu ý: văn bản này có phần đã hết hiệu lực, cần kiểm tra bản sửa đổi." if g["status"] == "Hết hiệu lực một phần" and rnd.random() < .5 else ""
-    add(kind, ask_messages(s, rows, 600), rnd.choice(LEAD).format(l=label(g), i=i) + "\n\n" + body + tail)
-    return True
+def j_quote(q, g, lines, r):
+    """Trích đúng những dòng trả lời câu hỏi. Dòng nào không hiện trong căn cứ rút gọn thì bỏ cả mẫu, tránh dạy model đoán."""
+    text = g["text"].split("\n"); vis = set(focus(g["text"], q, LIMIT).split("\n"))
+    pick = [text[i] for i in lines if i < len(text)]
+    if not pick or any(x not in vis for x in pick) or not 60 <= sum(map(len, pick)) <= 800: return None
+    body = "\n".join("> " + x for x in pick); nums = {sq(m[0]) for x in pick for m in QTY.finditer(x)}
+    short = f"**{nums.pop()}.** " if len(nums) == 1 and ASKQ.search(q) else ""
+    warn = "\n\nLưu ý: văn bản này có phần đã hết hiệu lực, cần kiểm tra bản sửa đổi." if g["status"] == "Hết hiệu lực một phần" and not g.get("hn") else ""
+    lead = r.choice(LEAD)
+    return sample("trich-dan", q, g, lambda i: short + lead.format(l=label(g), i=i) + "\n\n" + body + warn, r.choice([0, 1, 1, 2, 2, 3]), r)
 
 
-Z = []
-if a.zalo:
-    qs = {}
-    for l in open(f"{a.zalo}/queries.jsonl"):
-        r = json.loads(l); qs[str(r.get("id", r.get("_id")))] = r["text"]
-    num = {r[0].lower().replace(" ", ""): r[0] for r in ix.c.execute("SELECT DISTINCT number FROM art")}
-    for l in open(f"{a.zalo}/qrels/train.jsonl"):
-        r = json.loads(l); m = re.match(r"(.+)\+(\d+[a-zđ]?)$", str(r["corpus-id"]).lower())
-        if float(r["score"]) > 0 and m and m.group(1).replace(" ", "") in num and str(r["query-id"]) in qs:
-            Z.append((qs[str(r["query-id"])], f"{num[m.group(1).replace(' ', '')]}:{m.group(2)}"))
-    rnd.shuffle(Z)
-n = 0
-used = 0
-for s, ref in Z:
-    used += 1
-    if n >= a.n_zalo: break
-    if ref in held or len(s) < 20: continue
-    try: g = art(ref)
-    except AssertionError: continue
-    if len(set(query_terms(s)) & set(index_text(g["text"]).split())) < 5: continue
-    n += grounded("trich-dan", s, g, rnd.choice([1, 2]))
+def j_agency(q, gold, ans, r):
+    """Lời trả lời của bộ, ngành cho người dân: gắn số căn cứ ở cuối câu viện dẫn Điều đó lần đầu."""
+    ans = re.sub(r"\s*\((?:đã )?(?:được )?(?:sửa đổi|bổ sung|thay thế|đính chính)[^()]*\)", "", ans)  # số hiệu văn bản sửa đổi không có trong căn cứ
+    ans = re.sub(r",? ngày \d{1,2}(?:/| tháng )\d{1,2}(?:/| năm )\d{4}(?: của (?:Chính phủ|Quốc hội|Bộ trưởng Bộ [^,;.]{3,40}|Bộ [^,;.]{3,40}?)(?= quy định| hướng dẫn| về|[,;.]))?", "", ans)
 
-# 3. Câu hỏi theo tiêu đề Điều của các luật trọng yếu về hợp đồng, doanh nghiệp, lao động, dữ liệu
-KEY = ["91/2015/QH13", "36/2005/QH11", "45/2019/QH14", "59/2020/QH14", "91/2025/QH15", "20/2023/QH15", "19/2023/QH15", "50/2005/QH11", "54/2010/QH12", "24/2023/QH15"]
-TPL = ["{t} được quy định như thế nào?", "Pháp luật quy định gì về {t}?", "Cho tôi hỏi về {t}.", "{t} theo {d}?"]
-rows = [dict(r) for r in ix.c.execute(f"SELECT * FROM art WHERE number IN ({','.join('?' * len(KEY))}) AND length(text) BETWEEN 200 AND 3000 AND length(title) BETWEEN 12 AND 90", KEY)]
-rows = [r for r in rows if f"{r['number']}:{r['article']}" not in held]
+    def answer(ns):
+        t = ans
+        for g, i in sorted(zip(gold, ns), key=lambda z: z[0]["article"]):
+            m = re.search(rf"Điều {g['article']}\b", t)
+            if not m: return None
+            e = re.search(r"[.:;,](?=\s|$)|\n|$", t[m.end():]); k = m.end() + e.start()
+            t = t[:k] + f" [{i}]" + t[k:]
+        return t
+    return sample("cong-dan", q, gold, answer, r.choice([0, 1, 1, 2]) if len(gold) == 1 else r.choice([0, 1]), r)
+
+
+def j_def(term, line, g, r):
+    q = r.choice(["{t} là gì?", "Thế nào là {t}?", "Pháp luật định nghĩa {t} như thế nào?", "Khái niệm {t} được hiểu thế nào?"]).format(t=term[0].lower() + term[1:])
+    if line not in focus(g["text"], q, LIMIT).split("\n"): return None
+    d = re.sub(r"^\d+[a-zđ]?\.\s*", "", line)
+    return sample("dinh-nghia", q[0].upper() + q[1:], g, lambda i: f"**{d[:len(term)]}**{d[len(term):]}\n\nCăn cứ: {label(g)} [{i}].", r.choice([0, 1, 2]), r)
+
+
+def j_proc(g, r):
+    name = g["doc"].replace("Thủ tục: ", ""); body = g["text"].split("\n")[2:]; t = g["title"].split(" (phần")[0]
+    ask = {"Trình tự thực hiện": ["Trình tự thực hiện thủ tục {n}?", "Tôi muốn làm thủ tục {n} thì qua những bước nào?"], "Thành phần hồ sơ": ["Hồ sơ {n} gồm những giấy tờ gì?", "Làm thủ tục {n} cần chuẩn bị giấy tờ gì?"],
+           "Thời hạn, cách nộp và phí": ["Thủ tục {n} mất bao lâu và lệ phí bao nhiêu?", "Nộp hồ sơ {n} ở đâu, bao lâu có kết quả?"], "Yêu cầu, điều kiện và kết quả": ["Điều kiện để {n} là gì?"]}.get(t)
+    if not ask: return None
+    q = r.choice(ask).format(n=name[0].lower() + name[1:])
+    if any(x not in focus(g["text"], q, LIMIT).split("\n") for x in body): return None
+    return sample("thu-tuc", q, g, lambda i: f"Theo {name[0].lower() + name[1:]} trên Cổng Dịch vụ công quốc gia (mã {g['number']}) [{i}]:\n\n".replace("Theo ", "Theo thủ tục ", 1) + "\n".join("> " + x for x in body), r.choice([0, 1]), r)
+
+
+UNIT = " Bảng trích không ghi đơn vị tính; hãy mở bảng gốc để xem đơn vị trước khi dùng."  # cổng số liệu không trả đơn vị qua API
+
+
+def j_stat(g, r):
+    L = [x for x in g["text"].split("\n")[2:] if x.count(";") >= 2 and ": " in x]
+    if not L: return None
+    x = r.choice(L); head, cells = x.rsplit(": ", 1); c = [z.rsplit(" ", 1) for z in cells.split("; ")]; c = [z for z in c if len(z) == 2 and re.search(r"(19|20)\d\d$", z[0])]
+    if not c: return None
+    y, v = r.choice(c); t = re.sub(r"\s*(phân theo|chia theo).*$", "", g["title"]).strip("* ")
+    q = f"{t} của {head} năm {y.replace('Sơ bộ ', '')} là bao nhiêu?"
+    if x not in focus(g["text"], q, LIMIT).split("\n"): return None
+    return sample("so-lieu", q, g, lambda i: f"**{v}**{' (số sơ bộ)' if 'Sơ bộ' in y else ''}, theo số liệu Cục Thống kê, bảng \"{t}\" [{i}].{UNIT}", r.choice([0, 1]), r)
+
+
+def j_refuse(q, gold, r):
+    law = [x for x in ix.search(q, 40, per_doc=2) if x["number"] != gold.split(":")[0]][-3:]
+    if len(law) < 2 or len(set(query_terms(q)) & set(index_text(" ".join(x["text"] for x in law)).split())) > .6 * len(set(query_terms(q))): return None
+    law = law[:r.choice([2, 3])]; names = "; ".join(f"[{i}] quy định về {x['title'][0].lower() + x['title'][1:]}" if x["title"] else f"[{i}] là {label(x)}" for i, x in enumerate(law, 1))
+    t = f"{REFUSE} {names}. Các căn cứ này không trực tiếp quy định vấn đề được hỏi.\n\nBạn nên tra thêm văn bản chuyên ngành hoặc hỏi luật sư trước khi quyết định."
+    return {"kind": "tu-choi", "messages": ask_messages(q, law, LIMIT) + [{"role": "assistant", "content": t}]}
+
+
+def job(z):
+    global ix
+    if os.getpid() != job.pid: ix, job.pid = Index(a.db, fast=True), os.getpid()  # mỗi tiến trình mở kết nối riêng
+    f, args, seed = z
+    try: return f(*args, random.Random(seed))
+    except (AssertionError, IndexError): return None
+
+
+job.pid = os.getpid()
+
+
+def collect(kind, jobs, want):
+    """Chạy tới khi đủ số mẫu; in tỷ lệ mẫu bị loại để biết bộ lọc có quá chặt không."""
+    if not want: return
+    got, tried = [], 0
+    with Pool() as p:
+        for x in p.imap(job, ((f, args, rnd.random()) for f, args in jobs), chunksize=8):
+            tried += 1
+            if x: got.append(x)
+            if tried % 1000 == 0: print(" ", kind, tried, len(got), flush=True)
+            if len(got) >= want: p.terminate(); break
+    print(f"{kind}: {len(got)} mẫu / {tried} ứng viên", flush=True); out.extend(got)
+
+
+def one_row(ref):  # Điều dài bị tách nhiều mục trong kho thì bỏ: số dòng trong gov-qa tính trên toàn Điều
+    n, k = ref.split(":"); r = [dict(x) for x in ix.c.execute("SELECT * FROM art WHERE number=? AND article=? AND type NOT IN ('HiTechCloud','Văn bản hợp nhất')", (n, k))]
+    return r[0] if len(r) == 1 and ref not in held and updates.state(r[0]) == "con" and not r[0]["status"].startswith("Cần kiểm tra") else None
+
+
+QA = [r for r in read_rows(f"{R}/data/gov/gov-qa.jsonl.xz") if r["ref"] not in held and r["dong"]]
+rnd.shuffle(QA); per = {}
+
+
+def spread(rows, k):
+    for r in rows:  # mỗi Điều tối đa k câu, để phủ được nhiều luật
+        per[r["ref"]] = per.get(r["ref"], 0) + 1
+        if per[r["ref"]] <= k: yield r
+
+
+collect("trich-dan", ((j_quote, (r["q"], g, r["dong"])) for r in spread(QA, 1) if (g := one_row(r["ref"]))), a.n_trich)
+CP = f"{R}/data/gov/gov-qa-cp.jsonl.xz"
+if os.path.exists(CP):
+    rows = [r for r in read_rows(CP) if r.get("refs") and len(r["a"]) <= 1500 and len(r["q"]) <= 900]; rows.sort(key=lambda r: r["date"], reverse=True)
+    collect("cong-dan", ((j_agency, (r["q"], g, r["a"])) for r in rows if 1 <= len(r["refs"]) <= 3 and all(g := [one_row(x) for x in r["refs"]])), a.n_cong_dan)
+D = []
+for g in map(dict, ix.c.execute("SELECT * FROM art WHERE title LIKE '%iải thích từ ngữ%' AND type IN ('Luật','Bộ luật','Nghị định','Thông tư')")):
+    if updates.state(g) != "con" or f"{g['number']}:{g['article']}" in held: continue
+    for l in g["text"].split("\n")[1:]:
+        m = re.match(r"^\d+[a-zđ]?\.\s*([^:.;]{4,70}?) (?:là|bao gồm|được hiểu là) ", l)
+        if m and 60 < len(l) < 700: D.append((m[1], l, g))
+rnd.shuffle(D); collect("dinh-nghia", ((j_def, x) for x in D), a.n_dinh_nghia)
+P = [dict(r) for r in ix.c.execute("SELECT * FROM art WHERE type='Thủ tục hành chính' AND length(text) BETWEEN 150 AND 1100 AND length(doc) < 160")]
+rnd.shuffle(P); collect("thu-tuc", ((j_proc, (g,)) for g in P), a.n_thu_tuc)
+P = [dict(r) for r in ix.c.execute("SELECT * FROM art WHERE type='Số liệu thống kê'")] * 3
+rnd.shuffle(P); collect("so-lieu", ((j_stat, (g,)) for g in P), a.n_so_lieu)
+
+# 3. Văn bản HiTechCloud
+rows = [dict(r) for r in ix.c.execute("SELECT * FROM art WHERE type='HiTechCloud' AND length(text) BETWEEN 250 AND 800 AND length(title) BETWEEN 12 AND 90 AND text NOT LIKE '%[%' AND text NOT LIKE '%|%'")]
 rnd.shuffle(rows)
-rows = [g for g in rows if len(g["text"]) <= 650]
-for g in rows[:a.n_title]:
-    t = g["title"][0].lower() + g["title"][1:]
-    s = rnd.choice(TPL).format(t=t, d=g["doc"]); grounded("trich-dan", s[0].upper() + s[1:], g, 1)
+for g in rows[:a.n_hitechcloud]:
+    q = f"HiTechCloud quy định thế nào về {g['title'][0].lower() + g['title'][1:]}?"
+    x = sample("hitechcloud", q, g, lambda i: f"Theo {label(g)} [{i}]:\n\n" + "\n".join("> " + t for t in g["text"].split("\n")[1:]), 1, rnd)
+    if x: out.append(x)
 
-# 4. Văn bản HiTechCloud
-rows = [dict(r) for r in ix.c.execute("SELECT * FROM art WHERE type='HiTechCloud' AND length(text) BETWEEN 250 AND 2500 AND length(title) BETWEEN 12 AND 90 AND text NOT LIKE '%[%' AND text NOT LIKE '%|%'")]
-rnd.shuffle(rows)
-rows = [g for g in rows if len(g["text"]) <= 650]
-for g in rows[:a.n_hitech]:
-    grounded("hitechcloud", f"HiTechCloud quy định thế nào về {g['title'][0].lower() + g['title'][1:]}?", g, 1)
-
-# 5. Từ chối: căn cứ cùng lĩnh vực nhưng không chứa câu trả lời, hoặc câu hỏi ngoài phạm vi
-OFF = ["Thời tiết Hà Nội cuối tuần này thế nào?", "Giá vàng hôm nay bao nhiêu?", "Đội nào sẽ vô địch bóng đá năm nay?", "Cách nấu phở bò ngon?", "Nên mua cổ phiếu nào tuần này?", "Viết giúp tôi bài thơ về mùa thu.", "Tỷ giá đô la tuần tới tăng hay giảm?", "Làm sao để giảm cân nhanh?"]
-cand = [z for z in Z[used:] if len(z[0]) > 25][:16]  # ít thôi: nhiều mẫu từ chối làm model từ chối oan
-for s, ref in cand:
-    gn, ga = ref.split(":")
-    law = [r for r in ix.search(s, 40, per_doc=2) if r["number"] != gn][-2:]
-    if len(law) < 2: continue
-    names = " và ".join(f"[{i}] quy định về {r['title'][0].lower() + r['title'][1:]}" for i, r in enumerate(law, 1))
-    add("tu-choi", ask_messages(s, law, 500), f"{REFUSE} {names}, không trực tiếp quy định vấn đề được hỏi.\n\nBạn nên tra thêm văn bản chuyên ngành hoặc hỏi luật sư trước khi quyết định.")
-for s in OFF:
+# 4. Từ chối: căn cứ cùng lĩnh vực nhưng không chứa câu trả lời, hoặc câu hỏi ngoài phạm vi. Giữ ít: nhiều mẫu từ chối làm model từ chối oan
+collect("tu-choi", ((j_refuse, (r["q"], r["ref"])) for r in QA[::-1]), a.n_tu_choi)
+OFF = ["Thời tiết Hà Nội cuối tuần này thế nào?", "Giá vàng hôm nay bao nhiêu?", "Đội nào sẽ vô địch bóng đá năm nay?", "Cách nấu phở bò ngon?", "Nên mua cổ phiếu nào tuần này?", "Viết giúp tôi bài thơ về mùa thu.", "Tỷ giá đô la tuần tới tăng hay giảm?", "Làm sao để giảm cân nhanh?",
+       "Phim nào đang chiếu rạp hay nhất?", "Dịch giúp tôi câu này sang tiếng Anh.", "Lịch thi đấu tối nay có trận nào?", "Kể một câu chuyện cười đi.", "Mua điện thoại nào tốt trong tầm giá 10 triệu?", "Hôm nay tôi nên mặc gì?"]
+for q in OFF * 2:
     law = [rnd.choice(rows), art(rnd.choice(hand)[1][0])]
-    add("tu-choi", ask_messages(s, law, 400), f"{REFUSE} Các căn cứ được cung cấp không liên quan đến câu hỏi này. Tôi chỉ hỗ trợ vấn đề pháp lý và hợp đồng.")
+    add("tu-choi", ask_messages(q, law, 400), f"{REFUSE} Các căn cứ được cung cấp không liên quan đến câu hỏi này. Tôi chỉ hỗ trợ vấn đề pháp lý và hợp đồng.")
 
 # 6. Soạn điều khoản
 KINDS = ["hợp đồng cung cấp dịch vụ cloud", "hợp đồng phát triển phần mềm", "hợp đồng thuê máy chủ", "hợp đồng mua bán thiết bị", "hợp đồng dịch vụ bảo trì", "hợp đồng tư vấn", "hợp đồng hợp tác kinh doanh"]
@@ -156,7 +249,7 @@ for b in BAD:
         add("ra-soat", plain_messages(rnd.choice(["Rà soát điều khoản sau:\n\"{s}\"", "Điều khoản này có rủi ro gì?\n\"{s}\"", "Kiểm tra giúp tôi: \"{s}\""]).format(s=s)), t)
 
 rnd.shuffle(out)
-with open(a.out, "w") as f:
+with (lzma.open if a.out.endswith(".xz") else open)(a.out, "wt", encoding="utf-8") as f:
     for r in out: f.write(json.dumps(r, ensure_ascii=False) + "\n")
 from collections import Counter
-print(len(out), Counter(r["kind"] for r in out))
+print(len(out), Counter(r["kind"] for r in out), sum(len(m["content"]) for r in out for m in r["messages"]) // 1000, "nghìn ký tự")

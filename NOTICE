@@ -1,18 +1,38 @@
 hitechcloud-models-ai-legal
 Bản quyền 2026 HiTechCloud. Mã nguồn, thư viện điều khoản, dữ liệu huấn luyện tự viết và trọng số LoRA: Apache License 2.0.
 
-Thành phần của bên thứ ba:
-- Qwen3-1.7B, © Alibaba Cloud, Apache License 2.0. Model trong thư mục models/ là bản ĐÃ SỬA ĐỔI
-  (tinh chỉnh LoRA rồi lượng tử hoá). https://huggingface.co/Qwen/Qwen3-1.7B
+Model nền
+- Qwen3-1.7B, Qwen3-4B (và Qwen3-8B, Qwen3-14B nếu bật huấn luyện trên GPU), © Alibaba Cloud, Apache License 2.0.
+  Model trong bản phát hành là bản ĐÃ SỬA ĐỔI (tinh chỉnh LoRA rồi lượng tử hoá). https://huggingface.co/Qwen
+
+Văn bản pháp luật (data/corpus, data/mo-rong)
+Văn bản quy phạm pháp luật không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ). Đây không phải bản chính thức;
+hãy đối chiếu Công báo khi áp dụng. Lấy từ:
 - th1nhng0/vietnamese-legal-documents (nguồn vbpl.vn), CC BY 4.0. Đã lọc, tách theo Điều, chuẩn hoá.
   https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents
-- tmquan/thuvienphapluat-vn-vbpl, CC BY 4.0. Chỉ lấy nguyên văn 7 văn bản luật còn thiếu ở nguồn trên.
+- tmquan/thuvienphapluat-vn-vbpl, CC BY 4.0. Chỉ lấy nguyên văn các văn bản luật còn thiếu ở nguồn trên.
   https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-vbpl
-- Công báo điện tử nước CHXHCN Việt Nam (https://congbao.chinhphu.vn): 999 văn bản năm 2025–2026, đọc từ bản PDF ký số,
-  bỏ phần đầu, chữ ký và phụ lục, tách theo Điều. Đây không phải bản chính thức; hãy đối chiếu Công báo khi áp dụng.
-- llama.cpp / llama-cpp-python (cài riêng, không kèm trong kho), MIT.
-- Zalo AI Legal Text Retrieval qua GreenNode/zalo-ai-legal-text-retrieval-vn, MIT. Chỉ dùng để đo, không kèm trong kho.
+- Công báo điện tử nước CHXHCN Việt Nam, https://congbao.chinhphu.vn: văn bản và văn bản hợp nhất, đọc từ bản PDF ký số,
+  bỏ phần đầu, chữ ký và phụ lục, tách theo Điều. Bản quét ảnh không được dùng.
 
-Văn bản quy phạm pháp luật không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ).
+Dữ liệu của cơ quan nhà nước (data/gov)
+- gov-proc: Cổng Dịch vụ công quốc gia, qua bộ tmquan/dichvucong-gov-vn, CC BY 4.0, thu thập 23/6/2026
+  (https://huggingface.co/datasets/tmquan/dichvucong-gov-vn); thủ tục thuế từ https://dichvucong.gdt.gov.vn.
+- gov-stat: Cục Thống kê, https://pxweb.nso.gov.vn.
+- gov-qa-cp: trả lời của bộ, ngành, địa phương trên Cổng Thông tin điện tử Chính phủ, https://chinhsachonline.chinhphu.vn.
+  Đã bỏ tên người hỏi. Trả lời áp dụng cho tình huống và thời điểm cụ thể, không phải văn bản quy phạm.
+- gov-admin: trang quy trình, hướng dẫn, chức năng nhiệm vụ công khai trên cổng thông tin của cơ quan nhà nước; mỗi mục ghi địa chỉ gốc.
+
+Câu hỏi (data/gov/gov-qa.jsonl.xz)
+- phuocsang/hoidap-thuvienphapluat-200k, gắn nhãn MIT trên Hugging Face, nội dung gốc từ chuyên mục hỏi đáp của thuvienphapluat.vn.
+  Kho này CHỈ dùng câu hỏi và số hiệu Điều được viện dẫn. Lời giải thích của ban biên tập không được sao chép: câu trả lời huấn luyện
+  được dựng lại từ lời văn luật. https://huggingface.co/datasets/phuocsang/hoidap-thuvienphapluat-200k
+- Zalo AI Legal Text Retrieval, qua GreenNode/zalo-ai-legal-text-retrieval-vn, MIT.
+
+Phần mềm
+- llama.cpp / llama-cpp-python, MIT. Tải và biên dịch khi cần, không kèm trong kho.
+
 data/corpus/hitechcloud-cong-bo.jsonl.xz là văn bản HiTechCloud đã công bố tại https://legal.hitechcloud.vn,
 © HiTechCloud, không thuộc phạm vi Apache 2.0.
+
+Chủ sở hữu nội dung muốn gỡ hoặc đính chính dữ liệu: mở Issue trong kho này.

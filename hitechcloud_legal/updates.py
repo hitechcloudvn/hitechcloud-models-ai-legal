@@ -45,6 +45,8 @@ def state(r):
     """Tình trạng tại ngày hôm nay: "chua" (chưa có hiệu lực), "het" (đã bị thay thế) hoặc "con"."""
     if (r.get("effective") or "") > today():
         return "chua"
+    if r.get("status") == "Hết hiệu lực toàn bộ" or "" < (r.get("expires") or "") <= today():
+        return "het"
     g = replaced(r["number"], r.get("type", ""))
     return "het" if g and g["from"] <= today() else "con"
 
@@ -55,6 +57,8 @@ def status(r):
         return f"Chưa có hiệu lực, áp dụng từ {vn(r['effective'])}"
     if s == "het":
         g = replaced(r["number"], r.get("type", ""))
+        if not g or g["from"] > today():
+            return "Hết hiệu lực toàn bộ" + (f" từ {vn(r['expires'])}" if r.get("expires") else "")
         return f"Đã bị thay thế bởi {g['by']} từ {vn(g['from'])}"
     return "Còn hiệu lực" if r.get("status") == "Chưa có hiệu lực" else r.get("status", "")
 

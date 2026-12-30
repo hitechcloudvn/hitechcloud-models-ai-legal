@@ -1,8 +1,11 @@
 build/
 private/
-adapter-*/
+/work/
+/llama/
+/adapter-*/
 __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
 *.tmp
+/models/*.gguf

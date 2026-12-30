@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Tải model GGUF (Git LFS) và cài thư viện chạy CPU.
+# Tải model GGUF từ GitHub Releases (có kiểm SHA256) và cài thư viện chạy CPU.
+#   scripts/get_model.sh [1.7b|4b]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-git lfs install --local
-git lfs pull --include "models/*.gguf"
-(cd models && sha256sum -c SHA256SUMS)
+python3 scripts/get_model.py "${1:-1.7b}"
 python3 -m pip install -r requirements.txt

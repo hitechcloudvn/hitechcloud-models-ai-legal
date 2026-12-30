@@ -1,4 +1,4 @@
-# Ollama: đặt file này cạnh file .gguf rồi chạy
+# Ollama: đặt file này cạnh file .gguf rồi chạy (bản 4B bị cắt 2 phần, phải nối lại trước, xem models/README.md)
 #   ollama create hitechcloud-legal -f Modelfile
 #   ollama run hitechcloud-legal --think=false
 # Bắt buộc có --think=false (API: "think": false): Ollama mới dùng khuôn có sẵn trong GGUF, mặc định bật suy nghĩ.
@@ -21,4 +21,4 @@ PARAMETER temperature 0
 PARAMETER repeat_penalty 1.05
 PARAMETER num_ctx 6144
 PARAMETER stop <|im_end|>
-LICENSE """Apache License 2.0. Dẫn xuất từ Qwen3-1.7B (Alibaba Cloud, Apache 2.0). https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/NOTICE"""
+LICENSE """Apache License 2.0. Dẫn xuất từ Qwen3 (Alibaba Cloud, Apache 2.0). https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/NOTICE"""

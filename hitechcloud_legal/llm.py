@@ -1,10 +1,24 @@
 """Gọi model qua llama-server (HTTP) hoặc llama-cpp-python."""
+import glob
 import json
 import os
 import urllib.request
 
 HERE = os.path.join(os.path.dirname(__file__), "..")
-MODEL = os.environ.get("HTC_LEGAL_MODEL", os.path.join(HERE, "models", "hitechcloud-legal-1.7b-Q4_K_M.gguf"))
+
+
+def model_path(want):
+    """Đường dẫn GGUF; `want` là đường dẫn, tên cỡ ("4b") hoặc trống = model lớn nhất đã tải. Model cắt phần thì nạp phần đầu."""
+    if want.endswith(".gguf"):
+        return want
+    for n in [want] if want else ["14b", "8b", "4b", "1.7b"]:
+        f = sorted(glob.glob(os.path.join(HERE, "models", f"hitechcloud-legal-{n}-Q4_K_M*.gguf")))
+        if f:
+            return f[0]
+    return os.path.join(HERE, "models", f"hitechcloud-legal-{want or '1.7b'}-Q4_K_M.gguf")
+
+
+MODEL = model_path(os.environ.get("HTC_LEGAL_MODEL", ""))
 URL = os.environ.get("HTC_LEGAL_LLM_URL", "")
 _llm = None
 OPT = {"temperature": 0.0, "repeat_penalty": 1.05}

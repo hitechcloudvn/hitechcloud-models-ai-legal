@@ -29,7 +29,8 @@ def basis(ix, refs):
 def main():
     ap = argparse.ArgumentParser(prog="hitechcloud_legal", description="Trợ lý pháp lý - hợp đồng tiếng Việt chạy trên CPU")
     s = ap.add_subparsers(dest="cmd", required=True)
-    s.add_parser("build-index", help="dựng chỉ mục từ data/corpus/*.jsonl.xz")
+    p = s.add_parser("build-index", help="dựng chỉ mục từ data/corpus/*.jsonl.xz")
+    p.add_argument("--them", nargs="+", default=[], choices=["dia-phuong", "het-hieu-luc", "co-quan"], help="thêm văn bản địa phương, văn bản đã hết hiệu lực (data/mo-rong), hoặc tài liệu hướng dẫn của cơ quan nhà nước (data/gov)")
     p = s.add_parser("ask", help="hỏi đáp có căn cứ"); p.add_argument("q"); p.add_argument("-k", type=int, default=4)
     p = s.add_parser("search", help="tra cứu điều luật, không cần model"); p.add_argument("q"); p.add_argument("-k", type=int, default=5); p.add_argument("--full", action="store_true")
     p = s.add_parser("draft", help="lấy/soạn điều khoản mẫu"); p.add_argument("q", nargs="?"); p.add_argument("--model", action="store_true", help="dùng model sinh thay vì thư viện")
@@ -40,8 +41,13 @@ def main():
 
     if a.cmd == "build-index":
         src = sorted(glob.glob(os.path.join(ROOT, "data", "corpus", "*.jsonl.xz")))
+        src += [p for p in (os.path.join(ROOT, "data", "gov", f) for f in ("gov-proc.jsonl.xz", "gov-stat.jsonl.xz")) if os.path.exists(p)]
+        for t in a.them:
+            if t == "co-quan":
+                src.append(os.path.join(ROOT, "data", "gov", "gov-admin.jsonl.xz")); continue
+            src += sorted(glob.glob(os.path.join(ROOT, "data", "mo-rong", t + "*.jsonl.xz")))
         os.makedirs(os.path.dirname(DB), exist_ok=True)
-        print("đang dựng chỉ mục, khoảng 1-2 phút...")
+        print("đang dựng chỉ mục, khoảng 3-6 phút...")
         print(index.build(src, DB), "điều/mục ->", os.path.normpath(DB))
         return
     if a.cmd == "ingest":
