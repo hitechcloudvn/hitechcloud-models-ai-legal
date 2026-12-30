@@ -1,6 +1,7 @@
 """Khuôn lời nhắc dùng CHUNG cho huấn luyện và chạy thật. Đổi ở đây thì phải train lại."""
 import re
 
+from . import updates
 from .text import query_terms, index_text
 
 SYSTEM = ("Bạn là HiTechCloud Legal, trợ lý pháp lý và hợp đồng tiếng Việt. Khi có CĂN CỨ, chỉ trả lời theo căn cứ, "
@@ -59,6 +60,8 @@ def context(rows, question, limit=900):
     out = []
     for i, r in enumerate(rows, 1):
         warn = " — có phần đã hết hiệu lực" if r.get("status") == "Hết hiệu lực một phần" else ""
+        if r.get("number") and updates.state(r) != "con":
+            warn = " — " + updates.status(r)[0].lower() + updates.status(r)[1:]
         out.append(f"[{i}] {label(r)}{warn}\n{focus(r['text'], question, limit)}")
     return "\n\n".join(out)
 

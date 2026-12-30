@@ -22,8 +22,8 @@ def read(p):
 def basis(ix, refs):
     for b in refs:
         n, a = b.split(":")
-        r = ix.c.execute("SELECT doc,title,status FROM art WHERE number=? AND article=?", (n, a)).fetchone() if ix else None
-        yield f"Điều {a} {r['doc']} ({n}) — {r['title']} [{r['status']}]" if r else f"Điều {a}, {n}"
+        r = ix.c.execute("SELECT * FROM art WHERE number=? AND article=?", (n, a)).fetchone() if ix else None
+        yield f"Điều {a} {r['doc']} ({n}) — {r['title']} [{updates.status(dict(r))}]" if r else f"Điều {a}, {n}"
 
 
 def main():

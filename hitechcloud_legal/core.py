@@ -8,7 +8,7 @@ DISCLAIMER = "Thông tin tham khảo, không thay thế ý kiến luật sư. H�
 
 
 def sources(rows):
-    return [{"n": i, "label": label(r), "title": r["title"], "status": r["status"], "effective": r.get("effective", ""),
+    return [{"n": i, "label": label(r), "title": r["title"], "status": updates.status(r), "effective": r.get("effective", ""),
              "url": r.get("url", ""), "updates": updates.notes(r["number"], r["article"])} for i, r in enumerate(rows, 1)]
 
 

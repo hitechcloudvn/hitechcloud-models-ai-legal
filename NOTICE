@@ -8,6 +8,8 @@ Thành phần của bên thứ ba:
   https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents
 - tmquan/thuvienphapluat-vn-vbpl, CC BY 4.0. Chỉ lấy nguyên văn 7 văn bản luật còn thiếu ở nguồn trên.
   https://huggingface.co/datasets/tmquan/thuvienphapluat-vn-vbpl
+- Công báo điện tử nước CHXHCN Việt Nam (https://congbao.chinhphu.vn): 999 văn bản năm 2025–2026, đọc từ bản PDF ký số,
+  bỏ phần đầu, chữ ký và phụ lục, tách theo Điều. Đây không phải bản chính thức; hãy đối chiếu Công báo khi áp dụng.
 - llama.cpp / llama-cpp-python (cài riêng, không kèm trong kho), MIT.
 - Zalo AI Legal Text Retrieval qua GreenNode/zalo-ai-legal-text-retrieval-vn, MIT. Chỉ dùng để đo, không kèm trong kho.
 

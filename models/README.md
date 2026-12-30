@@ -42,7 +42,7 @@ Model ngôn ngữ tiếng Việt cho pháp luật, hợp đồng và điều kho
 
 ## Cách dùng
 
-**Khuyên dùng:** bộ công cụ trong [kho này](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal), vì có tra cứu 88.143 điều luật và kiểm tra trích dẫn.
+**Khuyên dùng:** bộ công cụ trong [kho này](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal), vì có tra cứu 10.400 văn bản pháp luật và kiểm tra trích dẫn.
 
 **Ollama** (chỉ có model, không tra cứu luật):
 
