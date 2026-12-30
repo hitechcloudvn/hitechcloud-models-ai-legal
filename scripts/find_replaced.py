@@ -11,7 +11,7 @@ from collections import Counter
 NUM = r"\d+(?:/\d{4})?/(?:[A-ZĐ][A-ZĐ0-9]*)(?:-[A-ZĐ0-9]+)*"
 REF = re.compile(rf"(Bộ luật|Luật|Pháp lệnh|Nghị định|Nghị quyết|Thông tư liên tịch|Thông tư|Quyết định)\b(?:(?!Bộ luật|Luật|Pháp lệnh|Nghị định|Nghị quyết|Thông tư|Quyết định)[^;“”])*?\bsố\s+({NUM})")
 # phần chữ đứng ngay trước tên văn bản phải trống hoặc chỉ là câu dẫn, nếu không thì đó là bãi bỏ một phần hay chỉ nhắc tới
-LEAD = re.compile(r"^\s*(?:(?:\d+(?:\.\d+)*[.)]|[a-zđ]{1,2}\)|-)\s*)*(?:(?:và|các|những|Các|toàn bộ|văn bản|Kể từ ngày [^,]*,)\s*)*(?:Luật\s+)?$")  # "Luật Luật sư"
+LEAD = re.compile(r"^\s*(?:(?:\d[\d.]*[.)]|[a-zđ]{1,2}\)|-)\s+)*(?:(?:và|các|những|Các|toàn bộ|văn bản|Kể từ ngày [^,]*,)\s*)*(?:Luật\s+)?$")  # "Luật Luật sư"
 RANK = {"Bộ luật": 5, "Luật": 5, "Nghị quyết": 4, "Pháp lệnh": 4, "Nghị định": 3, "Quyết định": 2, "Thông tư liên tịch": 1, "Thông tư": 1}
 DAY = re.compile(r"(?:kể )?từ ngày (\d{1,2})(?: tháng |/)(\d{1,2})(?: năm |/)(\d{4})")
 
