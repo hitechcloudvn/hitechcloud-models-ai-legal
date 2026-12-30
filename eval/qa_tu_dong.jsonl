@@ -1,0 +1,80 @@
+{"q": "Cơ quan thành lập Đoàn Điều tra tai nạn lao động sẽ giải quyết khiếu nại liên quan đến điều tra tai nạn lao động trong thời hạn bao lâu?", "gold": ["39/2016/NĐ-CP:17"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Thời hạn và mức lãi suất hỗ trợ với khoản vay của doanh nghiệp, hợp tác xã, hộ kinh doanh là bao nhiêu?", "gold": ["31/2022/NĐ-CP:5"], "must": ["0?2(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Nhà thầu phải hoàn trả số tiền bị thu hồi trong bao nhiêu ngày kể từ ngày quyết định thu hồi tiền thưởng hợp đồng đối với gói thầu xây lắp có hiệu lực?", "gold": ["15/2023/NĐ-CP:10"], "must": ["0?30(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Thời hạn cấp giấy chứng nhận đăng ký hợp tác xã là bao lâu?", "gold": ["17/2023/QH15:42"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Trong thời hạn bao lâu sẽ tiếp nhận và xử lý hồ sơ đăng ký chứng nhận an toàn dịch bệnh?", "gold": ["24/2022/TT-BNNPTNT:27"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Thời hạn của giấy khám sức khỏe và Giấy chứng nhận ATTP trong bao lâu?", "gold": ["38/2018/TT-BNNPTNT:17"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hạn để cơ quan có thẩm quyền thẩm định hồ sơ đăng ký hợp đồng theo mẫu, điều kiện giao dịch chung là bao lâu?", "gold": ["55/2024/NĐ-CP:10"], "must": ["0?30(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Cấp phiếu lý lịch tư pháp chạy Xanh SM phí bao nhiêu?", "gold": ["244/2016/TT-BTC:4"], "must": ["0?5\\.000(?:\\s*\\([^)]*\\))?\\s*đồng"]}
+{"q": "Trong thời hạn bao lâu kể từ lúc mất hộ chiếu phổ thông thì người mất phải liên hệ với Cơ quan Quản lý xuất nhập cảnh?", "gold": ["49/2019/QH14:28"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Cố ý tung tin có bom gây ảnh hưởng đến hoạt động hàng không dân dụng có thể bị cấm vận chuyển bằng đường hàng không bao nhiêu tháng?", "gold": ["92/2015/NĐ-CP:18"], "must": ["0?12(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Giấy chứng nhận xuất xứ hàng hóa được cấp lại có hiệu lực trong thời hạn bao lâu?", "gold": ["31/2018/NĐ-CP:18"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Trung tâm trọng tài phải lưu trữ hồ sơ trọng tài trong thời gian bao lâu?", "gold": ["54/2010/QH12:64"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Mẫu Tờ khai đề nghị cấp hộ chiếu phổ thông ở trong nước dành cho người 15 tuổi là mẫu nào?", "gold": ["31/2023/TT-BCA:4"], "must": ["0?14(?:\\s*\\([^)]*\\))?\\s*tuổi"]}
+{"q": "Thời gian đi công tác có tính vào thời gian tính hưởng phụ cấp thâm niên nhà giáo không?", "gold": ["77/2021/NĐ-CP:3"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Mỗi tháng làm việc thì thuyền viên đi biển được bao nhiêu ngày nghỉ hằng năm?", "gold": ["121/2014/NĐ-CP:7"], "must": ["0?2,5(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Người cao tuổi không có đơn miễn tạm ứng án phí thì tòa án có được quyền yêu cầu họ đóng tạm ứng án phí hay không?", "gold": ["39/2009/QH12:2"], "must": ["0?60(?:\\s*\\([^)]*\\))?\\s*tuổi"]}
+{"q": "Quỹ đầu tư khởi nghiệp sáng tạo có được giải thể khi chưa hết thời hạn hoạt động không?", "gold": ["38/2018/NĐ-CP:14"], "must": ["0?2(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Mức chi hoa hồng đại lý cho các đại lý xổ số của công ty TNHH MTV xổ số kiến thiết tối đa bao nhiêu?", "gold": ["138/2017/TT-BTC:3"], "must": ["0?15(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Phiếu xuất kho không lưu trong tập tài liệu kế toán của bộ phận kế toán phải lưu trữ bao nhiêu năm?", "gold": ["174/2016/NĐ-CP:12"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hạn công nhận chữ ký điện tử, chứng thư chữ ký điện tử nước ngoài tại Việt Nam trong bao lâu?", "gold": ["06/2024/TT-BTTTT:8"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hiệu xử phạt vi phạm hành chính đối với vi phạm điều kiện về hoạt động dịch vụ trong lĩnh vực đất đai là bao lâu?", "gold": ["123/2024/NĐ-CP:3"], "must": ["0?2(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Kể từ ngày nộp hồ sơ, sau bao lâu được cấp phép kết nối các tuyến đường sắt?", "gold": ["26/2018/TT-BGTVT:9"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Người nộp thuế phải thông báo về việc thực hiện hợp đồng dịch vụ với đại lý thuế chậm nhất mấy ngày?", "gold": ["10/2021/TT-BTC:25"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Thời hạn thanh lý hợp đồng nhiệm vụ bảo vệ môi trường ngành Công thương sử dụng nguồn kinh phí sự nghiệp môi trường là bao lâu?", "gold": ["24/2023/TT-BCT:11"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Thời hạn của Giấy thông hành nhập xuất cảnh sang Trung Quốc là bao lâu?", "gold": ["43/2011/TT-BCA:3"], "must": ["0?12(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Giấy phép hành nghề khám chữa bệnh đối với chức danh bác sĩ có thời hạn sử dụng bao nhiêu năm?", "gold": ["15/2023/QH15:27"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Bộ Công thương đảm bảo nâng cấp dịch vụ công trực tuyến từ mức độ nào?", "gold": ["05/2016/TT-BCT:3"], "must": ["0?100(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Thời hiệu xử phạt vi phạm hành chính đối với doanh nghiệp không xây dựng và ban hành Quy chế quản lý nội bộ trong Điểm kinh doanh casino là bao lâu?", "gold": ["137/2021/NĐ-CP:6"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hiệu xử phạt vi phạm hành chính về trật tự, an toàn giao thông là bao lâu?", "gold": ["168/2024/NĐ-CP:4"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Chồng cũ được lưu cư trong thời hạn bao lâu sau khi ly hôn?", "gold": ["52/2014/QH13:63"], "must": ["0?6(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Thời gian thông báo kết quả xét nghiệm HIV dương tính là bao lâu?", "gold": ["04/2023/TT-BYT:3"], "must": ["0?72(?:\\s*\\([^)]*\\))?\\s*giờ"]}
+{"q": "Cách làm căn cước cho trẻ dưới 6 tuổi online chi tiết?", "gold": ["26/2023/QH15:19"], "must": ["0?14(?:\\s*\\([^)]*\\))?\\s*tuổi"]}
+{"q": "Thời gian của khóa học bồi dưỡng kế toán trưởng là bao lâu?", "gold": ["199/2011/TT-BTC:3"], "must": ["0?6(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Thời hạn giấy phép hoạt động cung ứng dịch vụ cổng thanh toán điện tử là bao nhiêu năm?", "gold": ["101/2012/NĐ-CP:16"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hiệu xử phạt trường cao đẳng tuyển sinh sai đối tượng học trình độ cao đẳng là bao lâu?", "gold": ["88/2022/NĐ-CP:5"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Báo cáo Kết quả công tác Ngành Y tế năm phải được gửi đến cơ quan có thẩm quyền chậm nhất vào thời gian nào?", "gold": ["38/2019/TT-BYT:3"], "must": ["0?6(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Thời hạn bao nhiêu ngày thì cơ quan có thẩm quyền xem xét và cấp Giấy chứng nhận đủ điều kiện về an ninh, trật tự?", "gold": ["66/2017/NĐ-CP:9"], "must": ["0?20(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Thời hạn giải quyết khiếu nại lần hai đối với quyết định hành chính của Chủ tịch Ủy ban nhân dân cấp tỉnh là bao lâu?", "gold": ["02/2011/QH13:36"], "must": ["0?7(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Thời hạn cho vay tối đa của Quỹ Hỗ trợ nông dân là bao lâu?", "gold": ["37/2023/NĐ-CP:15"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Nhà xuất khẩu đề nghị cấp CO form E phải lưu trữ chứng từ đề nghị cấp CO form E trong thời gian bao lâu?", "gold": ["12/2019/TT-BCT:29"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Cơ sở kinh doanh khí phải lưu giữ đầy đủ hồ sơ huấn luyện kỹ thuật an toàn trong hoạt động kinh doanh khí trong bao lâu?", "gold": ["53/2018/TT-BCT:6"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Nhiệm kỳ của Hội thẩm nhân dân là bao lâu?", "gold": ["62/2014/QH13:87"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hạn khiếu nại trong thực hiện đặc xá là bao lâu theo quy định?", "gold": ["30/2018/QH14:36"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Mã số tân trang có thời hạn hiệu lực là bao nhiêu năm?", "gold": ["77/2023/NĐ-CP:6"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Mức thu phí khai thác và sử dụng tài liệu đất đai từ Hệ thống thông tin quốc gia về đất đai là bao nhiêu?", "gold": ["56/2024/TT-BTC:4"], "must": ["0?60(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Phải gửi thông báo việc chuyển lợi nhuận ra nước ngoài trước khi thực hiện bao nhiêu ngày?", "gold": ["186/2010/TT-BTC:5"], "must": ["0?7(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Để được bổ nhiệm Giám đốc Quỹ đầu tư phát triển địa phương cần có kinh nghiệm ít nhất bao nhiêu năm trong lĩnh vực nào?", "gold": ["147/2020/NĐ-CP:12"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Mức tiền nộp để bảo đảm thi hành án phạt tiền do cơ quan nào có thẩm quyền quyết định?", "gold": ["115/2017/NĐ-CP:4"], "must": ["0?50(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Nhiệm kỳ của thành viên Ủy ban Cạnh tranh Quốc gia là bao nhiêu năm?", "gold": ["23/2018/QH14:48"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Binh sĩ tại ngũ xuất ngũ trước thời hạn vì gia đình bị thiệt hại nặng về người và tài sản do lũ lụt thì cần chuẩn bị hồ sơ như thế nào?", "gold": ["279/2017/TT-BQP:5"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Giấy phép thành lập Hiệp hội Doanh nghiệp nước ngoài tại Việt Nam có giá trị hoạt động trong bao lâu?", "gold": ["08/1998/NĐ-CP:6"], "must": ["0?30(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Thời gian xét tặng, công bố và tổ chức trao tặng danh hiệu Nghệ sĩ ưu tú là bao lâu?", "gold": ["06/2022/QH15:66"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Tổ chức tín dụng cung ứng dịch vụ tư vấn ban hành hoặc sửa đổi quy định nội bộ phải nộp cho Ngân hàng Nhà nước trong thời hạn bao nhiêu ngày?", "gold": ["38/2024/TT-NHNN:6"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Mức trích nộp phí công đoàn của doanh nghiệp là bao nhiêu phần trăm?", "gold": ["191/2013/NĐ-CP:5"], "must": ["0?2(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Giáo viên nghỉ thai sản theo chế độ của bảo hiểm xã hội có được tính vào thời gian hưởng phụ cấp thu hút hay không?", "gold": ["76/2019/NĐ-CP:13"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Số ngày để người tiêu dùng cân nhắc việc thực hiện hợp đồng bán hàng tận cửa là mấy ngày?", "gold": ["19/2023/QH15:44"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Thời gian lưu giữ chất thải nguy hại không lây nhiễm trong cơ sở y tế là bao lâu?", "gold": ["20/2021/TT-BYT:8"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thu thập thông tin thị trường lao động đối với người lao động từ bao nhiêu tuổi? Thu thập những thông tin gì của người lao động?", "gold": ["01/2022/TT-BLĐTBXH:6"], "must": ["0?15(?:\\s*\\([^)]*\\))?\\s*tuổi"]}
+{"q": "Chủ sản phẩm phải hoàn thành việc xử lý sản phẩm sau thu hồi theo quyết định thu hồi sản phẩm bắt buộc của cơ quan trong thời hạn tối đa bao nhiêu tháng?", "gold": ["23/2018/TT-BYT:8"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Thời gian thực hiện nhiệm vụ khoa học và công nghệ thuộc Chương trình phát triển tài sản trí tuệ đến năm 2030 tối đa là bao nhiêu tháng?", "gold": ["03/2021/TT-BKHCN:5"], "must": ["0?36(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Biện pháp tự vệ thương mại có thể áp dụng tối đa trong bao lâu?", "gold": ["05/2017/QH14:95"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Chu kỳ kiểm định chất lượng cơ sở giáo dục đại học là bao lâu?", "gold": ["12/2017/TT-BGDĐT:29"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hạn Cơ quan Tài chính cấp mã số đơn vị quan hệ có với ngân sách điện tử là bao lâu?", "gold": ["185/2015/TT-BTC:10"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Chứng chỉ nghiệp vụ chuyên môn về đấu thầu được cấp lần đầu có hiệu lực bao lâu?", "gold": ["02/2024/TT-BKHĐT:8"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Người nhập cảnh vào Việt Nam mỗi lần nhập cảnh phải cách nhau ít nhất bao nhiêu ngày?", "gold": ["47/2014/QH13:20"], "must": ["0?6(?:\\s*\\([^)]*\\))?\\s*tháng"]}
+{"q": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại do xây dựng nhà cao tầng dẫn đến gây nứt nhà của các hộ dân tại chung cư lân cận là bao lâu?", "gold": ["91/2015/QH13:588"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hạn cấp lại giấy chứng nhận dược liệu đạt GACP bị hỏng trong bao lâu?", "gold": ["19/2019/TT-BYT:17"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Thời hạn còn lại của giấy tờ có giá được chiết khấu tại Ngân hàng Nhà nước là bao nhiêu ngày?", "gold": ["01/2012/TT-NHNN:6"], "must": ["0?91(?:\\s*\\([^)]*\\))?\\s*ngày"]}
+{"q": "Thời hạn thẩm định tiêu chuẩn kỹ năng nghề quốc gia bao lâu?", "gold": ["56/2015/TT-BLĐTBXH:15"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Mức phí bảo lãnh chính phủ đối với trái phiếu của ngân hàng chính sách là bao nhiêu?", "gold": ["91/2018/NĐ-CP:51"], "must": ["0?0,25(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Chủ tịch Hội đồng thành viên Quỹ Phát triển doanh nghiệp nhỏ và vừa có nhiệm kỳ làm việc bao nhiêu năm?", "gold": ["39/2019/NĐ-CP:7"], "must": ["0?5(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Thời hạn thông báo kết quả kiểm nghiệm chính thức phát hiện dư lượng vượt mức giới hạn tối đa cho phép trong sản phẩm động vật thủy sản là bao nhiêu ngày?", "gold": ["31/2015/TT-BNNPTNT:10"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Doanh nghiệp kinh doanh dịch vụ lữ hành quốc tế đối với khách du lịch ra nước ngoài phải chịu mức ký quỹ bao nhiêu?", "gold": ["168/2017/NĐ-CP:14"], "must": ["0?100\\.000\\.000(?:\\s*\\([^)]*\\))?\\s*đồng"]}
+{"q": "Mức cho vay của ngân hàng thương mại đối với tổ hợp tác vay vốn đầu tư ra nước ngoài là bao nhiêu?", "gold": ["36/2018/TT-NHNN:7"], "must": ["0?70(?:\\s*\\([^)]*\\))?\\s*(?:%|phần trăm)"]}
+{"q": "Thời hạn cập nhật dữ liệu vào Hệ thống Danh mục điện tử dùng chung trong lĩnh vực Tài chính là bao nhiêu ngày?", "gold": ["18/2017/TT-BTC:9"], "must": ["0?1(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Hạn mức cấp tín dụng qua thẻ tín dụng đối với người thẩm định, xét duyệt cấp tín dụng là bao nhiêu?", "gold": ["18/2024/TT-NHNN:14"], "must": ["0?500(?:\\s*\\([^)]*\\))?\\s*triệu đồng"]}
+{"q": "Số tiền được xét duyệt cho thuê tài chính bằng phương tiện điện tử là bao nhiêu?", "gold": ["26/2024/TT-NHNN:25"], "must": ["0?500\\.000\\.000(?:\\s*\\([^)]*\\))?\\s*đồng"]}
+{"q": "Thời gian thực hiện thủ tục cấp giấy chứng nhận đủ điều kiện kinh doanh khai thác cảng biển hiện nay là bao lâu?", "gold": ["37/2017/NĐ-CP:10"], "must": ["0?10(?:\\s*\\([^)]*\\))?\\s*ngày làm việc"]}
+{"q": "Nhà xuất khẩu tự chứng nhận xuất xứ hàng hóa phải lưu trữ chứng từ chứng nhận trong bao lâu?", "gold": ["02/2021/TT-BCT:31"], "must": ["0?3(?:\\s*\\([^)]*\\))?\\s*năm"]}
+{"q": "Việc báo cáo của các cơ quan nhà nước khi phân phối nguồn đóng góp tự nguyện được thực hiện trong thời gian nào?", "gold": ["93/2021/NĐ-CP:13"], "must": ["0?30(?:\\s*\\([^)]*\\))?\\s*ngày"]}
