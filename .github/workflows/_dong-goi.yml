@@ -45,7 +45,7 @@ jobs:
           mkdir -p ra && XOA_NEN=1 scripts/export_gguf.sh "$PWD/llama" nen adapter ra "$TEN"
       - run: python -m hitechcloud_legal build-index
       - name: Chấm điểm
-        env: { GH_TOKEN: "${{ github.token }}", NGUON: "${{ inputs.nguon }}" }
+        env: { GH_TOKEN: "${{ github.token }}", NGUON: "${{ inputs.nguon }}", ADAPTER: adapter }
         run: |
           F=$(ls ra/$TEN-Q4_K_M*.gguf | head -1)
           # -march=native: máy chạy lại bộ đệm có thể khác CPU, nên thử chạy trước rồi mới tin
@@ -57,6 +57,10 @@ jobs:
           if [ "$NGUON" = moi ]; then mkdir -p cu && python scripts/ci.py tai "ket-qua-$TEN.json" cu && CU="cu/ket-qua-$TEN.json" || true; else CU=""; fi
           # shellcheck disable=SC2086
           python scripts/ci.py cham "${{ matrix.m.ten }}" "ra/ket-qua-$TEN.json" $CU
+      - name: Giữ kết quả chấm để xem lại, kể cả khi không đạt
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with: { name: "cham-${{ matrix.m.ten }}", path: "ra/ket-qua-*.json", retention-days: 14, if-no-files-found: ignore }
       - name: Gom tệp phát hành
         run: |
           cp LICENSE NOTICE LICENSES/Apache-2.0.txt adapter/ && tar czf "ra/$TEN-adapter.tar.gz" -C adapter .

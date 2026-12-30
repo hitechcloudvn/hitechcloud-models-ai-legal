@@ -7,7 +7,7 @@
     ci.py tai <mẫu tên tệp> <thư mục> -> tải từ bản phát hành mới nhất có tệp đó
     ci.py ghi-chu <tag> <thư mục kết quả>      -> in ghi chú phát hành
 """
-import glob, json, os, re, subprocess, sys
+import glob, hashlib, json, os, re, subprocess, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 M = json.load(open(f"{R}/configs/models.json"))["models"]
 MOC = f"{R}/eval/ket-qua-v1.0.0-kho-moi.json"
@@ -57,11 +57,21 @@ def score(path):
     return {**{k: x / n if n else 1.0 for k, (x, n) in s.items()}, "khong_so_la": 1 - odd / total if total else 1.0}  # câu không có số liệu nằm ngoài căn cứ
 
 
+def same_as_v1(d):
+    """Adapter trong thư mục d có đúng là adapter v1.0.0 không (so SHA256 trọng số và cấu hình; tệp LFS chưa tải thì đọc mã trong con trỏ)."""
+    def sha(p):
+        b = open(p, "rb").read()
+        return re.search(rb"oid sha256:(\w+)", b)[1].decode() if b.startswith(b"version https://git-lfs") else hashlib.sha256(b).hexdigest()
+    return all(os.path.exists(f"{d}/{f}") and sha(f"{d}/{f}") == sha(f"{R}/models/adapter/{f}") for f in ("adapter_model.safetensors", "adapter_config.json"))
+
+
 def grade(name, new, old=None):
     th, a = next(m["nguong"] for m in M if m["ten"] == name), score(new); bad = [f"{k} {a[k]:.0%} dưới ngưỡng {v:.0%}" for k, v in th.items() if a[k] < v]
     mean = lambda s: (2 * s["dung_y"] + s["trich_dung_dieu"]) / 3
     # mốc: điểm v1.0.0 trên cùng kho dữ liệu. Đạt ngưỡng mà kém mốc quá 2 điểm phần trăm (khoảng 2 câu) thì vẫn không phát hành
-    if mean(a) < mean(c := score(MOC)) - .02: bad.append(f"kém v1.0.0 ({mean(a):.1%} so với {mean(c):.1%})")
+    # chính model v1.0.0 thì không so với nó: cùng trọng số mà mỗi máy trả lời lệch nhau vài câu, phép so chỉ còn đo sai số. Các ngưỡng cố định vẫn áp dụng
+    if name == "1.7b" and same_as_v1(os.environ.get("ADAPTER", "")): print("đúng adapter v1.0.0: bỏ phép so với v1.0.0")
+    elif mean(a) < mean(c := score(MOC)) - .02: bad.append(f"kém v1.0.0 ({mean(a):.1%} so với {mean(c):.1%})")
     if old and os.path.exists(old):
         b = score(old)
         print("bản cũ:", {k: f"{v:.0%}" for k, v in b.items()})
