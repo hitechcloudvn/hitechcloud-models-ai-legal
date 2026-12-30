@@ -1,0 +1,12 @@
+{
+ "base": "Qwen/Qwen3-1.7B",
+ "samples": 420,
+ "steps": 147,
+ "tokens": 234634,
+ "minutes": 32.6,
+ "val_loss": 0.7981,
+ "final_train_loss": 0.752,
+ "r": 16,
+ "lr": 0.00015,
+ "first_layer": 8
+}
