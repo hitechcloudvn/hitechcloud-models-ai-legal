@@ -135,3 +135,70 @@ def test_amendment_text_joins_sources(monkeypatch):
     monkeypatch.setenv("HTC_LEGAL_TODAY", "2027-03-01")
     rows = ix.with_amendments(q, ix.search(q, 4))
     assert len(rows) == 4 and any(r["number"] == "52/2026/QH16" and "Ngày Văn hóa Việt Nam" in r["text"] for r in rows)
+
+
+def _scripts():
+    sys.path.insert(0, os.path.join(R, "scripts"))
+
+
+def test_consolidated_text_replaces_only_changed_articles():
+    _scripts(); from collections import Counter; import merge_corpus as m
+    B = dict(doc_id="1", number="1/2020/QH14", type="Luật", doc="Luật A", issued="2020-01-01", effective="2020-07-01", status="Còn hiệu lực")
+    t = lambda a, x: dict(B, article=a, title="T", text=f"Điều {a}. T\n{x}")
+    V = dict(B, number="9/VBHN-VPQH", type="Văn bản hợp nhất", issued="2025-01-01", base="1/2020/QH14", base_type="Luật", url="u")
+    v = lambda a, x: dict(V, article=a, title="T", text=f"Điều {a}. T\n{x}")
+    base = [t("1", "một hai ba bốn năm sáu"), t("2", "phạt tám phần trăm giá trị phần nghĩa vụ"), t("3", "giữ nguyên điều này không đổi gì")]
+    docs = {("1/2020/QH14", "Luật"): list(base)}
+    m.consolidate(docs, {"z": [v("1", "một hai ba bốn năm sáu"), v("2", "phạt mười hai phần trăm giá trị phần nghĩa vụ"), v("2a", "điều mới"), v("3", "giữ nguyên điều này không đổi gì")]}, Counter())
+    got = docs["1/2020/QH14", "Luật"]
+    assert [(r["number"], r["article"], bool(r.get("hop_nhat"))) for r in got] == [("1/2020/QH14", a, h) for a, h in (("1", False), ("2", True), ("2a", True), ("3", False))]
+    assert "mười hai" in got[1]["text"]
+    docs = {("1/2020/QH14", "Luật"): list(base)}  # bản hợp nhất không khớp thì không được đụng vào văn bản gốc
+    m.consolidate(docs, {"z": [v("1", "nội dung khác hẳn hoàn toàn"), v("2", "của một văn bản nào đó"), v("3", "nhận nhầm số hiệu")]}, Counter())
+    assert docs["1/2020/QH14", "Luật"] == base
+
+
+def test_cited_article_resolution(monkeypatch):
+    _scripts(); import build_qa as b
+    monkeypatch.setattr(b, "NAME", {"luật đất đai": {("2013", "45/2013/QH13"), ("2024", "31/2024/QH15")}, "luật bảo hiểm xã hội": {("2024", "41/2024/QH15")}})
+    assert b.resolve(" Luật Đất đai năm 2024 quy định") == ["31/2024/QH15"] and b.resolve(" Luật Đất đai 2013") == ["45/2013/QH13"]
+    assert b.resolve(" Nghị định số 145/2020/NĐ-CP quy định") == ["145/2020/NĐ-CP"] and b.resolve(" Luật BHXH 2024, người lao động") == ["41/2024/QH15"]
+    assert b.anonymous("Căn cứ nêu trên thì trường hợp bà Thanh Trà phản ánh, ông Nguyễn Văn An.") == "Căn cứ nêu trên thì trường hợp bà phản ánh, ông."
+
+
+def test_sectors():
+    _scripts(); import merge_corpus as m
+    assert "GOV-EDU" in m.sectors("Thông tư: quy định về học phí") and "GOV-GEO" in m.sectors("Nghị quyết: về việc sắp xếp các đơn vị hành chính cấp xã")
+    assert m.sectors("Thông tư: đánh giá kết quả") == ["GOV-LAW"]
+
+
+def test_release_gate(tmp_path):
+    import subprocess
+    def res(name, y, c):
+        p = tmp_path / name; p.write_text(json.dumps({"tong_hop": {"a": {"dung_y": f"{y}/100", "trich_dung_dieu": f"{c}/100", "tu_choi_dung": "5/6"}}})); return str(p)
+    run = lambda *a: subprocess.run([sys.executable, f"{R}/scripts/ci.py", "cham", "1.7b", *a], capture_output=True).returncode
+    assert run(res("a", 90, 90)) == 0 and run(res("b", 10, 90)) == 1
+    assert run(res("a", 90, 90), res("c", 80, 90)) == 0 and run(res("a", 90, 90), res("d", 95, 90)) == 1
+
+
+def test_models_config():
+    M = json.load(open(f"{R}/configs/models.json"))["models"]
+    assert len({m["ten"] for m in M}) == len(M) and all(len(m["ban"]) == 40 and set(m["nguong"]) == {"dung_y", "trich_dung_dieu"} for m in M)
+
+
+def test_model_download_choice(monkeypatch, tmp_path):
+    _scripts(); import get_model as g
+    from hitechcloud_legal import llm
+    a = lambda *n: [{"name": x, "browser_download_url": "u/" + x} for x in n]
+    R_ = [{"tag_name": "v3", "draft": False, "assets": []}, {"tag_name": "v2", "draft": False, "assets": a("hitechcloud-legal-4b-Q4_K_M-00002-of-00002.gguf", "hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf", "SHA256SUMS")},
+          {"tag_name": "v1", "draft": False, "assets": a("hitechcloud-legal-1.7b-Q4_K_M.gguf", "SHA256SUMS")}]
+    assert g.pick(R_, "4b")[0] == "v2" and len(g.pick(R_, "4b")[1]) == 2 and g.pick(R_, "1.7b")[0] == "v1"
+    monkeypatch.setattr(llm, "HERE", str(tmp_path)); (tmp_path / "models").mkdir()
+    for n in ("1.7b-Q4_K_M", "4b-Q4_K_M-00001-of-00002", "4b-Q4_K_M-00002-of-00002"): (tmp_path / "models" / f"hitechcloud-legal-{n}.gguf").touch()
+    assert llm.model_path("").endswith("4b-Q4_K_M-00001-of-00002.gguf") and llm.model_path("1.7b").endswith("1.7b-Q4_K_M.gguf") and llm.model_path("/x/y.gguf") == "/x/y.gguf"
+
+
+def test_tidy_masks_and_normalizes():
+    _scripts(); import merge_corpus as m
+    assert m.tidy("Liên hệ:\nabc@gmail.com, 0912345678") == "Liên hệ:\n[EMAIL], [SỐ ĐIỆN THOẠI]"
+    assert m.tidy("ệ") == "ệ" and m.tidy("mã 1.0912345678 và 01/0912345678") == "mã 1.0912345678 và 01/0912345678"

@@ -1,0 +1,61 @@
+name: Đóng gói và chấm điểm (dùng lại)
+on:
+  workflow_call:
+    inputs:
+      matrix: { type: string, required: true }
+      nguon: { type: string, required: true, description: "kho = adapter trong kho; moi = adapter vừa train" }
+permissions:
+  contents: read
+jobs:
+  dong-goi:
+    name: ${{ matrix.m.ten }}
+    runs-on: ${{ matrix.m.may }}
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(inputs.matrix) }}
+    env:
+      TEN: hitechcloud-legal-${{ matrix.m.ten }}
+    steps:
+      - name: Dọn chỗ trống
+        if: runner.environment == 'github-hosted'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Lấy adapter trong kho
+        if: inputs.nguon == 'kho'
+        run: |
+          git lfs install --local
+          git lfs pull --include "models/adapter-${{ matrix.m.ten }}/*"
+          cp -r "models/adapter-${{ matrix.m.ten }}" adapter
+      - name: Lấy adapter vừa train
+        if: inputs.nguon == 'moi'
+        uses: actions/download-artifact@v4
+        with: { name: "adapter-${{ matrix.m.ten }}", path: adapter }
+      - run: |
+          ${{ matrix.m.gpu && 'true' || 'pip install torch --index-url https://download.pytorch.org/whl/cpu' }}
+          pip install -r requirements-train.txt cmake
+      - uses: actions/cache@v4
+        with: { path: llama, key: "llama-0.3.38-${{ runner.os }}-${{ hashFiles('scripts/get_llama_cpp.sh') }}" }
+      - run: scripts/get_llama_cpp.sh "$PWD/llama"
+      - name: Gộp LoRA và lượng tử hoá
+        run: |
+          hf download "${{ matrix.m.nen }}" --revision "${{ matrix.m.ban }}" --local-dir nen --include "*.json" "*.safetensors" "*.txt"
+          mkdir -p ra && XOA_NEN=1 scripts/export_gguf.sh "$PWD/llama" nen adapter ra "$TEN"
+      - run: python -m hitechcloud_legal build-index
+      - name: Chấm điểm
+        run: |
+          F=$(ls ra/$TEN-Q4_K_M*.gguf | head -1)
+          # -march=native: máy chạy lại bộ đệm có thể khác CPU, nên thử chạy trước rồi mới tin
+          llama/bin/llama-server --version || { rm -rf llama; scripts/get_llama_cpp.sh "$PWD/llama"; }
+          llama/bin/llama-server -m "$F" -c 6144 -t "$(nproc)" --port 8099 >server.log 2>&1 &
+          timeout 300 bash -c 'until curl -sf localhost:8099/health; do sleep 2; done' || { tail -30 server.log; exit 1; }
+          HTC_LEGAL_LLM_URL=http://127.0.0.1:8099 python eval/answers.py "ra/ket-qua-$TEN.json"
+          python scripts/ci.py cham "${{ matrix.m.ten }}" "ra/ket-qua-$TEN.json" ${{ inputs.nguon == 'moi' && format('eval/ket-qua-hitechcloud-legal-{0}.json', matrix.m.ten) || '' }}
+      - name: Gom tệp phát hành
+        run: |
+          tar czf "ra/$TEN-adapter.tar.gz" -C adapter .
+          (cd ra && sha256sum *.gguf *.tar.gz > "SHA256SUMS-${{ matrix.m.ten }}")
+      - uses: actions/upload-artifact@v4
+        with: { name: "phat-hanh-${{ matrix.m.ten }}", path: ra/, retention-days: 5, compression-level: 0 }

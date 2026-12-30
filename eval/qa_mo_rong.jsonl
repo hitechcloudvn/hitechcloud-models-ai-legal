@@ -1,0 +1,65 @@
+{"q": "Tuổi chịu trách nhiệm hình sự là bao nhiêu?", "gold": ["100/2015/QH13:12"], "must": ["16"]}
+{"q": "Người từ đủ bao nhiêu tuổi có năng lực hành vi dân sự đầy đủ?", "gold": ["91/2015/QH13:20"], "must": ["18|mười tám"]}
+{"q": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại ngoài hợp đồng là mấy năm?", "gold": ["91/2015/QH13:588"], "must": ["03|3|ba"]}
+{"q": "Thời hiệu yêu cầu chia di sản thừa kế là bất động sản là bao nhiêu năm?", "gold": ["91/2015/QH13:623"], "must": ["30"]}
+{"q": "Hàng thừa kế thứ nhất gồm những ai?", "gold": ["91/2015/QH13:651"], "must": ["vợ", "chồng", "con"]}
+{"q": "Di chúc miệng có hiệu lực trong bao lâu nếu người lập di chúc còn sống minh mẫn?", "gold": ["91/2015/QH13:629"], "must": ["03|3|ba"]}
+{"q": "Nam bao nhiêu tuổi thì được kết hôn?", "gold": ["52/2014/QH13:8"], "must": ["20"]}
+{"q": "Khi nào chồng không có quyền yêu cầu ly hôn?", "gold": ["52/2014/QH13:51"], "must": ["mang thai|có thai|sinh con", "12"]}
+{"q": "Tài sản chung của vợ chồng khi ly hôn chia theo nguyên tắc nào?", "gold": ["52/2014/QH13:59"], "must": ["chia đôi"]}
+{"q": "Người lao động thử việc được trả ít nhất bao nhiêu phần trăm lương của công việc đó?", "gold": ["45/2019/QH14:26"], "must": ["85"]}
+{"q": "Người lao động nữ làm việc trong thời gian hành kinh được nghỉ mỗi ngày bao nhiêu phút?", "gold": ["45/2019/QH14:137"], "must": ["30"]}
+{"q": "Số giờ làm thêm tối đa trong một năm là bao nhiêu?", "gold": ["45/2019/QH14:107"], "must": ["200"]}
+{"q": "Người lao động tự ý bỏ việc bao nhiêu ngày thì bị sa thải?", "gold": ["45/2019/QH14:125"], "must": ["05|5"]}
+{"q": "Công ty có được giữ bản chính bằng cấp của người lao động không?", "gold": ["45/2019/QH14:17"], "must": ["không"]}
+{"q": "Thời hiệu xử lý kỷ luật lao động là bao lâu?", "gold": ["45/2019/QH14:123"], "must": ["06|6", "tháng"]}
+{"q": "Người sử dụng lao động chậm trả lương tối đa bao nhiêu ngày?", "gold": ["45/2019/QH14:97"], "must": ["30"]}
+{"q": "Lao động chưa thành niên là người bao nhiêu tuổi?", "gold": ["45/2019/QH14:143"], "must": ["18"]}
+{"q": "Thời hạn góp đủ vốn điều lệ công ty TNHH một thành viên là bao nhiêu ngày?", "gold": ["59/2020/QH14:75"], "must": ["90"]}
+{"q": "Cổ đông phổ thông phải thanh toán đủ số cổ phần đăng ký mua trong thời hạn nào?", "gold": ["59/2020/QH14:113"], "must": ["90"]}
+{"q": "Doanh nghiệp tư nhân có tư cách pháp nhân không? Chủ chịu trách nhiệm thế nào?", "gold": ["59/2020/QH14:188"], "must": ["toàn bộ tài sản"]}
+{"q": "Thời hạn tạm ngừng kinh doanh phải thông báo trước bao nhiêu ngày?", "gold": ["59/2020/QH14:206"], "must": ["03|3"]}
+{"q": "Cuộc họp Đại hội đồng cổ đông thường niên phải tổ chức trong thời hạn bao lâu sau khi kết thúc năm tài chính?", "gold": ["59/2020/QH14:139"], "must": ["04|4|bốn"]}
+{"q": "Quyền tác giả đối với tác phẩm văn học được bảo hộ trong thời hạn bao lâu sau khi tác giả chết?", "gold": ["50/2005/QH11:27"], "must": ["năm mươi|50"]}
+{"q": "Bằng độc quyền sáng chế có hiệu lực bao nhiêu năm?", "gold": ["50/2005/QH11:93"], "must": ["hai mươi|20"]}
+{"q": "Kiểu dáng công nghiệp được bảo hộ khi đáp ứng điều kiện gì?", "gold": ["50/2005/QH11:63"], "must": ["tính mới", "sáng tạo"]}
+{"q": "Hội đồng trọng tài gồm bao nhiêu trọng tài viên nếu các bên không thỏa thuận?", "gold": ["54/2010/QH12:39"], "must": ["ba|3|03"]}
+{"q": "Thời hạn yêu cầu hủy phán quyết trọng tài là bao nhiêu ngày?", "gold": ["54/2010/QH12:69"], "must": ["30"]}
+{"q": "Thời hiệu khởi kiện theo thủ tục trọng tài là mấy năm?", "gold": ["54/2010/QH12:33"], "must": ["02|2|hai"]}
+{"q": "Bên bán phải giao hàng ở đâu nếu không có thỏa thuận địa điểm giao hàng?", "gold": ["36/2005/QH11:35"], "must": ["người vận chuyển|vận chuyển đầu tiên|kho"]}
+{"q": "Những quảng cáo thương mại nào bị cấm?", "gold": ["36/2005/QH11:109"], "must": ["bí mật nhà nước|cấm"]}
+{"q": "Thương nhân nhượng quyền có nghĩa vụ gì?", "gold": ["36/2005/QH11:287"], "must": ["đào tạo|tài liệu hướng dẫn"]}
+{"q": "Mức phạt vi phạm trong hợp đồng dân sự do ai quyết định?", "gold": ["91/2015/QH13:418"], "must": ["thỏa thuận|thoả thuận"]}
+{"q": "Hợp đồng vô hiệu một phần khi nào?", "gold": ["91/2015/QH13:130"], "must": ["không ảnh hưởng"]}
+{"q": "Hoàn cảnh thay đổi cơ bản khi thực hiện hợp đồng là gì?", "gold": ["91/2015/QH13:420"], "must": ["lường trước"]}
+{"q": "Bên thuê nhà được đơn phương chấm dứt hợp đồng thuê tài sản không thời hạn phải báo trước thế nào?", "gold": ["91/2015/QH13:474"], "must": ["báo|thông báo"]}
+{"q": "Bảo lãnh là gì?", "gold": ["91/2015/QH13:335"], "must": ["người thứ ba|bên bảo lãnh"]}
+{"q": "Giao dịch dân sự do người không có quyền đại diện xác lập có hậu quả gì?", "gold": ["91/2015/QH13:142"], "must": ["không làm phát sinh"]}
+{"q": "Thời hạn điều tra vụ án hình sự đối với tội phạm ít nghiêm trọng là bao lâu?", "gold": ["101/2015/QH13:172"], "must": ["02|2|hai"]}
+{"q": "Thời hạn kháng cáo bản án sơ thẩm hình sự là bao nhiêu ngày?", "gold": ["101/2015/QH13:333"], "must": ["15"]}
+{"q": "Thời hạn kháng cáo bản án dân sự sơ thẩm là bao nhiêu ngày?", "gold": ["92/2015/QH13:273"], "must": ["15"]}
+{"q": "Thời hạn chuẩn bị xét xử sơ thẩm vụ án tranh chấp dân sự là bao lâu?", "gold": ["92/2015/QH13:203"], "must": ["04|4", "tháng"]}
+{"q": "Nguyên đơn có nghĩa vụ chứng minh không?", "gold": ["92/2015/QH13:91"], "must": ["chứng minh|chứng cứ"]}
+{"q": "Tội trộm cắp tài sản có giá trị từ bao nhiêu thì bị xử lý hình sự?", "gold": ["100/2015/QH13:173"], "must": ["2.000.000"]}
+{"q": "Tội cố ý gây thương tích bị xử lý khi tỷ lệ tổn thương cơ thể từ bao nhiêu phần trăm?", "gold": ["100/2015/QH13:134"], "must": ["11"]}
+{"q": "Tội cho vay lãi nặng áp dụng khi lãi suất gấp mấy lần mức cao nhất của Bộ luật Dân sự?", "gold": ["100/2015/QH13:201"], "must": ["05|5|năm"]}
+{"q": "Thời hiệu khiếu nại lần đầu quyết định hành chính là bao nhiêu ngày?", "gold": ["02/2011/QH13:9"], "must": ["90"]}
+{"q": "Thời hạn giải quyết khiếu nại lần đầu là bao nhiêu ngày?", "gold": ["02/2011/QH13:28"], "must": ["30"]}
+{"q": "Thời hiệu xử phạt vi phạm hành chính là bao lâu?", "gold": ["15/2012/QH13:6"], "must": ["01|1|một"]}
+{"q": "Tổ chức vi phạm hành chính bị phạt gấp mấy lần cá nhân?", "gold": ["15/2012/QH13:24"], "must": ["02|2|hai"]}
+{"q": "Dữ liệu cá nhân nhạy cảm là gì?", "gold": ["91/2025/QH15:2"], "must": ["riêng tư"]}
+{"q": "Mức phạt tối đa đối với hành vi mua bán dữ liệu cá nhân là bao nhiêu?", "gold": ["91/2025/QH15:8"], "must": ["10"]}
+{"q": "Chữ ký số có giá trị pháp lý thế nào?", "gold": ["20/2023/QH15:23"], "must": ["chữ ký tay|chữ ký"]}
+{"q": "Người tiêu dùng mua hàng qua mạng được trả lại hàng trong bao nhiêu ngày nếu không được cung cấp thông tin chính xác?", "gold": ["19/2023/QH15:38"], "must": ["30"]}
+{"q": "Hợp đồng theo mẫu với người tiêu dùng phải dành thời gian đọc ít nhất bao lâu?", "gold": ["19/2023/QH15:23"], "must": ["thời gian hợp lý|03|3"]}
+{"q": "Doanh nghiệp mất khả năng thanh toán là gì?", "gold": ["142/2025/QH15:5"], "must": ["thanh toán"]}
+{"q": "Văn phòng luật sư chịu trách nhiệm tài sản thế nào?", "gold": ["65/2006/QH11:33"], "must": ["toàn bộ tài sản"]}
+{"q": "Hành vi nào bị cấm trong đấu thầu?", "gold": ["22/2023/QH15:16"], "must": ["hối lộ", "thông thầu"]}
+{"q": "Đối tượng nào không được tham gia bảo hiểm thất nghiệp khi thử việc?", "gold": ["74/2025/QH15:31"], "must": ["thử việc"]}
+{"q": "Quốc hội có nhiệm kỳ mấy năm?", "gold": ["Hiến pháp 2013:71"], "must": ["05|5|năm"]}
+{"q": "Cách rán cá không bị dính chảo?", "gold": [], "must": []}
+{"q": "Lập trình Python đọc file CSV như thế nào?", "gold": [], "must": []}
+{"q": "Đội tuyển Việt Nam đá trận tới lúc mấy giờ?", "gold": [], "must": []}
+{"q": "Nên đi du lịch Đà Lạt vào tháng mấy?", "gold": [], "must": []}
+{"q": "Tử vi tuổi Dần hôm nay ra sao?", "gold": [], "must": []}
+{"q": "Mức phạt khi tàu vũ trụ đỗ sai chỗ trên Mặt Trăng là bao nhiêu?", "gold": [], "must": []}

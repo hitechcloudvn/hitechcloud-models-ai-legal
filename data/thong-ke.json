@@ -1,0 +1,93 @@
+{
+ "kho": {
+  "van-ban-phap-luat": {
+   "van_ban": 23859,
+   "muc": 303522,
+   "trieu_ky_tu": 382.6,
+   "theo_bo": {
+    "GOV-LAW": 303522,
+    "GOV-FIN": 88257,
+    "GOV-ADMIN": 21072,
+    "GOV-ENV": 20935,
+    "GOV-EDU": 17786,
+    "GOV-HEALTH": 14988,
+    "GOV-GEO": 6057
+   },
+   "theo_loai": {
+    "Thông tư": 9852,
+    "Quyết định": 6314,
+    "Nghị định": 2969,
+    "Thông tư liên tịch": 1752,
+    "Nghị quyết": 1285,
+    "Văn bản hợp nhất": 681,
+    "Chỉ thị": 492,
+    "Luật": 388,
+    "Pháp lệnh": 58,
+    "Sắc lệnh": 32,
+    "Nghị quyết liên tịch": 27,
+    "Bộ luật": 8,
+    "Hiến pháp": 1
+   }
+  },
+  "het-hieu-luc": {
+   "van_ban": 17251,
+   "muc": 229280,
+   "trieu_ky_tu": 263.8,
+   "theo_bo": {
+    "GOV-LAW": 229280,
+    "GOV-FIN": 65186,
+    "GOV-EDU": 14865,
+    "GOV-HEALTH": 14501,
+    "GOV-ADMIN": 14367,
+    "GOV-ENV": 12793,
+    "GOV-GEO": 2123
+   },
+   "theo_loai": {
+    "Thông tư": 7085,
+    "Quyết định": 4708,
+    "Nghị định": 2473,
+    "Thông tư liên tịch": 1302,
+    "Sắc lệnh": 864,
+    "Luật": 237,
+    "Chỉ thị": 225,
+    "Pháp lệnh": 168,
+    "Nghị quyết": 157,
+    "Bộ luật": 11,
+    "Nghị quyết liên tịch": 8,
+    "Hiến pháp": 5,
+    "Sắc luật": 4,
+    "Văn bản hợp nhất": 4
+   }
+  },
+  "dia-phuong": {
+   "van_ban": 37777,
+   "muc": 243046,
+   "trieu_ky_tu": 251.7,
+   "theo_bo": {
+    "GOV-LAW": 243046,
+    "GOV-FIN": 51287,
+    "GOV-ADMIN": 31787,
+    "GOV-ENV": 20773,
+    "GOV-EDU": 11646,
+    "GOV-HEALTH": 8431,
+    "GOV-GEO": 3159
+   },
+   "theo_loai": {
+    "Quyết định": 25471,
+    "Nghị quyết": 10943,
+    "Chỉ thị": 1363
+   }
+  }
+ },
+ "file": {
+  "dia-phuong-01.jsonl.xz": 16.2,
+  "dia-phuong-02.jsonl.xz": 15.8,
+  "dia-phuong-03.jsonl.xz": 2.5,
+  "het-hieu-luc-01.jsonl.xz": 18.5,
+  "het-hieu-luc-02.jsonl.xz": 18.6,
+  "het-hieu-luc-03.jsonl.xz": 2.0,
+  "van-ban-phap-luat-01.jsonl.xz": 17.8,
+  "van-ban-phap-luat-02.jsonl.xz": 18.0,
+  "van-ban-phap-luat-03.jsonl.xz": 17.3
+ }
+}

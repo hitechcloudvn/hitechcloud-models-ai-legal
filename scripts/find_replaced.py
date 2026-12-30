@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Dò văn bản bị thay thế TOÀN BỘ từ điều khoản thi hành của văn bản mới.
 
-    python scripts/find_replaced.py <articles.jsonl> data/updates-cong-bao.json
+    python scripts/find_replaced.py "data/corpus/van-ban*.xz" data/updates-cong-bao.json
 
 Thận trọng: chỉ nhận câu nói cả văn bản hết hiệu lực; bỏ câu chỉ bãi bỏ một số điều. Văn bản cũ không bị xoá khỏi kho.
 """
-import json, re, sys
+import json, os, re, sys
 from collections import Counter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from find_amended import load
 
 NUM = r"\d+(?:/\d{4})?/(?:[A-ZĐ][A-ZĐ0-9]*)(?:-[A-ZĐ0-9]+)*"
 REF = re.compile(rf"(Bộ luật|Luật|Pháp lệnh|Nghị định|Nghị quyết|Thông tư liên tịch|Thông tư|Quyết định)\b(?:(?!Bộ luật|Luật|Pháp lệnh|Nghị định|Nghị quyết|Thông tư|Quyết định)[^;“”])*?\bsố\s+({NUM})")
@@ -29,7 +31,7 @@ def clauses(text):
 
 
 def main(src, dst):
-    R = [json.loads(l) for l in open(src)]
+    R = load(src)
     docs = {(r["number"], r["type"]): r for r in R}
     out = {}
     for r in R:

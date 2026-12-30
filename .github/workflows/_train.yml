@@ -1,0 +1,45 @@
+name: Một chặng huấn luyện (dùng lại)
+on:
+  workflow_call:
+    inputs:
+      matrix: { type: string, required: true }
+      phan: { type: string, required: true }
+      phut: { type: string, default: "310" }
+      cuoi: { type: boolean, default: false }
+permissions:
+  contents: read
+jobs:
+  train:
+    name: ${{ matrix.m.ten }} chặng ${{ inputs.phan }}
+    runs-on: ${{ matrix.m.may }}
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(inputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Lấy điểm dừng của chặng trước
+        if: inputs.phan != '1'
+        uses: actions/download-artifact@v4
+        with: { name: "adapter-${{ matrix.m.ten }}", path: adapter }
+      - name: Học tiếp hay đã xong
+        id: xong
+        run: test -f adapter/train_stats.json && echo "xong=true" >> "$GITHUB_OUTPUT" || echo "xong=false" >> "$GITHUB_OUTPUT"
+      - if: steps.xong.outputs.xong == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ${{ matrix.m.gpu && 'true' || 'pip install torch --index-url https://download.pytorch.org/whl/cpu' }}
+          pip install -r requirements-train.txt
+          # học tiếp từ adapter tốt nhất hiện có: bản phát hành mới nhất, không có thì adapter trong kho
+          mkdir -p goc
+          if gh release download --pattern "hitechcloud-legal-${{ matrix.m.ten }}-adapter.tar.gz" --dir . 2>/dev/null; then tar xzf hitechcloud-legal-${{ matrix.m.ten }}-adapter.tar.gz -C goc
+          elif [ -d "models/adapter-${{ matrix.m.ten }}" ]; then git lfs install --local && git lfs pull --include "models/adapter-${{ matrix.m.ten }}/*" && cp -r "models/adapter-${{ matrix.m.ten }}/." goc/; fi
+          rm -f goc/train_stats.json
+          hf download "${{ matrix.m.nen }}" --revision "${{ matrix.m.ban }}" --local-dir nen --include "*.json" "*.safetensors" "*.txt"
+          python scripts/train_lora.py --base nen --out adapter $(test -f goc/adapter_config.json && echo --init goc) --tokens ${{ matrix.m.tokens }} --batch-tokens ${{ matrix.m.lo }} \
+            --first-layer ${{ matrix.m.lop_dau }} --lr ${{ matrix.m.lr }} --seed ${{ github.run_number }} --max-minutes ${{ inputs.phut }} ${{ inputs.cuoi && '--chot' || '' }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "adapter-${{ matrix.m.ten }}", path: adapter/, overwrite: true, retention-days: 7 }

@@ -1,0 +1,256 @@
+{
+ "phien_ban": "2.0.0",
+ "tong_muc": 907346,
+ "tep": {
+  "corpus/hitechcloud-cong-bo.jsonl.xz": {
+   "muc": 9835,
+   "byte": 777492,
+   "sha256": "203275f9c469fd417673fe46990dac8d3b276ec6ef592ce75309da48b3bb0cd4",
+   "nguon": [
+    "Văn bản HiTechCloud đã công bố"
+   ],
+   "giay_phep": "Của HiTechCloud"
+  },
+  "corpus/van-ban-phap-luat-01.jsonl.xz": {
+   "muc": 100534,
+   "byte": 17766060,
+   "sha256": "48bd62899ce0bc0f20b7f5b2406d15ad678c0ee1c1ac1db8444e0f1f9ff05983",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)",
+    "Công báo điện tử congbao.chinhphu.vn"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-12-23",
+   "theo_bo": {
+    "GOV-LAW": 100534,
+    "GOV-FIN": 29733,
+    "GOV-ADMIN": 7510,
+    "GOV-ENV": 5767,
+    "GOV-EDU": 5710,
+    "GOV-HEALTH": 5168,
+    "GOV-GEO": 2118
+   }
+  },
+  "corpus/van-ban-phap-luat-02.jsonl.xz": {
+   "muc": 101783,
+   "byte": 17977328,
+   "sha256": "c206b76fe9df9bbb9c22cf6900d4c82304f1e2f072d91a5e1de30e52de91235b",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)",
+    "Công báo điện tử congbao.chinhphu.vn"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-12-18",
+   "theo_bo": {
+    "GOV-LAW": 101783,
+    "GOV-FIN": 28017,
+    "GOV-ENV": 8124,
+    "GOV-ADMIN": 7411,
+    "GOV-EDU": 6868,
+    "GOV-HEALTH": 5249,
+    "GOV-GEO": 2007
+   }
+  },
+  "corpus/van-ban-phap-luat-03.jsonl.xz": {
+   "muc": 101205,
+   "byte": 17343712,
+   "sha256": "750c6912edb3bcfca16675267009f77dd61bb407475cb2665a8d650e4aae12c5",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)",
+    "Công báo điện tử congbao.chinhphu.vn"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-12-19",
+   "theo_bo": {
+    "GOV-LAW": 101205,
+    "GOV-FIN": 30507,
+    "GOV-ENV": 7044,
+    "GOV-ADMIN": 6151,
+    "GOV-EDU": 5208,
+    "GOV-HEALTH": 4571,
+    "GOV-GEO": 1932
+   }
+  },
+  "gov/gov-admin.jsonl.xz": {
+   "muc": 180,
+   "byte": 85932,
+   "sha256": "0ddbdd5de7da6f854686964b3a2a62609c3a0971e5fb95cddf4134110c01c3f6",
+   "nguon": [
+    "Cổng thông tin điện tử của các bộ, ngành, tỉnh"
+   ],
+   "giay_phep": "Tài liệu hành chính công khai, dẫn nguồn khi dùng",
+   "theo_bo": {
+    "GOV-ADMIN": 180
+   }
+  },
+  "gov/gov-proc.jsonl.xz": {
+   "muc": 21793,
+   "byte": 1821956,
+   "sha256": "150b24ab6ff0c0fe83ed8a2a34daca03407b88d8b56a3bab89e160b40fa2fa44",
+   "nguon": [
+    "Cổng Dịch vụ công quốc gia, qua bộ tmquan/dichvucong-gov-vn (CC BY 4.0)",
+    "Cổng dịch vụ công thuế dichvucong.gdt.gov.vn"
+   ],
+   "giay_phep": "CC BY 4.0; phần thuế là thủ tục hành chính công khai",
+   "theo_bo": {
+    "GOV-PROC": 21793,
+    "GOV-FIN": 1100
+   }
+  },
+  "gov/gov-qa-cp.jsonl.xz": {
+   "muc": 17090,
+   "byte": 5062736,
+   "sha256": "fbdd7ac9379be9254033bc1702d479cae91e0147352675a8676f8eba43737d46",
+   "nguon": [
+    "Cổng TTĐT Chính phủ, chinhsachonline.chinhphu.vn"
+   ],
+   "giay_phep": "Trả lời công khai của cơ quan nhà nước, dẫn nguồn khi dùng; đã bỏ tên người hỏi",
+   "moi_nhat": "2026-12-30"
+  },
+  "gov/gov-qa.jsonl.xz": {
+   "muc": 76049,
+   "byte": 1600928,
+   "sha256": "3351326f5417d3c2ddf770abeb091c1166eb1d1baa7fb1fcc125eb70bee38927",
+   "nguon": [
+    "Câu hỏi: phuocsang/hoidap-thuvienphapluat-200k (nhãn MIT) và Zalo AI Legal Text Retrieval (MIT); căn cứ: kho luật này"
+   ],
+   "giay_phep": "Chỉ gồm câu hỏi và số hiệu Điều; không chứa lời giải của bên biên tập"
+  },
+  "gov/gov-stat.jsonl.xz": {
+   "muc": 572,
+   "byte": 311008,
+   "sha256": "ad58e4d6874ca4bbe3f3bcd4930b99c6b3da3758604d771c0acba332e59a7a3f",
+   "nguon": [
+    "Cục Thống kê, pxweb.nso.gov.vn"
+   ],
+   "giay_phep": "Số liệu thống kê nhà nước công bố, dẫn nguồn khi dùng",
+   "moi_nhat": "2026-12-30",
+   "theo_bo": {
+    "GOV-STAT": 572
+   }
+  },
+  "mo-rong/dia-phuong-01.jsonl.xz": {
+   "muc": 114771,
+   "byte": 16211132,
+   "sha256": "957386311d6652acc76341b9cfc58d3150ac441d1ef646c115cc633aa1aa9fb3",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-07-21",
+   "theo_bo": {
+    "GOV-LAW": 114771,
+    "GOV-FIN": 24486,
+    "GOV-ADMIN": 14634,
+    "GOV-ENV": 8843,
+    "GOV-EDU": 5681,
+    "GOV-HEALTH": 3977,
+    "GOV-GEO": 1538
+   }
+  },
+  "mo-rong/dia-phuong-02.jsonl.xz": {
+   "muc": 112640,
+   "byte": 15758760,
+   "sha256": "ec0a9ae7ab2cfef28ea40527bf1d9862d0b899bf49926dc60c984f5d179d3ef6",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-07-21",
+   "theo_bo": {
+    "GOV-LAW": 112640,
+    "GOV-FIN": 23530,
+    "GOV-ADMIN": 14928,
+    "GOV-ENV": 10541,
+    "GOV-EDU": 5251,
+    "GOV-HEALTH": 3688,
+    "GOV-GEO": 1439
+   }
+  },
+  "mo-rong/dia-phuong-03.jsonl.xz": {
+   "muc": 15635,
+   "byte": 2494416,
+   "sha256": "34ee11d4f6c50813fd2f4c5fdde23638cf456059f1b2160c774cd98470574266",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-07-21",
+   "theo_bo": {
+    "GOV-LAW": 15635,
+    "GOV-FIN": 3271,
+    "GOV-ADMIN": 2225,
+    "GOV-ENV": 1389,
+    "GOV-HEALTH": 766,
+    "GOV-EDU": 714,
+    "GOV-GEO": 182
+   }
+  },
+  "mo-rong/het-hieu-luc-01.jsonl.xz": {
+   "muc": 107304,
+   "byte": 18544652,
+   "sha256": "4601f4aecb027cc0afd990dafe2b42759e7d5c7748336421aad7126ae569c430",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-07-01",
+   "theo_bo": {
+    "GOV-LAW": 107304,
+    "GOV-FIN": 31553,
+    "GOV-EDU": 7026,
+    "GOV-ADMIN": 7023,
+    "GOV-HEALTH": 6576,
+    "GOV-ENV": 5957,
+    "GOV-GEO": 935
+   }
+  },
+  "mo-rong/het-hieu-luc-02.jsonl.xz": {
+   "muc": 110889,
+   "byte": 18641620,
+   "sha256": "6d4cb02069136cc9c2e724c3befcf7eb30d8299bb24974a0873e21b8768df02f",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-06-30",
+   "theo_bo": {
+    "GOV-LAW": 110889,
+    "GOV-FIN": 30424,
+    "GOV-EDU": 7487,
+    "GOV-HEALTH": 7407,
+    "GOV-ADMIN": 6747,
+    "GOV-ENV": 6338,
+    "GOV-GEO": 1135
+   }
+  },
+  "mo-rong/het-hieu-luc-03.jsonl.xz": {
+   "muc": 11087,
+   "byte": 1978776,
+   "sha256": "a4ac3f64ca66e789656209a14fe98d5a16503f5f294396296357a51454302a3d",
+   "nguon": [
+    "Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), qua bộ th1nhng0/vietnamese-legal-documents (CC BY 4.0)"
+   ],
+   "giay_phep": "Văn bản quy phạm pháp luật, không thuộc phạm vi bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ)",
+   "moi_nhat": "2026-04-15",
+   "theo_bo": {
+    "GOV-LAW": 11087,
+    "GOV-FIN": 3209,
+    "GOV-ADMIN": 597,
+    "GOV-HEALTH": 518,
+    "GOV-ENV": 498,
+    "GOV-EDU": 352,
+    "GOV-GEO": 53
+   }
+  },
+  "sft.jsonl.xz": {
+   "muc": 5979,
+   "byte": 1825732,
+   "sha256": "7308943f0dd29d2075eaa4523a84db3a91c68644c045bc1b42eec3f4b8e58762",
+   "nguon": [
+    "Dựng bằng scripts/build_sft.py từ các bộ trên"
+   ],
+   "giay_phep": "Apache 2.0 cho phần dựng; lời văn luật như trên"
+  }
+ }
+}

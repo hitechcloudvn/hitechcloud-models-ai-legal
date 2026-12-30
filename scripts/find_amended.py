@@ -1,22 +1,31 @@
 #!/usr/bin/env python3
 """Dò từng Điều bị sửa đổi, bãi bỏ bởi luật/nghị định sửa đổi, ghi thêm vào data/updates-cong-bao.json.
 
-    python scripts/find_amended.py <articles.jsonl> data/updates-cong-bao.json
+    python scripts/find_amended.py "data/corpus/van-ban*.xz" data/updates-cong-bao.json
 """
-import json, re, sys
+import glob, json, lzma, re, sys
 from collections import defaultdict
 
 TARGET = re.compile(r"của (Bộ luật|Luật|Pháp lệnh|Nghị định)\b\s*(.*?)(?=\s*\((?:khoản|đã|được)|\s+(?:đã|ngày|của Chính phủ|được)\b|$)")
 NUM = re.compile(r"số\s+(\d+/\d{4}/[A-ZĐ0-9-]+)")
 
 
+def load(src):
+    """Một tệp .jsonl hoặc nhiều phần .jsonl.xz viết dạng "data/corpus/van-ban*.xz"."""
+    return [{"effective": "", "issued": "", "hop_nhat": "", **json.loads(l)} for p in sorted(glob.glob(src)) for l in (lzma.open if p.endswith(".xz") else open)(p, "rt", encoding="utf-8")]
+
+
 def main(src, dst):
-    R = [json.loads(l) for l in open(src)]
+    R = load(src)
     byname, bynum = {}, {}
     for r in R:
         bynum[r["number"]] = r
         if r["type"] in ("Luật", "Bộ luật", "Pháp lệnh"):
             byname.setdefault(re.sub(r"\W+", " ", r["doc"].lower()).strip(), {})[r["number"]] = r["issued"]
+    done = {}  # Điều đã được ghép lời văn hợp nhất: ngày của văn bản hợp nhất
+    for r in R:
+        m = re.search(r"ngày (\d\d)/(\d\d)/(\d{4})", r.get("hop_nhat", ""))
+        if m: done[r["number"], str(r["article"]).lower()] = f"{m[3]}-{m[2]}-{m[1]}"
     out = defaultdict(dict)
     for r in R:
         if r["issued"] < "2025-01-01" or r["type"] not in ("Luật", "Nghị định") or not r["effective"] or not re.search("sửa đổi|bãi bỏ", r["doc"] + r["title"], re.I):
@@ -45,6 +54,7 @@ def main(src, dst):
             if not re.search(r"sửa đổi|bổ sung|bãi bỏ|thay thế", h, re.I):
                 continue
             for a in re.findall(r"Điều (\d+[a-zđ]?)\b(?! (?:của )?(?:Luật|Nghị định) này)", re.sub(r"(?:vào )?sau (?:khoản \d+[a-zđ]? )?Điều \d+[a-zđ]?", " ", h)):
+                if r["effective"] <= done.get((num, a.lower()), ""): continue  # lời văn trong kho đã gồm lần sửa này
                 verb = "bãi bỏ" if re.search(r"^\W*(\d+[a-zđ]?\.|[a-zđ]\))?\s*Bãi bỏ", h) else "sửa đổi"
                 out[num].setdefault(a, {})[where] = {"verb": verb, "from": r["effective"], "doc": r["number"]}
     d = json.load(open(dst))

@@ -1,0 +1,32 @@
+name: Kiểm thử
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: kiem-thu-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  du-lieu:
+    name: Dữ liệu
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/check_data.py
+  ma-nguon:
+    name: Tra cứu và mã nguồn
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest beautifulsoup4 lxml pandas pyarrow
+      - run: python -m hitechcloud_legal build-index
+      - run: python -m pytest -q tests
+      - run: python eval/retrieval.py build/legal.db --toi-thieu 0.85
