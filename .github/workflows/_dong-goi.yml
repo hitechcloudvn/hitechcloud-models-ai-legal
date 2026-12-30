@@ -41,7 +41,7 @@ jobs:
       - run: scripts/get_llama_cpp.sh "$PWD/llama"
       - name: Gộp LoRA và lượng tử hoá
         run: |
-          hf download "${{ matrix.m.nen }}" --revision "${{ matrix.m.ban }}" --local-dir nen --include "*.json" "*.safetensors" "*.txt"
+          hf download "${{ matrix.m.nen }}" --revision "${{ matrix.m.ban }}" --local-dir nen --include "*.json" --include "*.safetensors" --include "*.txt"
           mkdir -p ra && XOA_NEN=1 scripts/export_gguf.sh "$PWD/llama" nen adapter ra "$TEN"
       - run: python -m hitechcloud_legal build-index
       - name: Chấm điểm

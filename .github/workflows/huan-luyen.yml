@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: a
-        env: { CHON: "${{ inputs.model }}", GPU_RUNNER: "${{ vars.GPU_RUNNER }}" }
+        env: { CHON: "${{ inputs.model }}", GPU_RUNNER: "${{ vars.GPU_RUNNER }}", CAN_ADAPTER: cpu }
         run: python3 scripts/ci.py ma-tran
       - run: python3 scripts/check_data.py
   # một job trên máy của GitHub tối đa 6 giờ nên chia chặng, mỗi chặng học tiếp từ điểm dừng của chặng trước

@@ -22,6 +22,9 @@ def matrix():
     if unknown: sys.exit(f"không có model: {', '.join(sorted(unknown))}")
     a = [{**{k: v for k, v in m.items() if k != "nguong"}, "may": gpu if m["gpu"] else "ubuntu-latest"} for m in M if (gpu or not m["gpu"]) and (not want or m["ten"] in want)]
     if not a: sys.exit("các model đã chọn cần máy GPU: đặt biến GPU_RUNNER trong Settings > Variables")
+    need = os.environ.get("CAN_ADAPTER", "")  # chưa có adapter trong kho thì dừng ngay, tránh phát hành model học dở hoặc học lại từ đầu
+    miss = [m["ten"] for m in a if (need == "tat-ca" or need == "cpu" and not m["gpu"]) and not os.path.exists(f"{R}/models/adapter-{m['ten']}/adapter_config.json")]
+    if miss: sys.exit(f"thiếu models/adapter-{', models/adapter-'.join(miss)}")
     out("matrix", json.dumps({"m": a}))
 
 
