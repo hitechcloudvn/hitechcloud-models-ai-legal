@@ -100,7 +100,7 @@ Hai thay đổi đáng chú ý:
 | GOV-ADMIN | quy trình, hướng dẫn trên cổng của cơ quan nhà nước | 180 | `data/gov/gov-admin.jsonl.xz` |
 | GOV-QA | câu hỏi kèm số hiệu Điều trả lời | 76.049 | `data/gov/gov-qa.jsonl.xz` |
 | GOV-QA-CP | hỏi đáp của người dân với bộ, ngành trên Cổng Chính phủ | 17.090 | `data/gov/gov-qa-cp.jsonl.xz` |
-| SFT | mẫu huấn luyện dựng từ các bộ trên | 6.031 | `data/sft.jsonl.xz` |
+| SFT | mẫu huấn luyện dựng từ các bộ trên | 6.165 | `data/sft.jsonl.xz` |
 
 [data/manifest.json](data/manifest.json) ghi nguồn, giấy phép, ngày mới nhất, số mục và SHA256 của từng tệp. [danh-muc-cong-gov-vn.json](data/gov/danh-muc-cong-gov-vn.json) liệt kê 1.175 tên miền `.gov.vn` đã thấy và tình trạng của từng cổng.
 

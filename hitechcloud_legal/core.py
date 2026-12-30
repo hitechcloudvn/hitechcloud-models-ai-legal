@@ -28,14 +28,24 @@ def check(answer, rows, question=""):
     return warn
 
 
+def validity(answer, rows):
+    """Bỏ câu nói về hiệu lực do model tự viết (hay sai ngày), thay bằng tình trạng lấy từ dữ liệu của các văn bản được dẫn."""
+    answer = re.sub(r"(?m)^(?:\*\*)?Lưu ý:?(?:\*\*)?:?\s*[Vv]ăn bản này[^\n]*hiệu lực[^\n]*\n?", "", answer).rstrip()
+    cited = {int(x) for x in re.findall(r"\[(\d{1,2})\]", answer)}
+    st = [(i, updates.status(r)) for i, r in enumerate(rows, 1) if i in cited and r.get("number")]
+    note = [f"[{i}] {s[0].lower() + s[1:]}" for i, s in st if s and s != "Còn hiệu lực"]
+    return answer + ("\n\nLưu ý về hiệu lực: " + "; ".join(note) + ". Cần kiểm tra bản sửa đổi." if note else "")
+
+
 def ask(index, question, k=4, stream=None, extra=None):
     rows = index.with_amendments(question, index.search(question, k))
     if extra:  # chỉ mục riêng (tài liệu nội bộ) lưu trên máy người dùng
         rows = (extra.search(question, 2) + rows)[:k + 1]
     if not rows:
         return {"answer": REFUSE + " Không tìm thấy văn bản liên quan.", "sources": [], "warnings": []}
-    ans = llm.chat(ask_messages(question, rows), stream=stream)
-    return {"answer": ans, "sources": sources(rows), "warnings": check(ans, rows, question), "disclaimer": DISCLAIMER}
+    raw = llm.chat(ask_messages(question, rows), stream=stream)
+    ans = validity(raw, rows)
+    return {"answer": ans, "sources": sources(rows), "warnings": check(raw, rows, question), "disclaimer": DISCLAIMER}
 
 
 def draft(request, use_model=False, stream=None):

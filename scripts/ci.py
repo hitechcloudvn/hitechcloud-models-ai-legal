@@ -48,10 +48,12 @@ def fetch(pattern, dst):
 
 def score(path):
     s = {"dung_y": [0, 0], "trich_dung_dieu": [0, 0], "tu_choi_dung": [0, 0]}
+    odd = total = 0
     for r in json.load(open(path))["tong_hop"].values():
         for k in s:
-            x, n = map(int, r[k].split("/")); s[k][0] += x; s[k][1] += n
-    return {k: x / n if n else 1.0 for k, (x, n) in s.items()}
+            x, n = map(int, r[k].split("/")); s[k][0] += x; s[k][1] += n; total += n * (k != "trich_dung_dieu")
+        odd += r.get("cau_co_so_la", 0)
+    return {**{k: x / n if n else 1.0 for k, (x, n) in s.items()}, "khong_so_la": 1 - odd / total if total else 1.0}  # câu không có số liệu nằm ngoài căn cứ
 
 
 def grade(name, new, old=None):
