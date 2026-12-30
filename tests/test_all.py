@@ -249,11 +249,12 @@ def test_cong_cham_voi_chinh_v1(tmp_path):
     def cham(y, t, d):
         kq.write_text(json.dumps({"tong_hop": {"x": {"dung_y": f"{y}/81", "trich_dung_dieu": "62/81", "tu_choi_dung": f"{t}/8", "cau_co_so_la": 1}}}))
         return subprocess.run([sys.executable, f"{R}/scripts/ci.py", "cham", "1.7b", str(kq)], capture_output=True, env={**os.environ, "ADAPTER": str(d)}).returncode
-    assert cham(68, 5, ad) == 0  # điểm thật của v1.0.0 trên máy GitHub ngày 30/12/2026
+    assert cham(68, 5, ad) == 0 and cham(68, 5, tmp_path / "khong-co") == 0  # điểm thật của v1.0.0 trên máy GitHub ngày 30/12/2026: đạt cả khi bị so
+    assert cham(65, 5, ad) == 0  # máy khác lệch thêm vài câu: chính v1.0.0 thì không bị coi là kém v1.0.0
     assert cham(68, 3, ad) == 1 and cham(45, 5, ad) == 1  # dưới ngưỡng cố định
-    assert cham(68, 5, tmp_path / "khong-co") == 1
+    assert cham(65, 5, tmp_path / "khong-co") == 1
     (ad / "adapter_config.json").write_text((ad / "adapter_config.json").read_text().replace('"lora_alpha": 19.2', '"lora_alpha": 25'))
-    assert cham(68, 5, ad) == 1
+    assert cham(65, 5, ad) == 1
 
 
 def test_bo_chon_khong_lan_de_cham():

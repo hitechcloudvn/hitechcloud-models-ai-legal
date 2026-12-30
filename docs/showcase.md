@@ -8,7 +8,7 @@ Câu trả lời trích lời văn của Điều luật, kèm danh sách căn c�
 
 ![Hỏi về lương thử việc](hinh/showcase-hoi-dap.png)
 
-Câu này model trả lời đúng. Trên đề chấm, model đúng ý 71/81 câu, nên hãy luôn đọc điều luật được dẫn. Các câu sai: [đánh giá](danh-gia.md).
+Câu này model trả lời đúng. Trên đề chấm, model đúng ý 70/81 câu, nên hãy luôn đọc điều luật được dẫn. Các câu sai: [đánh giá](danh-gia.md).
 
 ## Điểm yếu: câu hỏi ngoài pháp luật
 

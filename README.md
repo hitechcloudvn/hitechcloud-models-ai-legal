@@ -100,9 +100,11 @@ Measured on 89 questions (81 on law, 8 out of scope) with the v2.0.0 library:
 
 | Model | Right answer | Right article cited | Out-of-scope questions refused | Answers with unsupported figures |
 |---|---|---|---|---|
-| **1.7B** | 71/81 (88%) | 62/81 (77%) | 4/8 | 1 |
+| **1.7B** | 70/81 (86%) | 62/81 (77%) | 4/8 | 1 |
 
-**The 1.7B model is unchanged from v1.0.0.** Every newly trained version scored lower and was not released. What is new in v2.0.0 is the library, the search and the application. The model's main weakness is that it usually tries to answer questions that are not about law.
+**The 1.7B model is unchanged from v1.0.0.** Every newly trained 1.7B version scored lower and was not released. What is new in v2.0.0 is the library, the search and the application. The model's main weakness is that it usually tries to answer questions that are not about law.
+
+Scores shift by two or three questions between computers: the same model got 68/81, 62/81 and 5/8 on GitHub's machine.
 
 For retrieval alone, the right article came first in 55 of 81 questions and within the top five in 72 of 81 (`eval/retrieval.py`). Scoring method, wrong answers and rejected versions: [evaluation](docs/danh-gia.md) (in Vietnamese).
 

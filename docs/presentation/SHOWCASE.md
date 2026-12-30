@@ -80,7 +80,7 @@ python -m hitechcloud_legal review hop-dong.docx
 
 - **Not a lawyer.** Results are for reference. Do not use them to decide someone's rights or to replace a lawyer in a dispute.
 - **Search misses some answers.** The right article came first in 55 of 81 test questions and in the top five in 72 of 81.
-- **The model makes mistakes.** 71 of 81 test answers were right. It refused only 4 of 8 questions outside the law.
+- **The model makes mistakes.** 70 of 81 test answers were right. It refused only 4 of 8 questions outside the law.
 - **Gaps in the library.** No annexes, forms, case law, judgments or official guidance letters. Amendment notes may miss something.
 
 ## Deck preview

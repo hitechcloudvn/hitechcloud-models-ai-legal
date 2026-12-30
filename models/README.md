@@ -83,9 +83,9 @@ LoRA gắn từ lớp 8 với bản 1.7B, từ lớp 18 với bản 4B. r = 16. 
 
 | Model | Đúng ý | Dẫn đúng điều luật | Từ chối đúng câu ngoài phạm vi | Câu có số liệu lạ |
 |---|---|---|---|---|
-| **1.7B** | 71/81 (88%) | 62/81 (77%) | 4/8 | 1 |
+| **1.7B** | 70/81 (86%) | 62/81 (77%) | 4/8 | 1 |
 
-**Model 1.7B giữ nguyên như v1.0.0.** Các bản học thêm trên dữ liệu mới đều trả lời kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng.
+**Model 1.7B giữ nguyên như v1.0.0.** Các bản 1.7B học thêm trên dữ liệu mới đều trả lời kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng.
 
 Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
 

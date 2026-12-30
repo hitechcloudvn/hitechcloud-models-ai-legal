@@ -23,7 +23,7 @@ Model phải đạt **cả bốn** ngưỡng trên 89 câu hỏi mới được 
 | 1.7B | 60% | 70% | 50% | 93% |
 | 4B, 8B, 14B | 65% | 75% | 50% | 93% |
 
-**Model còn không được kém v1.0.0.** Điểm chung (hai phần đúng ý, một phần dẫn đúng điều luật) thấp hơn v1.0.0 quá 2 điểm phần trăm thì không phát hành, dù đạt mọi ngưỡng. Mốc này đo trên cùng kho dữ liệu, nằm ở [`eval/ket-qua-v1.0.0-kho-moi.json`](../eval/ket-qua-v1.0.0-kho-moi.json).
+**Model còn không được kém v1.0.0.** Điểm chung (hai phần đúng ý, một phần dẫn đúng điều luật) thấp hơn v1.0.0 quá 2 điểm phần trăm thì không phát hành, dù đạt mọi ngưỡng. Mốc này đo trên cùng kho dữ liệu, nằm ở [`eval/ket-qua-v1.0.0-kho-moi.json`](../eval/ket-qua-v1.0.0-kho-moi.json). Riêng adapter trùng SHA256 với v1.0.0 thì bỏ phép so này, vì cùng một model mà mỗi máy đã chấm lệch nhau vài câu; bốn ngưỡng vẫn áp dụng.
 
 Hai ngưỡng cuối được thêm sau khi một bản thử đạt điểm trả lời nhưng tự chế ngày hiệu lực của luật. Model học tiếp trên GitHub còn phải hơn điểm của bản đang phát hành.
 

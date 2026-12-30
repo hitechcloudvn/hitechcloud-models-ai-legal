@@ -4,9 +4,9 @@
 
 | Model | Đúng ý | Dẫn đúng điều luật | Từ chối đúng câu ngoài phạm vi | Câu có số liệu lạ |
 |---|---|---|---|---|
-| **1.7B** | 71/81 (88%) | 62/81 (77%) | 4/8 | 1 |
+| **1.7B** | 70/81 (86%) | 62/81 (77%) | 4/8 | 1 |
 
-**Model 1.7B giữ nguyên như v1.0.0.** Các bản học thêm trên dữ liệu mới đều trả lời kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng.
+**Model 1.7B giữ nguyên như v1.0.0.** Các bản 1.7B học thêm trên dữ liệu mới đều trả lời kém hơn nên không được phát hành. Phần mới của v2.0.0 là kho dữ liệu, tra cứu và ứng dụng.
 
 Điểm yếu lớn nhất: model thường vẫn cố trả lời câu hỏi ngoài pháp luật.
 
@@ -25,22 +25,34 @@ Chấm bằng từ khoá nên không bắt được mọi lỗi diễn đạt, v
 
 13 trong số các Điều dùng để chấm (9 ở bộ `qa_eval`, 4 ở bộ `qa_mo_rong`) cũng xuất hiện trong phần mẫu huấn luyện viết tay, nên điểm có thể cao hơn thực tế một chút. Không câu hỏi nào trùng.
 
+## Sai số giữa các lần chấm
+
+Cùng một model v1.0.0, mỗi máy tính cho câu trả lời hơi khác nhau:
+
+| Nơi chấm | Đúng ý | Dẫn đúng điều luật | Từ chối đúng |
+|---|---|---|---|
+| Máy phát triển (số ở bảng trên) | 70/81 | 62/81 | 4/8 |
+| Máy GitHub | 68/81 | 62/81 | 5/8 |
+
+Vì vậy chênh hai, ba câu chưa nói lên model nào tốt hơn. Mốc công bố trước đó là 71/81, chấm bằng ứng dụng cũ, đã được thay bằng số đo lại.
+
 ## Tra cứu và model
 
-Bộ tra cứu đưa đúng Điều vào bốn căn cứ cho 69/81 câu. Trong số đó, bản 1.7B trả lời đúng ý 65 câu. Bốn căn cứ gồm cả văn bản sửa đổi, nên con số này khác phép đo tra cứu riêng (72/81 trong năm kết quả đầu).
+Bộ tra cứu đưa đúng Điều vào bốn căn cứ cho 69/81 câu. Trong số đó, bản 1.7B trả lời đúng ý 64 câu. Bốn căn cứ gồm cả văn bản sửa đổi, nên con số này khác phép đo tra cứu riêng (72/81 trong năm kết quả đầu).
 
 ## Bản 1.7B sai ở đâu
 
-22/81 câu chưa đạt cả hai tiêu chí đúng ý và dẫn đúng Điều:
+23/81 câu chưa đạt cả hai tiêu chí đúng ý và dẫn đúng Điều:
 
 - **1 câu bị từ chối** dù là câu pháp luật, vì tra cứu không tìm ra Điều cần thiết.
-- **9 câu sai hoặc thiếu ý.**
+- **10 câu sai hoặc thiếu ý.**
 - **12 câu đúng ý nhưng dẫn Điều khác** với đáp án.
 
 | Câu hỏi | Kết quả |
 |---|---|
 | Mức phạt tối đa trong hợp đồng thương mại là bao nhiêu phần trăm? | từ chối |
 | Lãi suất cho vay giữa cá nhân tối đa bao nhiêu một năm? | sai hoặc thiếu ý |
+| Phát hiện vi phạm bảo vệ dữ liệu cá nhân phải thông báo trong bao lâu? | sai hoặc thiếu ý |
 | Công ty TNHH hai thành viên trở lên được có tối đa bao nhiêu thành viên? | sai hoặc thiếu ý |
 | Trợ cấp thôi việc được tính như thế nào? | sai hoặc thiếu ý |
 | Thiệt hại được bồi thường do vi phạm hợp đồng thương mại gồm những gì? | sai hoặc thiếu ý |
@@ -64,7 +76,7 @@ Bộ tra cứu đưa đúng Điều vào bốn căn cứ cho 69/81 câu. Trong s
 
 ## Các bản thử bị loại
 
-Năm bản học thêm trên dữ liệu mới và một bản trộn đều kém model của v1.0.0, nên v2.0.0 giữ nguyên model đó.
+Các bản 1.7B học thêm trên dữ liệu mới và một bản trộn đều kém model của v1.0.0, nên v2.0.0 giữ nguyên model đó.
 
 | Bản thử | Đúng ý | Dẫn đúng điều luật | Từ chối đúng | Lý do loại |
 |---|---|---|---|---|
@@ -73,7 +85,9 @@ Năm bản học thêm trên dữ liệu mới và một bản trộn đều ké
 | 1.7B thứ ba | 62/81 | 59/81 | 8/8 | hay chép nhầm khoản, kém v1.0.0 |
 | 1.7B thứ tư | 7/22 | 19/22 | 2/2 | từ chối cả câu trả lời được; dừng chấm sau 24 câu đầu |
 | Trộn đều v1.0.0 và bản thứ ba | 66/81 | 57/81 | 7/8 | từ chối tốt hơn nhưng đúng ý và dẫn điều luật kém v1.0.0 |
-| 4B thứ nhất | 68/81 | 62/81 | 6/8 | tự chế ngày hiệu lực ở vài câu, đúng ý kém v1.0.0 |
+| 4B thứ nhất | 68/81 | 62/81 | 6/8 | tự chế ngày hiệu lực ở vài câu; đang được chấm lại bằng ứng dụng hiện tại |
+
+Bản 1.7B thứ nhất, thứ hai và bản 4B được chấm bằng ứng dụng trước khi có bộ lọc hiệu lực, nên điểm có thể lệch vài câu so với cách chấm hiện tại.
 
 ## Thử trộn adapter
 
