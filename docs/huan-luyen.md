@@ -47,7 +47,7 @@ scripts/get_llama_cpp.sh "$PWD/llama" && mkdir -p ra && scripts/export_gguf.sh "
 
 ## Trộn adapter
 
-Học thêm có thể làm model giỏi việc này mà kém việc khác. Trộn adapter mới với adapter cũ giữ lại điểm mạnh của cả hai mà không phải học lại. Bản 1.7B v2.0.0 được làm theo cách này, xem [đánh giá](danh-gia.md).
+Học thêm có thể làm model giỏi việc này mà kém việc khác. Trộn adapter mới với adapter cũ là cách thử giữ điểm mạnh của cả hai mà không phải học lại. Bản trộn vẫn phải qua cổng chấm; lần thử cho v2.0.0 đã không qua, xem [đánh giá](danh-gia.md).
 
 ```bash
 python scripts/tron_lora.py adapter-tron models/adapter:0.5 adapter-moi:0.5

@@ -8,11 +8,11 @@ Câu trả lời trích lời văn của Điều luật, kèm danh sách căn c�
 
 ![Hỏi về lương thử việc](hinh/showcase-hoi-dap.png)
 
-Câu này model trả lời đúng. Không phải câu nào cũng vậy: hỏi "Làm việc ban đêm được trả thêm ít nhất bao nhiêu phần trăm lương?" thì bản 1.7B mở đúng Điều 98 Bộ luật Lao động nhưng chép nhầm mức làm thêm giờ, trong khi mức đúng là 30%. Vì vậy hãy luôn đọc điều luật được dẫn.
+Câu này model trả lời đúng. Trên đề chấm, model đúng ý 71/81 câu, nên hãy luôn đọc điều luật được dẫn. Các câu sai: [đánh giá](danh-gia.md).
 
-## Từ chối câu ngoài phạm vi
+## Điểm yếu: câu hỏi ngoài pháp luật
 
-![Từ chối câu hỏi trồng rau](hinh/showcase-tu-choi.png)
+Hỏi "Cách trồng rau sạch trên sân thượng?" thì đáng ra model phải nói chưa đủ căn cứ. Thực tế nó trích một nghị định về hoạt động bay, xem [nguyên văn](nguon/ket-qua-that/ask-ngoai-pham-vi.txt). Gặp câu trả lời lạc đề như vậy thì bỏ qua.
 
 ## Rà hợp đồng
 
