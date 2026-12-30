@@ -92,5 +92,46 @@ def test_focus_keeps_relevant_line():
 def test_updates():
     assert "01/01/2028" in updates.notes("36/2005/QH11", "301")[0]
     assert "27/7" in updates.notes("45/2019/QH14", "112")[0]
-    assert "27/7" not in updates.notes("45/2019/QH14", "35")[0]
+    assert not updates.notes("45/2019/QH14", "35")
+    assert "khoản 9 Điều 1 Luật số 52/2026/QH16" in updates.notes("45/2019/QH14", "119")[0]
     assert not updates.notes("36/2005/QH11", "1") and not updates.notes("91/2015/QH13", "418")
+
+
+def test_status_by_date(monkeypatch):
+    """Luật mới và luật cũ đổi tình trạng đúng ngày, không cần dựng lại chỉ mục."""
+    old = {"number": "100/2015/QH13", "type": "Bộ luật", "effective": "2018-01-01", "status": "Còn hiệu lực"}
+    new = {"number": "36/2026/QH16", "type": "Bộ luật", "effective": "2027-03-01", "status": "Còn hiệu lực"}
+    monkeypatch.setenv("HTC_LEGAL_TODAY", "2027-02-28")
+    assert (updates.state(old), updates.state(new)) == ("con", "chua") and "01/03/2027" in updates.status(new)
+    assert "36/2026/QH16" in updates.notes("100/2015/QH13", "1")[0]
+    monkeypatch.setenv("HTC_LEGAL_TODAY", "2027-03-01")
+    assert (updates.state(old), updates.state(new)) == ("het", "con") and "36/2026/QH16" in updates.status(old)
+
+
+@need_db
+def test_new_laws_searchable():
+    ix = index.Index(DB)
+    laws = {r[0] for r in ix.c.execute("SELECT DISTINCT number FROM art WHERE number LIKE '%/2026/QH16' AND type IN ('Luật','Bộ luật')")}
+    assert {int(x.split("/")[0]) for x in laws} == set(range(1, 63))
+    assert ix.search("Luật Đất đai mới 2026 quy định thời hạn sử dụng đất thế nào?", 1)[0]["number"] == "47/2026/QH16"
+
+
+def test_split_keeps_all_text():
+    sys.path.insert(0, os.path.join(R, "scripts"))
+    import add_congbao as a
+    ps = ["Điều 1. Sửa đổi, bổ sung một số điều của Luật A", "1. Sửa đổi Điều 5 như sau:", "“Điều 2. Trích dẫn", "1. Nội dung.”.",
+          "2. Bãi bỏ Điều 9. " + "x " * 4000, "Điều 2. Hiệu lực thi hành", "Luật này có hiệu lực từ ngày 01 tháng 3 năm 2027."]
+    arts = a.split(ps, True)
+    assert [x["article"] for x in arts] == ["1", "2"] and "Trích dẫn" in " ".join(arts[0]["body"])
+    parts = a.pieces(arts[0], True)
+    assert len(parts) == 3 and "".join("".join(b) for _, b in parts).replace(" ", "") == "".join(ps[1:5]).replace(" ", "")
+
+
+@need_db
+def test_amendment_text_joins_sources(monkeypatch):
+    ix, q = index.Index(DB), "Người lao động được nghỉ lễ, tết những ngày nào?"
+    monkeypatch.setenv("HTC_LEGAL_TODAY", "2027-02-28")
+    assert "52/2026/QH16" not in [r["number"] for r in ix.with_amendments(q, ix.search(q, 4))]
+    monkeypatch.setenv("HTC_LEGAL_TODAY", "2027-03-01")
+    rows = ix.with_amendments(q, ix.search(q, 4))
+    assert len(rows) == 4 and any(r["number"] == "52/2026/QH16" and "Ngày Văn hóa Việt Nam" in r["text"] for r in rows)

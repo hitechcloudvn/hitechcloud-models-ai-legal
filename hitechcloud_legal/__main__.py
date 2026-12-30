@@ -22,8 +22,8 @@ def read(p):
 def basis(ix, refs):
     for b in refs:
         n, a = b.split(":")
-        r = ix.c.execute("SELECT doc,title,status FROM art WHERE number=? AND article=?", (n, a)).fetchone() if ix else None
-        yield f"Điều {a} {r['doc']} ({n}) — {r['title']} [{r['status']}]" if r else f"Điều {a}, {n}"
+        r = ix.c.execute("SELECT * FROM art WHERE number=? AND article=?", (n, a)).fetchone() if ix else None
+        yield f"Điều {a} {r['doc']} ({n}) — {r['title']} [{updates.status(dict(r))}]" if r else f"Điều {a}, {n}"
 
 
 def main():
@@ -58,7 +58,7 @@ def main():
         print("" if r["sources"] else r["answer"], "\n\nCăn cứ đã dùng:")
         for x in r["sources"]:
             print(f"  [{x['n']}] {x['label']} — {x['title']} | {x['status']}" + (f" | hiệu lực từ {x['effective']}" if x["effective"] else ""))
-        for u in dict.fromkeys(u for x in r["sources"] if f"[{x['n']}]" in r["answer"] for u in x["updates"]):
+        for u in dict.fromkeys(u for x in r["sources"] for u in x["updates"]):
             print("🔔 Cập nhật:", u)
         for w in r["warnings"]:
             print("⚠", w)

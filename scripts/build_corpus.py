@@ -10,12 +10,6 @@ import argparse, json, re, unicodedata
 from datetime import date
 from multiprocessing import Pool
 
-import pandas as pd
-import pyarrow as pa
-import pyarrow.compute as pc
-import pyarrow.parquet as pq
-from bs4 import BeautifulSoup
-
 LIVE = {"Còn hiệu lực", "Hết hiệu lực một phần", "Chưa có hiệu lực"}
 CORE = {"Hiến pháp", "Bộ luật", "Luật", "Pháp lệnh", "Nghị định"}
 # Thông tư/nghị quyết chỉ lấy khi thuộc nhóm hợp đồng - doanh nghiệp - dân sự - công nghệ...
@@ -28,6 +22,7 @@ TOPIC = re.compile(
     r"chứng khoán|xử phạt|lãi suất|phạt vi phạm|hôn nhân|thừa kế|trách nhiệm bồi thường|trí tuệ nhân tạo", re.I)
 AMEND = re.compile(r"sửa đổi|bổ sung|bãi bỏ", re.I)
 ART = re.compile(r"^Điều\s+(\d+[a-zđ]?)\s*[\.\:]\s*(.*)$", re.I)
+MAX = 5000  # ký tự tối đa của một mục; Điều dài hơn được chia theo khoản, không cắt bỏ
 STOP = re.compile(r"^(Nơi nhận|TM\. |KT\. |PHỤ LỤC|Phụ lục\b)")
 
 
@@ -40,6 +35,7 @@ def d(s):
 
 
 def text_of(html):
+    from bs4 import BeautifulSoup
     s = BeautifulSoup(html, "lxml")
     for t in s(["style", "script", "head"]):
         t.decompose()
@@ -49,9 +45,41 @@ def text_of(html):
         t.append("\n")
     for t in s(["td", "th"]):
         t.append(" ")
-    out = unicodedata.normalize("NFC", s.get_text())
+    out = unicodedata.normalize("NFC", s.get_text()).replace("Ð", "Đ").replace("ð", "đ")
     lines = [re.sub(r"[ \t\r\xa0]+", " ", x).strip() for x in out.split("\n")]
     return [x for x in lines if x]
+
+
+def pieces(a, amend):
+    """Điều quá dài được chia theo khoản, không cắt bỏ chữ nào."""
+    if sum(map(len, a["body"])) <= (1500 if amend else MAX):
+        return [("", a["body"])]
+    ks, depth = [[]], 0
+    for p in a["body"]:
+        if depth == 0 and re.match(r"^\d{1,3}[a-zđ]?\.\s", p) and ks[-1]:
+            ks.append([])
+        ks[-1].append(p)
+        depth = max(0, depth + p.count("“") - p.count("”"))
+    out = []
+    for k in ks:
+        n = re.match(r"^(\d{1,3}[a-zđ]?)\.\s", k[0])
+        head = f"khoản {n[1]}: {k[0][n.end():][:160].rstrip(' :')}" if n and amend else (f"khoản {n[1]}" if n else "")
+        buf, size = [], 0
+        for p in k:  # một khoản vẫn dài thì chia tiếp theo đoạn
+            for q in ([p] if len(p) <= MAX else re.findall(r".{1,4500}(?:\s|$)", p)):
+                if buf and size + len(q) > MAX:
+                    out.append((head, buf)); buf, size = [], 0
+                buf.append(q); size += len(q)
+        out.append((head, buf))
+    if amend:
+        return out
+    merged = []
+    for h, b in out:  # văn bản thường: gộp các khoản ngắn liền nhau
+        if merged and sum(map(len, merged[-1][1])) + sum(map(len, b)) <= MAX:
+            merged[-1] = (merged[-1][0].split(" đến ")[0] + (f" đến {h}" if h else ""), merged[-1][1] + b)
+        else:
+            merged.append((h, b))
+    return merged
 
 
 def split_articles(lines, gap=1):
@@ -90,10 +118,12 @@ def work(row):
         body = "\n".join(a["body"]).strip()
         if a["title"] and a["body"] and a["body"][0].strip() == a["title"]:
             body = body[len(a["title"]):].strip()
-        text = f"Điều {a['article']}. {a['title']}\n{body}".strip()
-        if len(text) < 40:
-            continue
-        out.append({**meta, "article": a["article"], "title": a["title"], "text": text[:12000]})
+        amend = bool(AMEND.search(meta["doc"]))
+        for head, part in pieces({"body": body.split("\n")}, amend):
+            title = a["title"] + (f" ({head})" if head else "")
+            text = f"Điều {a['article']}. {title}\n".replace(". \n", ".\n") + "\n".join(part)
+            if len(text.strip()) >= 40:
+                out.append({**meta, "article": a["article"], "title": title.strip(), "text": text.strip()})
     return out
 
 
@@ -113,10 +143,15 @@ def name_of(r):
 
 
 def main():
+    import pandas as pd
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--min-year", type=int, default=2000)
+    ap.add_argument("--narrow", action="store_true", help="chỉ lấy thông tư, nghị quyết thuộc nhóm chủ đề TOPIC")
     a = ap.parse_args()
     m = pd.read_parquet(f"{a.src}/metadata.parquet").fillna("")
     m["issued"] = m.ngay_ban_hanh.map(d)
@@ -126,7 +161,9 @@ def main():
     m["key"] = m.so_ky_hieu.str.replace(r"\s", "", regex=True).str.upper()
     law = m[m.loai_van_ban.isin(CORE)]
     other = m[m.loai_van_ban.isin(["Thông tư", "Nghị quyết", "Thông tư liên tịch"]) & (m.issued >= "2012")
-              & m.title.str.contains(TOPIC) & ~m.title.str.contains(AMEND)]
+              & (m.title.str.contains(TOPIC) & ~m.title.str.contains(AMEND) if a.narrow else True)]
+    if not a.narrow:  # quyết định quy phạm của Thủ tướng: số hiệu có năm
+        other = pd.concat([other, m[(m.loai_van_ban == "Quyết định") & (m.issued >= "2012") & m.so_ky_hieu.str.contains(r"^\d+/20\d\d/QĐ-TTg$")]])
     vbhn = m[(m.loai_van_ban == "Văn bản hợp nhất") & m.title.str.contains(TOPIC)]
     sel = pd.concat([law, other, vbhn])
     sel = sel[sel.tinh_trang_hieu_luc.isin(LIVE)].drop_duplicates("id")

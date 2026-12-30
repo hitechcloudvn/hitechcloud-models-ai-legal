@@ -8,7 +8,7 @@ DISCLAIMER = "Thông tin tham khảo, không thay thế ý kiến luật sư. H�
 
 
 def sources(rows):
-    return [{"n": i, "label": label(r), "title": r["title"], "status": r["status"], "effective": r.get("effective", ""),
+    return [{"n": i, "label": label(r), "title": r["title"], "status": updates.status(r), "effective": r.get("effective", ""),
              "url": r.get("url", ""), "updates": updates.notes(r["number"], r["article"])} for i, r in enumerate(rows, 1)]
 
 
@@ -29,7 +29,7 @@ def check(answer, rows, question=""):
 
 
 def ask(index, question, k=4, stream=None, extra=None):
-    rows = index.search(question, k)
+    rows = index.with_amendments(question, index.search(question, k))
     if extra:  # chỉ mục riêng (tài liệu nội bộ) lưu trên máy người dùng
         rows = (extra.search(question, 2) + rows)[:k + 1]
     if not rows:
