@@ -50,7 +50,7 @@ jobs:
           F=$(ls ra/$TEN-Q4_K_M*.gguf | head -1)
           # -march=native: máy chạy lại bộ đệm có thể khác CPU, nên thử chạy trước rồi mới tin
           llama/bin/llama-server --version || { rm -rf llama; scripts/get_llama_cpp.sh "$PWD/llama"; }
-          llama/bin/llama-server -m "$F" -c 6144 -t "$(nproc)" --port 8099 >server.log 2>&1 &
+          llama/bin/llama-server -m "$F" -c 6144 -np 1 --cache-ram 0 -t "$(nproc)" --port 8099 >server.log 2>&1 &
           timeout 300 bash -c 'until curl -sf localhost:8099/health; do sleep 2; done' || { tail -30 server.log; exit 1; }
           HTC_LEGAL_LLM_URL=http://127.0.0.1:8099 python eval/answers.py "ra/ket-qua-$TEN.json"
           CU="eval/ket-qua-$TEN.json"

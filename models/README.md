@@ -39,8 +39,10 @@ Tệp GGUF nằm trong [Releases](https://github.com/hitechcloudvn/hitechcloud-m
 **llama.cpp:**
 
 ```bash
-llama-server -m hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf -c 6144 --jinja --chat-template-kwargs '{"enable_thinking":false}'
+llama-server -m hitechcloud-legal-4b-Q4_K_M-00001-of-00002.gguf -c 6144 -np 1 --cache-ram 0 --jinja --chat-template-kwargs '{"enable_thinking":false}'
 ```
+
+Thiếu `--cache-ram 0` thì `llama-server` giữ bộ đệm lời nhắc, có thể chiếm thêm tới 8 GB RAM.
 
 **Ollama** (chỉ có model, không tra cứu luật):
 
