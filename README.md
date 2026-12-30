@@ -1,20 +1,42 @@
-# hitechcloud-models-ai-legal
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Legal: A Vietnamese assistant for law, contracts and clauses that runs on a CPU and quotes its sources"></p>
 
-Trợ lý AI tiếng Việt về **pháp luật, hợp đồng và điều khoản**, chạy hoàn toàn trên **CPU**. Không cần GPU, không gửi dữ liệu ra ngoài.
+# HiTechCloud Legal
+
+**English** · [Tiếng Việt](README.vi.md)
+
+This project answers questions about Vietnamese law, reviews contracts and offers clause templates, entirely on a CPU. It first searches a local library of legal documents, then a small model writes an answer based only on what was found and numbers each source. Law data sits outside the model, so an update to the law needs no retraining. Nothing is sent outside your machine.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-models-ai-legal-en.pptx), [PDF](docs/presentation/hitechcloud-models-ai-legal-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What it can do: Ask; Search; Draft; Review; Validity by date; Your own files"></p>
+
+<p align="center">
+<img src="docs/hinh/showcase-tra-cuu.png" width="32%" alt="Search results with the status of each article">
+<img src="docs/hinh/showcase-ra-soat.png" width="32%" alt="Contract review by fixed rules">
+<img src="docs/hinh/showcase-soan-thao.png" width="32%" alt="A clause template with its legal basis">
+<img src="docs/hinh/cach-hoat-dong.png" width="32%" alt="How the pieces fit together">
+<img src="docs/hinh/du-lieu.png" width="32%" alt="What the data set contains">
+</p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Question → Search → Answer → Check → Reader verifies"></p>
+
+## At a glance
 
 | | |
 |---|---|
-| Model | `hitechcloud-legal-1.7b` (GGUF 1,1 GB, RAM khoảng 3 GB) và `hitechcloud-legal-4b` (GGUF 2,5 GB, RAM khoảng 5 GB), tinh chỉnh từ Qwen3 |
-| Kho luật | 23.859 văn bản trung ương đang dùng (303.522 mục); tuỳ chọn thêm 37.777 văn bản địa phương và 17.251 văn bản đã hết hiệu lực |
-| Dữ liệu nhà nước khác | 4.075 thủ tục hành chính, 127 bảng số liệu thống kê, 17.090 câu trả lời của bộ, ngành |
-| Hỏi đáp | 76.049 cặp câu hỏi – điều luật đã kiểm chứng |
-| Điều khoản mẫu | 34 điều khoản song hành với căn cứ và lưu ý |
+| Models | `hitechcloud-legal-1.7b` (GGUF 1.1 GB, about 3 GB of RAM) and `hitechcloud-legal-4b` (GGUF 2.5 GB, about 5 GB of RAM), fine-tuned from Qwen3 |
+| Legal library | 23,859 central documents in use (303,522 items); optional 37,777 local documents and 17,251 expired documents |
+| Other government data | 4,075 administrative procedures, 127 statistical tables, 17,090 answers from ministries and agencies |
+| Questions and answers | 76,049 verified pairs of question and article |
+| Clause templates | 34 clauses, each with its legal basis and notes |
 
-> Kết quả chỉ để tham khảo, không thay thế ý kiến luật sư. Model nhỏ có thể sai; luôn mở điều luật được dẫn và kiểm tra hiệu lực trước khi dùng.
+> Results are for reference only and do not replace a lawyer's opinion. A small model can be wrong. Always open the cited article and check that it is in force before you use it.
 
-## Cài đặt
+## Install
 
-Cần Python 3.10+ và khoảng 8 GB đĩa trống. Máy yếu (dưới 8 GB RAM) thì thay `4b` bằng `1.7b`.
+You need Python 3.10 or later and about 8 GB of free disk. On a machine with less than 8 GB of RAM, use `1.7b` instead of `4b`.
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/hitechcloudvn/hitechcloud-models-ai-legal
@@ -26,9 +48,11 @@ cd hitechcloud-models-ai-legal && scripts/get_model.sh 4b
 python -m hitechcloud_legal build-index
 ```
 
-`build-index` chạy một lần, mất 3–6 phút. Thêm `--them dia-phuong het-hieu-luc co-quan` để tra cả văn bản địa phương, văn bản đã hết hiệu lực và tài liệu hướng dẫn của cơ quan nhà nước. Đã tải cả hai model thì đặt `HTC_LEGAL_MODEL=1.7b` hoặc `4b` để chọn; mặc định dùng bản lớn hơn. `search`, `draft` và `review` không cần model.
+`build-index` runs once and takes 3 to 6 minutes. Add `--them dia-phuong het-hieu-luc co-quan` to include local documents, expired documents and guidance from government agencies. If you downloaded both models, set `HTC_LEGAL_MODEL=1.7b` or `4b` to choose; the larger one is the default. `search`, `draft` and `review` do not need a model.
 
-## Sử dụng
+## Usage
+
+Questions and answers are in Vietnamese.
 
 ```bash
 python -m hitechcloud_legal ask "Làm việc ban đêm được trả thêm ít nhất bao nhiêu phần trăm lương?"
@@ -43,9 +67,9 @@ python -m hitechcloud_legal draft "điều khoản bảo mật thông tin"
 python -m hitechcloud_legal review hop-dong.docx
 ```
 
-- `ask`: tìm điều luật liên quan, model trả lời dựa trên đó và ghi số căn cứ `[1]`. Chương trình tự cảnh báo khi trích dẫn không tồn tại hoặc con số không có trong căn cứ.
-- `draft`: mặc định lấy điều khoản soạn sẵn; gọi không tham số để xem danh sách; thêm `--model` để model tự sinh (cần rà soát kỹ hơn).
-- `review`: rà hợp đồng bằng quy tắc cố định (phạt vượt trần, lãi suất, điều khoản thiếu, trọng tài hay toà án không rõ...), không phụ thuộc model.
+- `ask` finds the related articles, and the model answers from them with source numbers such as `[1]`. The program warns you when a citation does not exist or a figure is not in the sources.
+- `draft` returns a ready-made clause by default. Run it without arguments to see the list. Add `--model` to let the model write one, which needs closer review.
+- `review` checks a contract with fixed rules (penalty above the cap, interest, missing clauses, unclear arbitration or court) and does not depend on the model.
 
 ### API
 
@@ -56,112 +80,77 @@ python -m hitechcloud_legal serve --port 8090
 curl -s localhost:8090/ask -d '{"text":"Thời hiệu khởi kiện tranh chấp hợp đồng là bao lâu?"}'
 ```
 
-Có `/ask`, `/search`, `/draft`, `/review`, `/health`. Muốn mở ra ngoài localhost phải đặt `HTC_LEGAL_API_KEY` và gửi `Authorization: Bearer ...`; hãy đặt sau proxy TLS. Nội dung câu hỏi không được ghi log.
+The endpoints are `/ask`, `/search`, `/draft`, `/review` and `/health`. To open it beyond localhost you must set `HTC_LEGAL_API_KEY` and send `Authorization: Bearer ...`; put it behind a TLS proxy. Questions are not logged.
 
-Nếu đã có `llama-server` thì đặt `HTC_LEGAL_LLM_URL=http://127.0.0.1:8080`, không cần `llama-cpp-python`. Model GGUF cũng dùng được với Ollama hay LM Studio, nhưng khi đó không có phần tra cứu và kiểm tra trích dẫn, nên câu trả lời dễ sai hơn nhiều. Cách chạy và thông số: [thẻ mô tả model](models/README.md).
+If you already run `llama-server`, set `HTC_LEGAL_LLM_URL=http://127.0.0.1:8080` and skip `llama-cpp-python`. The GGUF models also work in Ollama or LM Studio, but without the search and citation checks the answers are wrong far more often. Details: [model card](models/README.md).
 
-### Tài liệu nội bộ
+### Internal documents
 
 ```bash
-python -m hitechcloud_legal ingest /duong-dan/thu-muc-tai-lieu
+python -m hitechcloud_legal ingest /path/to/documents
 ```
 
-Đọc `.docx`, `.txt`, `.md`, che email, số điện thoại, CCCD, mã số thuế, số tài khoản rồi lưu vào `private/internal.db` **trên máy bạn**. Thư mục `private/` đã bị git bỏ qua. Việc che dựa trên mẫu, không bắt được mọi trường hợp (nhất là họ tên), nên vẫn cần xem lại trước khi chia sẻ chỉ mục.
+This reads `.docx`, `.txt` and `.md`, masks emails, phone numbers, identity card numbers, tax codes and bank accounts, and stores the result in `private/internal.db` **on your machine**. Git ignores `private/`. Masking works by pattern and does not catch everything, names in particular, so review the index before you share it.
 
-Kho này công khai nên không chứa tài liệu nội bộ.
+This repository is public and contains no internal documents.
 
-## Chất lượng đo được
+## Measured quality
 
-Bản v2.0.0 đang được chấm điểm, bảng so sánh với model gốc sẽ có ở đây trước khi phát hành. Riêng phần tra cứu: đúng ở vị trí đầu 55/81 câu, trong 5 kết quả đầu 72/81 câu (`eval/retrieval.py`). Điểm của bản v1.0.0: [eval/ket-qua-v1.0.0.json](eval/ket-qua-v1.0.0.json).
+Version 2.0.0 is being scored, and the comparison with the base model will be published here before release. For retrieval alone, the right article came first in 55 of 81 questions and within the top five in 72 of 81 (`eval/retrieval.py`). Scores of v1.0.0: [eval/ket-qua-v1.0.0.json](eval/ket-qua-v1.0.0.json).
 
-## Cập nhật pháp luật
+## Keeping up with the law
 
-Dữ liệu luật nằm ngoài model, nên cập nhật luật không cần huấn luyện lại. Kho lấy đến hết danh mục Công báo ngày 30/12/2026, gồm cả 62 luật, bộ luật mang số từ 01 đến 62/2026/QH16.
+Law data sits outside the model, so an update to the law needs no retraining. The library covers the Official Gazette up to 30 December 2026, including all 62 laws and codes numbered 01 to 62/2026/QH16.
 
-888 văn bản đã được ghép lời văn từ văn bản hợp nhất trên Công báo: 9.469 Điều cập nhật nội dung, 418 Điều bổ sung mới. Những Điều này ghi rõ số văn bản hợp nhất trong trường `hop_nhat`. Văn bản hợp nhất không khớp văn bản gốc (52 trường hợp) thì giữ nguyên bản gốc.
+The wording of 888 documents was merged from consolidated texts in the Gazette: 9,469 articles updated and 418 added. These articles name the consolidated document in the field `hop_nhat`. Where a consolidated text did not match the original (52 cases), the original was kept.
 
-Tình trạng tính theo **ngày bạn hỏi**: luật chưa có hiệu lực được ghi rõ ngày áp dụng và xếp sau luật đang áp dụng, trừ khi câu hỏi nhắc tới quy định mới. Đến ngày có hiệu lực, thứ tự tự đổi. Đặt `HTC_LEGAL_TODAY=2027-07-01` để xem trước.
+Validity is computed for **the day you ask**. A law that is not yet in force shows its start date and ranks after the law that applies today, unless the question mentions the new rules. Set `HTC_LEGAL_TODAY=2027-07-01` to look ahead.
 
-Hai thay đổi đáng chú ý:
+Two changes worth knowing:
 
-- [Luật 27/2026/QH16](https://congbao.chinhphu.vn/van-ban/luat-so-27-2026-qh16-472123.htm) bỏ trần phạt 8% của Luật Thương mại từ **01/01/2028** (khoản 11 Điều 1, khoản 2 Điều 5); hợp đồng ký trước đó vẫn theo quy định cũ, trừ khi các bên thỏa thuận khác (khoản 1 Điều 6).
-- [Luật 52/2026/QH16](https://congbao.chinhphu.vn/van-ban/luat-so-52-2026-qh16-472146.htm) thêm hai ngày nghỉ lễ 27/7 và 24/11, hiệu lực **01/3/2027** (khoản 8 Điều 1).
+- [Law 27/2026/QH16](https://congbao.chinhphu.vn/van-ban/luat-so-27-2026-qh16-472123.htm) removes the 8% penalty cap of the Commercial Law from **1 January 2028** (Article 1 clause 11, Article 5 clause 2). Contracts signed earlier stay under the old rule unless the parties agree otherwise (Article 6 clause 1).
+- [Law 52/2026/QH16](https://congbao.chinhphu.vn/van-ban/luat-so-52-2026-qh16-472146.htm) adds two public holidays, 27 July and 24 November, from **1 March 2027** (Article 1 clause 8).
 
-`find_replaced.py` và `find_amended.py` đọc điều khoản thi hành để tạo `data/updates-cong-bao.json` (441 văn bản bị thay thế, 3.455 điều bị sửa hoặc bãi bỏ mà kho chưa ghép); ghi chú viết tay nằm ở `data/updates.json`. Các ghi chú này hiện 🔔 cạnh căn cứ.
+`find_replaced.py` and `find_amended.py` read the final clauses of new documents and produce `data/updates-cong-bao.json` (441 replaced documents, 3,455 articles amended or repealed that the library has not merged). Handwritten notes are in `data/updates.json`. These notes appear as a bell mark next to the source.
 
-## Bộ dữ liệu
+## Data sets
 
-| Bộ | Nội dung | Số mục | Tệp |
+| Set | Content | Items | File |
 |---|---|---|---|
-| GOV-LAW | văn bản quy phạm pháp luật tách theo Điều | 775.848 | `data/corpus`, `data/mo-rong` |
-| GOV-FIN, ADMIN, ENV, EDU, HEALTH, GEO | nhãn lĩnh vực trong GOV-LAW (trường `bo`); GEO gồm nghị quyết sắp xếp đơn vị hành chính | xem [thong-ke.json](data/thong-ke.json) | như trên |
-| GOV-PROC | thủ tục hành chính: trình tự, hồ sơ, thời hạn, phí | 21.793 | `data/gov/gov-proc.jsonl.xz` |
-| GOV-STAT | bảng số liệu Cục Thống kê (dân số, lao động, doanh nghiệp, công nghiệp) | 572 | `data/gov/gov-stat.jsonl.xz` |
-| GOV-ADMIN | quy trình, hướng dẫn trên cổng của cơ quan nhà nước | 180 | `data/gov/gov-admin.jsonl.xz` |
-| GOV-QA | câu hỏi kèm số hiệu Điều trả lời | 76.049 | `data/gov/gov-qa.jsonl.xz` |
-| GOV-QA-CP | hỏi đáp của người dân với bộ, ngành trên Cổng Chính phủ | 17.090 | `data/gov/gov-qa-cp.jsonl.xz` |
-| SFT | mẫu huấn luyện dựng từ các bộ trên | 6.165 | `data/sft.jsonl.xz` |
+| GOV-LAW | Legal documents split by article | 775,848 | `data/corpus`, `data/mo-rong` |
+| GOV-FIN, ADMIN, ENV, EDU, HEALTH, GEO | Field labels inside GOV-LAW (field `bo`); GEO includes resolutions on administrative units | see [thong-ke.json](data/thong-ke.json) | as above |
+| GOV-PROC | Administrative procedures: steps, papers, time, fees | 21,793 | `data/gov/gov-proc.jsonl.xz` |
+| GOV-STAT | Tables from the statistics office (population, labour, business, industry) | 572 | `data/gov/gov-stat.jsonl.xz` |
+| GOV-ADMIN | Procedures and guidance on government portals | 180 | `data/gov/gov-admin.jsonl.xz` |
+| GOV-QA | Questions with the number of the article that answers them | 76,049 | `data/gov/gov-qa.jsonl.xz` |
+| GOV-QA-CP | Citizens' questions answered by ministries on the government portal | 17,090 | `data/gov/gov-qa-cp.jsonl.xz` |
+| SFT | Training samples built from the sets above | 6,165 | `data/sft.jsonl.xz` |
 
-[data/manifest.json](data/manifest.json) ghi nguồn, giấy phép, ngày mới nhất, số mục và SHA256 của từng tệp. [danh-muc-cong-gov-vn.json](data/gov/danh-muc-cong-gov-vn.json) liệt kê 1.175 tên miền `.gov.vn` đã thấy và tình trạng của từng cổng.
+[data/manifest.json](data/manifest.json) records the source, licence, latest date, item count and SHA256 of each file. Sources that could not be collected, and the order of the collection scripts, are described in [docs/du-lieu.md](docs/du-lieu.md) and in the Vietnamese README. Blocks set by websites were not bypassed.
 
-Nguồn chưa lấy được: `vbpl.vn` và `dichvucong.gov.vn` không cho máy thu thập kết nối trực tiếp (dùng bản sao CC BY 4.0), 95 cổng khác không phản hồi hoặc từ chối máy tự động, trong đó có cổng của các bộ Giáo dục, Y tế, Nội vụ và Bảo hiểm xã hội. Chúng tôi không vượt chặn. Hầu hết tên miền còn lại mới chỉ thấy qua liên kết, chưa thu thập.
+## Limits
 
-Thu thập và dựng lại, theo thứ tự (mỗi script có hướng dẫn ở đầu tệp):
+- The library has no annexes or forms. About 320 documents in the Gazette index have no PDF, and some others are scans or are not divided into articles, so they are missing.
+- Amendment notes and merged texts are produced by a program and may miss or confuse something. When an article carries a bell mark, open the amending law and read it.
+- Administrative procedures come from a copy dated 23 June 2026; fees and time limits may have changed. The statistical tables carry no units.
+- Answers from ministries apply to one situation at one time and are not used in search by default.
+- Validity follows the data source and may lag behind. Case law, judgments and official guidance letters are not included.
+- Do not use it to decide a person's rights automatically or to replace a lawyer in disputes and court cases.
 
-| Bước | Script |
-|---|---|
-| Thu thập | `fetch_congbao.py`, `fetch_gov.py`, `fetch_thong_ke.py` |
-| Làm sạch, tách Điều | `build_corpus.py`, `add_congbao.py`, `build_gov.py`, `build_qa.py` |
-| Gộp, ghép văn bản hợp nhất, gắn nhãn | `merge_corpus.py`, `find_replaced.py`, `find_amended.py` |
-| Dựng mẫu huấn luyện và đề chấm | `build_sft.py`, `build_eval.py` |
-| Ghi nguồn gốc, kiểm tra | `build_manifest.py`, `check_data.py` |
+## Training and automatic release
 
-## Giới hạn
+GitHub Actions tests every change, publishes a release when `VERSION` or an adapter changes, and continues training when the training data changes. A newly trained model is released **only when it scores higher than the current one**. GitHub's free machines have no GPU, so each run learns only a small part of the data. The 8B and 14B configurations are ready but **need a GPU machine** and have not been trained. Commands and variables are in [docs/huan-luyen.md](docs/huan-luyen.md).
 
-- Kho không có phụ lục, biểu mẫu kèm theo văn bản. Khoảng 320 văn bản trong danh mục Công báo không có tệp PDF, một số khác là ảnh quét hoặc không chia theo Điều nên chưa có trong kho.
-- Ghi chú sửa đổi, thay thế và việc ghép văn bản hợp nhất do chương trình tự làm, có thể sót hoặc nhầm. Khi một Điều có 🔔, hãy mở luật sửa đổi để đọc.
-- Thủ tục hành chính lấy từ bản sao ngày 23/6/2026; phí và thời hạn có thể đã đổi. Bảng số liệu của Cục Thống kê không kèm đơn vị tính.
-- Trả lời của bộ, ngành áp dụng cho từng tình huống, tại thời điểm trả lời; mặc định không đưa vào tra cứu.
-- Trạng thái hiệu lực lấy theo nguồn dữ liệu, có thể chậm hơn thực tế. Không bao gồm án lệ, bản án, công văn hướng dẫn.
-- Không dùng để tự động quyết định quyền lợi của cá nhân, hay thay luật sư trong tranh chấp và tố tụng.
+## Documentation
 
-## Huấn luyện và phát hành tự động
+These documents are in Vietnamese: [usage](docs/su-dung.md), [data](docs/du-lieu.md), [training](docs/huan-luyen.md), [showcase](docs/showcase.md).
 
-GitHub Actions làm ba việc:
+## Sources and licence
 
-| Workflow | Khi nào chạy | Làm gì |
-|---|---|---|
-| Kiểm thử | mỗi pull request, mỗi lần đẩy lên `main` | kiểm dữ liệu, chạy test, đo tra cứu |
-| Phát hành | `VERSION` hoặc `models/adapter-*` trên `main` đổi, và phiên bản đó chưa phát hành | gộp adapter trong `models/`, nén GGUF, chấm điểm, tạo bản phát hành |
-| Huấn luyện | `data/sft.jsonl.xz` hoặc `configs/models.json` trên `main` đổi, hoặc bấm chạy tay | học tiếp từ bản mới nhất, chấm điểm, **chỉ phát hành khi điểm cao hơn bản đang có** |
+From v2.0.0, HiTechCloud's source code, clause library, self-written training data and LoRA weights are under the [MIT + No Claude License (MITNC-1.0)](LICENSE): free to use, also commercially, except by Anthropic, PBC and its affiliates. Anyone who shares the work again must include the full licence. The source is public, but this is not an open source licence by the OSI definition.
 
-Máy miễn phí của GitHub không có GPU, nên mỗi lần chỉ học thêm được một phần nhỏ dữ liệu (400.000 token với bản 1.7B, 120.000 token với bản 4B). Bản 8B và 14B đã cấu hình sẵn nhưng **cần máy có GPU**: gắn self-hosted runner rồi đặt biến `GPU_RUNNER` bằng nhãn của máy đó trong Settings → Variables. Chưa có máy này thì hai bản đó chưa được huấn luyện.
+The Qwen3 base models stay under [Apache 2.0](LICENSES/Apache-2.0.txt). Legal texts and third-party data keep their own licences, see [NOTICE](NOTICE). Releases v1.0.0 and v1.1.0 remain under Apache 2.0.
 
-Đưa cả lên Hugging Face: đặt secret `HF_TOKEN` và biến `HF_REPO`.
+## Project documents
 
-Chạy trên máy riêng:
-
-```bash
-pip install -r requirements-train.txt && hf download Qwen/Qwen3-4B --local-dir nen-4b
-```
-```bash
-python scripts/train_lora.py --base nen-4b --init models/adapter-4b --out adapter-moi --first-layer 18 --batch-tokens 1200 --tokens 200000
-```
-```bash
-scripts/get_llama_cpp.sh "$PWD/llama" && mkdir -p ra && scripts/export_gguf.sh "$PWD/llama" nen-4b adapter-moi ra hitechcloud-legal-4b
-```
-
-Kiểm thử và đo:
-
-```bash
-python scripts/check_data.py && python -m pytest -q tests && python eval/retrieval.py
-```
-```bash
-HTC_LEGAL_LLM_URL=http://127.0.0.1:8080 python eval/answers.py ket-qua.json
-```
-
-## Nguồn và giấy phép
-
-Từ v2.0.0, mã nguồn, thư viện điều khoản, dữ liệu huấn luyện tự viết và trọng số LoRA của HiTechCloud theo [MIT + No Claude License (MITNC-1.0)](LICENSE): dùng tự do kể cả thương mại, trừ Anthropic, PBC và công ty liên kết. Khi chia sẻ lại phải kèm nguyên giấy phép này. Đây là giấy phép công khai mã nguồn, không phải giấy phép mã nguồn mở theo định nghĩa OSI.
-
-Model nền Qwen3 vẫn theo [Apache 2.0](LICENSES/Apache-2.0.txt). Văn bản pháp luật và dữ liệu của bên thứ ba giữ giấy phép riêng, xem [NOTICE](NOTICE). Các bản v1.0.0 và v1.1.0 đã phát hành vẫn theo Apache 2.0.
+[License](LICENSE) · [Notices](NOTICE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md)
