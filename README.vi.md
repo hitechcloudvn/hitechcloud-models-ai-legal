@@ -26,7 +26,7 @@ Dự án này trả lời câu hỏi về pháp luật Việt Nam, rà hợp đ�
 
 | | |
 |---|---|
-| Model | `hitechcloud-legal-1.7b` (GGUF 1,1 GB, RAM khoảng 3 GB) và `hitechcloud-legal-4b` (GGUF 2,5 GB, RAM khoảng 6 GB), tinh chỉnh từ Qwen3. Muốn dùng 4B thì chạy `scripts/get_model.sh 4b` |
+| Model | `hitechcloud-legal-1.7b` (GGUF 1,1 GB, RAM khoảng 3 GB) và `hitechcloud-legal-4b` (GGUF 2,5 GB, RAM khoảng 6 GB), tinh chỉnh từ Qwen3. Muốn dùng 4B thì chạy `scripts/get_model.sh 4b`. Có cả trên Hugging Face: [1.7B](https://huggingface.co/hitechcloud/HiTechCloud-Legal-1.7B-GGUF), [4B](https://huggingface.co/hitechcloud/HiTechCloud-Legal-4B-GGUF) |
 | Kho luật | 23.859 văn bản trung ương đang dùng (303.522 mục); tuỳ chọn thêm 37.777 văn bản địa phương và 17.251 văn bản đã hết hiệu lực |
 | Dữ liệu nhà nước khác | 4.075 thủ tục hành chính, 127 bảng số liệu thống kê, 17.090 câu trả lời của bộ, ngành |
 | Hỏi đáp | 76.049 cặp câu hỏi, điều luật đã kiểm chứng |

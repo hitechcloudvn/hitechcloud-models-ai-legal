@@ -32,6 +32,8 @@ Model ngôn ngữ tiếng Việt cho pháp luật, hợp đồng, thủ tục h�
 | Khuôn hội thoại | ChatML, tắt chế độ suy nghĩ | như bên |
 | Giấy phép | [MIT + No Claude (MITNC-1.0)](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/LICENSE) cho phần tinh chỉnh, Apache 2.0 cho model nền, xem [NOTICE](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/blob/main/NOTICE) | như bên |
 
+Hai model có trên Hugging Face: [1.7B](https://huggingface.co/hitechcloud/HiTechCloud-Legal-1.7B-GGUF) và [4B](https://huggingface.co/hitechcloud/HiTechCloud-Legal-4B-GGUF) (một tệp, không phải nối).
+
 Tệp GGUF nằm trong [Releases](https://github.com/hitechcloudvn/hitechcloud-models-ai-legal/releases). Bản 1.7B nằm trong **v2.0.0**, bản 4B trong **v2.0.1**; `scripts/get_model.sh` tự tìm đúng bản. Tải 4B bằng tay thì phải lấy **cả hai phần** vào cùng thư mục, khi chạy chỉ tới phần `00001`. Thư mục này giữ trọng số LoRA (`adapter-1.7b`, `adapter-4b`) để gộp với model nền hoặc huấn luyện tiếp.
 
 ## Cách dùng

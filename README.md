@@ -26,7 +26,7 @@ This project answers questions about Vietnamese law, reviews contracts and offer
 
 | | |
 |---|---|
-| Model | `hitechcloud-legal-1.7b` (GGUF 1.1 GB, about 3 GB of RAM) and `hitechcloud-legal-4b` (GGUF 2.5 GB, about 6 GB of RAM), fine-tuned from Qwen3. To use 4B, run `scripts/get_model.sh 4b` |
+| Model | `hitechcloud-legal-1.7b` (GGUF 1.1 GB, about 3 GB of RAM) and `hitechcloud-legal-4b` (GGUF 2.5 GB, about 6 GB of RAM), fine-tuned from Qwen3. To use 4B, run `scripts/get_model.sh 4b`. Also on Hugging Face: [1.7B](https://huggingface.co/hitechcloud/HiTechCloud-Legal-1.7B-GGUF), [4B](https://huggingface.co/hitechcloud/HiTechCloud-Legal-4B-GGUF) |
 | Legal library | 23,859 central documents in use (303,522 items); optional 37,777 local documents and 17,251 expired documents |
 | Other government data | 4,075 administrative procedures, 127 statistical tables, 17,090 answers from ministries and agencies |
 | Questions and answers | 76,049 verified pairs of question and article |
